@@ -804,7 +804,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       <div><dt>피보험단위기간</dt><dd>보수를 받은 날. 이직 전 18개월 동안 <b>180일 이상</b>이어야 수급자격이 생겨요.</dd></div>
       <div><dt>조기재취업수당</dt><dd>실업급여를 절반 이상 남기고 일찍 재취업해 12개월 이상 계속 일하면, 남은 급여의 절반을 한 번에 받는 돈.</dd></div>
       <div><dt>미지급일수</dt><dd>아직 받지 않은 소정급여일수. 조기재취업수당은 이 일수의 절반에 하루치 급여를 곱한 금액이에요.</dd></div>
-      <div><dt>임의계속가입</dt><dd>퇴사 후에도 직장가입자 보험료(보험료율 7.19%의 <b>50% 경감</b>)를 최대 36개월 낼 수 있는 제도. 지역보험료보다 적을 때만 신청할 수 있어요.</dd></div>
+      <div><dt>임의계속가입</dt><dd>퇴사 후에도 직장가입자 보험료(보험료율 7.19%의 <b>50% 경감</b>)를 최대 36개월 낼 수 있는 제도. 임의계속보험료가 지역보험료보다 적으면 유리해요.</dd></div>
       <div><dt>지역가입자</dt><dd>직장·피부양자가 아닌 사람. 소득월액 × 7.19%에 재산 점수 × 211.5원을 더해 내고, 소득이 적어도 월 하한 <b>20,160원</b>은 나와요.</dd></div>
       <div><dt>피부양자</dt><dd>직장가입자의 피부양자로 등록돼 건강보험료를 안 내는 상태. 소득 연 2,000만원, 재산세 과표 5.4억원(초과~9억은 소득 1,000만원) 이하여야 해요.</dd></div>
   </dl>
@@ -956,7 +956,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
 
         <div class="paths">
           <div class="path a">
-            <p class="ph"><i>A</i> 조기재취업 — 일찍 일어나기</p>
+            <p class="ph"><i>A</i> 조기재취업 — 일찍 재취업하기</p>
             <p class="pt" id="pa-sub"></p>
             <p class="pa" id="pa-total"></p>
             <ul>
@@ -1021,10 +1021,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     <div class="health-grid">
       <div class="hpanel">
         <label class="field" for="post-income" style="margin-top:0">
-          <span class="lbl">퇴사 후 예상 연 소득 (이자·배당·임대·프리랜서 등)</span>
+          <span class="lbl">퇴사 후 예상 연 소득 (건강보험에 반영되는 금액)</span>
           <span class="money"><i>₩</i><input id="post-income" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="post-income-hint"><small>원</small></span>
         </label>
-        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. 이자·배당은 합계 1,000만원 이하면 피부양자 소득에 안 잡혀요. 사업·근로·연금 소득은 50%만 반영돼요.</p>
+        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. <b>이자·배당·사업·임대·기타 소득은 전액</b>, <b>근로·연금 소득은 50%만</b> 반영돼요 — 반영 비율을 적용한 금액을 넣으세요. 이자·배당 합계가 1,000만원 이하면 아예 더하지 않아요. (피부양자 소득 요건은 근로 총급여·연금 전액 등 <b>소득 합계</b>로 따로 봐요.)</p>
 
         <label class="field" for="property">
           <span class="lbl">재산세 과세표준 합계 (집·토지·건물)</span>
@@ -1146,7 +1146,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           <li>재취업일 전 <b>2년 안에 조기재취업수당을 받은</b> 사실이 있는 경우</li>
           <li>자영업자인 피보험자로서 실업급여를 받는 사람, 외국인 근로자(고용보험법 제69조의2·제64조①)</li>
         </ul>
-        <p class="foot">65세 이상 특례로 6개월 인정을 받더라도 공무원·임금 기준은 그대로 적용돼요. 재취업 후 12개월을 못 채우고 그만두면 수당은 없지만, 남은 소정급여일수가 있으면 실업급여를 다시 이어 받을 수 있어요(수급자격증 보관·고용센터 신고).</p>
+        <p class="foot">65세 이상 특례로 6개월 인정을 받더라도 공무원·임금 기준은 그대로 적용돼요. 일반 수급자가 재취업 후 12개월을 못 채우고 그만두면 수당은 없지만(65세 이상 특례는 6개월 기준), 남은 소정급여일수가 있으면 실업급여를 다시 이어 받을 수 있어요(수급자격증 보관·고용센터 신고).</p>
       </div>
     </div>
   </section>
