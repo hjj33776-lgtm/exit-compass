@@ -97,7 +97,7 @@ def static_checks():
               "14일", "12개월", "50%", "1/2", "300만원", "3,000,000", "574만", "5,740,000",
               "2026-11-01", "고시 제2026-71호", "고시 제2024-60호", "제49조", "제50조", "제64조",
               "제84조", "제85조", "제86조", "별표 1", "7.19%", "0.9448%", "211.5원", "5.4억",
-              "2,000만원", "2026-12-18", "모의 계산", "참고용", "고용24", "1350"]:
+              "2,000만원", "2026-12-18", "모의 계산", "참고용", "고용24", "1350", "통상임금", "20,160", "경감", "부양요건"]:
         ok(f"본문 포함: {s}", s in html, f"missing {s}")
     ok("상한 68,100원(2026) 포함", "68,100" in html and "66,000원" not in html.split("2026-01-01 이후 이직자")[0][:0])
     ok("옛 상한을 2026 값으로 오기하지 않음", "상한 66,000원·하한 64,192원" in html or "66,000원·하한 64,192원" in html or "2025년 이직자는 상한 66,000원" in html)
@@ -200,7 +200,8 @@ def run(base: str, live: bool):
         ok("경로 B 합계", "12,258,000원" in txt("#pb-total"))
         ok("차이 밴드 금액", "8,410,695" in txt("#delta-num"), txt("#delta-num"))
         ok("차이 설명에 145일", "145일" in txt("#delta-txt"))
-        ok("요건 체크 8항목(자동 4 + 직접 확인 4)", pg.locator("#check-list li").count() == 8)
+        ok("요건 체크 7항목(자동 5 + 직접 확인 2)", pg.locator("#check-list li").count() == 7)
+        ok("지급 제외 체크박스 3개", pg.locator("#excl-rehire, #excl-promise, #excl-recent").count() == 3)
         ok("요건 충족 칩 4개 이상", pg.locator("#check-list .chip.ok").count() >= 4)
         ok("월별 표 15행 이상", pg.locator("#mtable tr").count() >= 15)
         ok("그래프 누적 = delta", abs(E_val("""() => { const E=window.ExitCompass, s=E.getState(), c=E.calc(s), H=E.horizonDays(c,s); return (E.cumA(s,c,H)-E.cumB(s,c,H)) - c.net; }""")) < 1)
@@ -272,11 +273,13 @@ def run(base: str, live: bool):
         # ── 건강보험 ──
         print("\n[4] 건강보험료 3갈래")
         h0 = E_val("() => window.ExitCompass.health(window.ExitCompass.DEFAULTS)")
-        ok("임의계속 건강 251,650", h0["h1"] == 251650, str(h0["h1"]))
-        ok("임의계속 장기요양 33,068", h0["l1"] == 33068, str(h0["l1"]))
-        ok("임의계속 합계 284,718", h0["t1"] == 284718)
-        ok("직장 본인부담 절반 142,359", h0["empShare"] == 142359)
-        ok("소득 0 → 지역 소득분 0", h0["t2"] == 0)
+        ok("임의계속 경감 전 건강보험료 251,650", h0["h1full"] == 251650, str(h0["h1full"]))
+        ok("임의계속 건강보험료 50% 경감 125,825", h0["h1"] == 125825, str(h0["h1"]))
+        ok("임의계속 장기요양 16,530", h0["l1"] == 16530, str(h0["l1"]))
+        ok("임의계속 합계 142,355 (직장 본인부담과 같은 수준)", h0["t1"] == 142355, str(h0["t1"]))
+        ok("소득 0 → 지역 최저보험료 20,160 + 장기요양 2,640 = 22,800", h0["h2"] == 20160 and h0["l2"] == 2640 and h0["t2"] == 22800, f"{h0['h2']}/{h0['l2']}/{h0['t2']}")
+        ok("최저보험료 여부 atMin", h0["atMin"] is True)
+        ok("임의계속 대상 기본 체크", h0["keepEligible"] is True)
         ok("가족 없음 → 피부양자 해당 없음", h0["dep"]["why"] == "none" and h0["dep"]["ok"] is False)
         cases = [
             (dict(familyInsured=True, postIncome=15000000, property=500000000), True, "ok"),
@@ -292,7 +295,7 @@ def run(base: str, live: bool):
             hh = E_val("(p) => window.ExitCompass.health(Object.assign({}, window.ExitCompass.DEFAULTS, p))", patch)
             ok(f"피부양자 {patch} → {why}", hh["dep"]["ok"] is okv and hh["dep"]["why"] == why, str(hh["dep"]))
         h_inc = E_val("() => window.ExitCompass.health(Object.assign({}, window.ExitCompass.DEFAULTS, {postIncome: 12000000}))")
-        ok("지역가입자 소득분: 연 1,200만 → 월 71,900 · 합계 81,348", h_inc["h2"] == 71900 and h_inc["t2"] == 81348, f"{h_inc['h2']}/{h_inc['t2']}")
+        ok("지역가입자 소득분: 연 1,200만 → 월 71,900 · 합계 81,340", h_inc["h2"] == 71900 and h_inc["t2"] == 81340, f"{h_inc['h2']}/{h_inc['t2']}")
 
         # ── UI 조작 ──
         print("\n[5] 화면 조작 (딸깍 3클릭 흐름)")
@@ -356,7 +359,7 @@ def run(base: str, live: bool):
         # 건강보험 UI
         pg.check("#family-insured")
         pg.wait_for_timeout(300)
-        ok("가족 직장가입자 체크 → 피부양자 요건 충족", txt("#h-dep-tag") == "요건 충족", txt("#h-dep-tag"))
+        ok("가족 직장가입자 체크 → 피부양자 가능성 있음", txt("#h-dep-tag") == "가능성 있음", txt("#h-dep-tag"))
         pg.fill("#property", "950000000")
         pg.wait_for_timeout(400)
         ok("재산 9.5억 → 피부양자 불가", txt("#h-dep-tag") == "불가", txt("#h-dep-tag"))
@@ -364,7 +367,44 @@ def run(base: str, live: bool):
         pg.fill("#post-income", "15000000")
         pg.wait_for_timeout(500)
         ok("과표 6억·소득 1,500만 → 소득 초과", txt("#h-dep-tag") == "소득 초과", txt("#h-dep-tag"))
-        ok("지역가입자 소득분 표시(연 1,500만 → 101,685원)", "101,685원" in txt("#h-region"), txt("#h-region"))
+        ok("지역가입자 소득분 표시(연 1,500만 → 101,675원)", "101,675원" in txt("#h-region"), txt("#h-region"))
+        # 65세 특례: 수당 지급 시점이 6개월 인정 뒤(180일)로 당겨짐
+        pg.click("#reset")
+        pg.wait_for_timeout(500)
+        pg.fill("#age", "65")
+        pg.wait_for_timeout(500)
+        c65 = E_val("""() => { const E=window.ExitCompass; const s=Object.assign({},E.DEFAULTS,{age:65}); const c=E.calc(s);
+          const before = E.cumA(s,c,221), at = E.cumA(s,c,223);
+          const expectBefore = c.counted*c.d + c.reDaily*(221-c.t);
+          return {lumpDay:c.lumpDay, eligible:c.eligible, allowance:c.allowance, before, at, expectBefore, reDaily:c.reDaily, N:c.N}; }""")
+        ok("65세 특례(3년) → 210일 · lumpDay = 42+180 = 222", c65["N"] == 210 and c65["lumpDay"] == 222, f"{c65['N']}/{c65['lumpDay']}")
+        ok("65세 특례 221일째엔 수당 전, 223일째엔 수당 포함(소득 2일분 포함)", abs(c65["before"] - c65["expectBefore"]) < 1 and abs((c65["at"] - c65["before"]) - (c65["allowance"] + c65["reDaily"]*2)) < 1, f"{c65['before']}/{c65['at']}/{c65['expectBefore']}")
+        ok("65세 특례 체크리스트 문구", "65세 이상 특례" in pg.inner_text("#check-list") or "65세 이상 특례" in pg.inner_text("#pa-lump-label") or "6개월 특례" in pg.inner_text("#pa-lump-label"), pg.inner_text("#pa-lump-label"))
+        ok("65세 특례 경로 A 라벨 6개월", "6개월" in txt("#pa-lump-label"), txt("#pa-lump-label"))
+        pg.fill("#age", "35")
+        pg.wait_for_timeout(400)
+        ok("35세 경로 A 라벨 12개월", "12개월" in txt("#pa-lump-label"), txt("#pa-lump-label"))
+        # 지급 제외 사유 체크 → 수당 0원
+        pg.check("#excl-recent")
+        pg.wait_for_timeout(800)
+        ok("2년 내 수령 체크 → 수당 0원", txt("#k-allow") == "0원", txt("#k-allow"))
+        ok("제외 사유 문구", "지급 제외 사유" in txt("#v-sub"), txt("#v-sub"))
+        pg.uncheck("#excl-recent")
+        pg.wait_for_timeout(800)
+        ok("제외 해제 → 수당 복귀", "4,937,250원" in txt("#k-allow"))
+        pg.check("#excl-rehire")
+        pg.wait_for_timeout(700)
+        ok("재고용 체크 → 수당 0원", txt("#k-allow") == "0원")
+        pg.uncheck("#excl-rehire")
+        pg.wait_for_timeout(300)
+        # 임의계속 대상 체크박스
+        pg.uncheck("#keep-eligible")
+        pg.wait_for_timeout(400)
+        ok("임의계속 대상 아님 체크 → 태그 변경", txt("#h-keep-tag") == "대상 아님·확인 필요", txt("#h-keep-tag"))
+        pg.check("#keep-eligible")
+        pg.wait_for_timeout(300)
+        ok("임의계속 대상 체크 → 조건 충족", txt("#h-keep-tag") == "대상 조건 충족")
+
         # 인쇄 스타일
         pg.emulate_media(media="print")
         ok("인쇄: 상단바 숨김", pg.evaluate("getComputedStyle(document.querySelector('.top')).display") == "none")

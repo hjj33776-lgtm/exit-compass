@@ -24,15 +24,19 @@
     WAITING: 7,                 // 대기기간 7일 (고용보험법 제49조)
     WAGE_LIMIT_NEW: 3000000,    // 고시 제2026-71호 (2026-11-01 이후 수급자격 인정 신청)
     WAGE_LIMIT_OLD: 5740000,    // 고시 제2024-60호 (2026-10-31까지 신청)
-    HMC: { rate: 0.0719, ltc: 0.9448, ltcRatio: 0.9448 / 7.19, propPoint: 211.5 },
-    DEP: { income: 20000000, incomeHi: 10000000, propLow: 540000000, propHigh: 900000000 }
+    HMC: { rate: 0.0719, ltc: 0.9448, ltcRatio: 0.9448 / 7.19, propPoint: 211.5,
+           keepFactor: 0.5,           // 보험료 경감고시 제9조: 임의계속가입자 보수월액보험료 50% 경감
+           regionMin: 20160 },        // 월별 건강보험료액의 상한과 하한에 관한 고시(2026): 지역가입자 월 하한 20,160원
+    DEP: { income: 20000000, incomeHi: 10000000, propLow: 540000000, propHigh: 900000000 },
+    SENIOR_EXTRA: 180                   // 65세 이상 특례: 6개월 인정 → 청구 가능 시점(180일)으로 어림
   };
 
   var DEFAULTS = {
     salary: 3500000, years: 3, months: 0, age: 35, disabled: false,
     weeks: 6, reSalary: 2800000, reType: 'job', stay12: true,
     year: '2026', applyAfterNov: true, hours: 8,
-    postIncome: 0, property: 0, familyInsured: false
+    exclRehire: false, exclPromise: false, exclRecent: false,
+    postIncome: 0, property: 0, familyInsured: false, keepEligible: true
   };
   var state = {};
   for (var k0 in DEFAULTS) state[k0] = DEFAULTS[k0];
@@ -97,8 +101,11 @@
     var wageLimit = s.applyAfterNov ? D.WAGE_LIMIT_NEW : D.WAGE_LIMIT_OLD;
     var wageOk = s.reType === 'biz' ? true : (s.reSalary < wageLimit);
     var stayOk = !!s.stay12;
-    var eligible = after14 && halfLeft && wageOk && stayOk;
+    var exclOk = !(s.exclRehire || s.exclPromise || s.exclRecent);
+    var eligible = after14 && halfLeft && wageOk && stayOk && exclOk && R > 0;
     var allowance = eligible ? Math.floor(R * 0.5 * d) : 0;
+    // 청구 시점: 재취업일부터 12개월 뒤(시행령 제86조). 65세 이상 특례는 6개월 인정 뒤 청구 가능 → 180일로 어림
+    var lumpDay = t + (senior65 ? D.SENIOR_EXTRA : 365);
 
     var totalBenefit = N * d;                     // 끝까지 받으면 N × 일액
     var receivedBefore = counted * d;             // 재취업 전날까지 받은 금액
@@ -107,11 +114,12 @@
     var net = reDaily * delta + allowance - R * d; // A − B (둘 다 12개월 지난 시점)
     var forkMonth = t / 30.4375;
     var endMonth = (7 + N) / 30.4375;
-    var lumpMonth = (t + 365) / 30.4375;
+    var lumpMonth = lumpDay / 30.4375;
 
     return {
       totalMonths: totalMonths, N: N, d: d, db: db, t: t, counted: counted, R: R,
-      after14: after14, halfLeft: halfLeft, wageOk: wageOk, stayOk: stayOk, senior65: senior65,
+      after14: after14, halfLeft: halfLeft, wageOk: wageOk, stayOk: stayOk, exclOk: exclOk, senior65: senior65,
+      lumpDay: lumpDay,
       wageLimit: wageLimit, eligible: eligible, allowance: allowance,
       totalBenefit: totalBenefit, receivedBefore: receivedBefore, reDaily: reDaily,
       delta: delta, net: net, forkMonth: forkMonth, endMonth: endMonth, lumpMonth: lumpMonth,
@@ -124,7 +132,7 @@
   /* 누적 현금(실업급여 + 조기재취업수당 + 재취업 소득) — day: 실업 신고일 0일 기준 */
   function cumA(s, c, day) {
     var allow = Math.min(c.counted, Math.max(0, day - D.WAITING)) * c.d;
-    var lump = (c.eligible && day >= c.t + 365) ? c.allowance : 0;
+    var lump = (c.eligible && day >= c.lumpDay) ? c.allowance : 0;
     var salary = c.reDaily * Math.max(0, day - c.t);
     return allow + lump + salary;
   }
@@ -134,23 +142,26 @@
     return allow + salary;
   }
   function horizonDays(c, s) {
-    var h = Math.max(c.t + 365 + 30, 7 + c.N + 30);
+    var h = Math.max(c.lumpDay + 30, 7 + c.N + 30);
     return Math.ceil(h / 30.4375) * 30.4375;
   }
 
   /* ── 건강보험료 3갈래 ───────────────────── */
   function health(s) {
     var r = D.HMC.rate, lr = D.HMC.ltcRatio;
-    // ① 임의계속가입 — 최근 12개월 평균 보수월액(여기서는 퇴사 전 월급) × 7.19% + 장기요양
-    var h1 = Math.round(s.salary * r);
-    var l1 = Math.round(h1 * lr);
+    var floor10 = function (x) { return Math.floor(x / 10) * 10; };
+    // ① 임의계속가입 — 최근 12개월 평균 보수월액 × 7.19% × 50%(경감고시 제9조) + 장기요양 + (보수 외 소득이 있으면 별도)
+    var h1full = Math.round(s.salary * r);
+    var h1 = Math.round(s.salary * r * D.HMC.keepFactor);
+    var l1 = floor10(h1 * lr);
     var t1 = h1 + l1;
-    var empShare = Math.round(h1 / 2) + Math.round(l1 / 2);
-    // ② 지역가입자 — 소득분(연소득/12 × 7.19%) + 재산점수 × 211.5원(별도)
+    // ② 지역가입자 — 소득분(소득월액 × 7.19%) + 재산점수 × 211.5원(별도). 2026년 월 하한 20,160원
     var mIncome = s.postIncome / 12;
-    var h2 = Math.round(mIncome * r);
-    var l2 = Math.round(h2 * lr);
+    var h2raw = Math.round(mIncome * r);
+    var h2 = Math.max(D.HMC.regionMin, h2raw);
+    var l2 = floor10(h2 * lr);
     var t2 = h2 + l2;
+    var atMin = h2raw <= D.HMC.regionMin;
     // ③ 가족 피부양자
     var limitInc, propState;
     if (s.property <= D.DEP.propLow) { limitInc = D.DEP.income; propState = 'low'; }
@@ -161,8 +172,8 @@
     else if (limitInc < 0) { dep.why = 'prop'; }
     else if (s.postIncome > limitInc) { dep.why = 'income'; }
     else { dep.ok = true; dep.why = 'ok'; }
-    return { t1: t1, h1: h1, l1: l1, empShare: empShare,
-             t2: t2, h2: h2, l2: l2, mIncome: mIncome,
+    return { t1: t1, h1: h1, l1: l1, h1full: h1full, keepEligible: !!s.keepEligible,
+             t2: t2, h2: h2, l2: l2, h2raw: h2raw, mIncome: mIncome, atMin: atMin,
              dep: dep };
   }
 
@@ -189,6 +200,10 @@
     $('hours').value = String(state.hours);
     $('stay12').checked = state.stay12;
     $('family-insured').checked = state.familyInsured;
+    $('excl-rehire').checked = state.exclRehire;
+    $('excl-promise').checked = state.exclPromise;
+    $('excl-recent').checked = state.exclRecent;
+    $('keep-eligible').checked = state.keepEligible;
     setPressed('reType', state.reType);
     updateRangeUI();
     syncQuickChips();
@@ -223,10 +238,10 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var key = el.id || el.className;
     var cur = el._val;
+    var token = (animTokens[key] = (animTokens[key] || 0) + 1);   // 이전 프레임 애니메이션 무효화(빠른 갱신 경로 포함)
     if (reduce || cur === undefined || Math.abs(target - cur) > target * 0.9 + 100000) {
       el._val = target; el.textContent = fmt(target); return;
     }
-    var token = (animTokens[key] = (animTokens[key] || 0) + 1);
     var from = cur, start = null, dur = 420;
     function step(ts) {
       if (animTokens[key] !== token) return;
@@ -263,7 +278,7 @@
     if (c.eligible) {
       vmain.innerHTML = '조기재취업수당 <em>' + won(c.allowance) + '</em>';
       vsub.innerHTML = '실업 신고 <b>' + s.weeks + '주</b> 뒤(' + c.t + '일째) 재취업하면 남은 <b>' + c.R + '일</b>의 절반을 ' +
-        '<b>12개월 뒤 한 번에</b> 받아요. 그때까지 실업급여 <b>' + won(c.receivedBefore) + '</b>은 먼저 받고요.';
+        '<b>' + (c.senior65 ? '6개월 이상 고용 인정 뒤(65세 이상 특례)' : '12개월 뒤 한 번에') + '</b> 받아요. 그때까지 실업급여 <b>' + won(c.receivedBefore) + '</b>은 먼저 받고요.';
     } else if (c.R <= 0) {
       vmain.innerHTML = '조기재취업수당 <em>0원</em> — 남은 급여가 없어요';
       vsub.innerHTML = '실업 신고 <b>' + c.t + '일</b>째면 소정급여일수 <b>' + c.N + '일</b>을 이미 다 지난 뒤예요. 재취업을 서두르거나, “끝까지 받기”와 비교해 보세요.';
@@ -273,6 +288,7 @@
       if (!c.halfLeft) reasons.push('소정급여일수의 <b>절반 이상</b>이 남아야 해요(남은 ' + c.R + '일 / ' + c.N + '일)');
       if (!c.wageOk) reasons.push('재취업 월급이 <b>' + comma(c.wageLimit) + '원 미만</b>이어야 해요(지금 ' + won(s.reSalary) + ')');
       if (!c.stayOk) reasons.push('재취업 후 <b>' + (c.senior65 ? '6개월' : '12개월') + ' 이상</b> 계속 일해야 해요');
+      if (!c.exclOk) reasons.push('<b>지급 제외 사유</b>에 해당해요(재고용·사전 채용 약속·2년 내 수령)');
       vmain.innerHTML = '조기재취업수당 <em>0원</em> — 조건이 하나 빠졌어요';
       vsub.innerHTML = reasons.join(' · ');
       cls += ' is-off';
@@ -294,13 +310,14 @@
     $('k-daily-s').textContent = boundTxt;
     $('k-days-s').textContent = c.totalMonths + '개월 · ' + (s.disabled ? '장애인' : (senior ? '50세 이상' : '50세 미만'));
     $('k-total-s').textContent = c.N + '일 × ' + comma(c.d) + '원';
-    $('k-allow-s').textContent = c.eligible ? ('남은 ' + c.R + '일의 절반 · 12개월 뒤 지급') : '요건 미충족';
+    $('k-allow-s').textContent = c.eligible ? ('남은 ' + c.R + '일의 절반 · ' + (c.senior65 ? '6개월 인정 뒤 청구' : '12개월 뒤 지급')) : '요건 미충족';
 
     /* 두 갈래 */
     var hDay = horizonDays(c, s);
     $('pa-total').textContent = won(c.receivedBefore + c.allowance);
     $('pa-allow').textContent = won(c.receivedBefore);
     $('pa-lump').textContent = won(c.allowance);
+    $('pa-lump-label').textContent = '조기재취업수당 (' + (c.senior65 ? '6개월 특례 인정 뒤' : '12개월 뒤') + ')';
     $('pa-salary').textContent = won(s.reSalary * 12);
     $('pa-final').textContent = won(cumA(s, c, hDay));
     $('pa-sub').textContent = s.weeks + '주 뒤 재취업 · 실업급여 + 수당';
@@ -441,12 +458,12 @@
         ' · 지금 ' + won(s.reSalary)]);
     }
     items.push([c.stayOk ? 'ok' : 'no', c.stayOk, (c.senior65 ? '6개월' : '12개월') + ' 이상 계속 고용(사업 영위)',
-      c.senior65 ? '이직일 당시 65세 이상 특례(65세 전부터 피보험자격 유지)' : '사업주가 바뀌어도 기간이 끊기지 않으면 인정']);
+      c.senior65 ? '65세 이상 특례: 이직 당시 65세 이상 + 65세 전부터 피보험자격 유지 + 센터 인정' : '사업주가 바뀌어도 기간이 끊기지 않으면 인정']);
+    items.push([c.exclOk ? 'ok' : 'no', c.exclOk, '지급 제외 사유에 해당하지 않음',
+      c.exclOk ? '재고용·사전 채용 약속·2년 내 수령 아님' : '체크한 제외 사유(재고용·사전 약속·2년 내 수령)에 해당']);
     var ask = [
-      ['최후 이직 사업주(합병·분할 포함) 재고용이 아님', '재고용이면 지급 제외'],
-      ['실업 신고일 전에 채용을 약속받지 않음', '약속이 있으면 지급 제외'],
-      ['최근 2년 안에 조기재취업수당을 받은 적 없음', '고용보험법 제64조②'],
-      ['공무원(가입대상 공무원 제외)·승선근무예비역 등이 아님', '지급 제외 사유']
+      ['공무원(별정직·임기제 등 가입대상 공무원 제외)으로 채용되지 않음', '지급 제외 사유'],
+      ['승선근무예비역·전문연구요원·산업기능요원이 아님', '지급 제외 사유']
     ];
     var html = '';
     for (var i = 0; i < items.length; i++) {
@@ -456,23 +473,26 @@
       html += '<li><span class="chip ask">직접 확인</span><div><b>' + ask[j][0] + '</b> · ' + ask[j][1] + '</div></li>';
     }
     $('check-list').innerHTML = html;
-    $('check-note').innerHTML = '금액은 <b>구직급여일액 × 남은 일수 × 1/2</b>(시행령 제85조). 실제 남은 일수는 고용센터가 정한 실업인정 내역을 기준으로 확인하세요. ' +
-      '청구는 재취업일부터 <b>' + (c.senior65 ? '바로 가능' : '12개월 뒤') + '</b>(시행령 제86조).';
+    $('check-note').innerHTML = '금액은 <b>구직급여일액 × 미지급일수 × 1/2</b>(시행령 제85조). 실제 미지급일수는 고용센터가 정한 실업인정 내역을 기준으로 확인하세요. ' +
+      '청구 시점은 재취업일부터 <b>' + (c.senior65 ? '6개월 이상 고용 인정을 받은 뒤(65세 이상 특례, 즉시 청구 가능)' : '12개월 뒤') + '</b>(시행령 제86조).';
   }
 
   /* ── 건강보험 카드 ───────────────────────── */
   function renderHealth(s, h) {
     $('h-keep').textContent = won(h.t1) + ' /월';
     $('h-keep-sub').innerHTML = '건강 ' + won(h.h1) + ' + 장기요양 ' + won(h.l1) +
-      '<br>직장 다닐 땐 본인 부담 ' + won(h.empShare) + '(절반)이었어요';
+      '<br>보험료율 7.19%의 50% 경감 반영(경감 전 ' + won(h.h1full) + ') · 직장 다닐 때 본인 부담과 같은 수준';
+    var kt = $('h-keep-tag');
+    kt.className = 'tag' + (h.keepEligible ? '' : ' warn');
+    kt.textContent = h.keepEligible ? '대상 조건 충족' : '대상 아님·확인 필요';
     $('h-region').textContent = won(h.t2) + ' + 재산분';
-    $('h-region-sub').innerHTML = s.postIncome > 0
-      ? '연소득 ' + won(s.postIncome) + ' 기준 소득분 (월 ' + won(h.mIncome) + ' × 7.19%) · 재산분은 별도'
-      : '퇴사 후 소득이 없으면 소득분 0원 · 재산(집·토지) 점수 × 211.5원은 별도';
+    $('h-region-sub').innerHTML = h.atMin
+      ? '소득이 적어 <b>최저보험료</b>(건강 20,160 + 장기요양) 적용 · 재산분은 별도'
+      : '연소득 ' + won(s.postIncome) + ' 기준 소득분 (월 ' + won(h.mIncome) + ' × 7.19%) + 장기요양 · 재산분은 별도';
     var depTag = $('h-dep-tag'), depTxt = $('h-dep-txt');
     if (!h.dep.family) {
       depTag.className = 'tag warn'; depTag.textContent = '해당 없음';
-      depTxt.innerHTML = '가족 중 <b>직장가입자</b>가 있어야 피부양자로 올릴 수 있어요. 없으면 지역가입자로 전환돼요.';
+      depTxt.innerHTML = '가족 중 <b>직장가입자</b>가 있어야 피부양자로 등록할 수 있어요. 없으면 지역가입자로 전환돼요.';
     } else if (h.dep.why === 'prop') {
       depTag.className = 'tag no'; depTag.textContent = '불가';
       depTxt.innerHTML = '재산세 과세표준이 <b>9억원</b>을 넘어요. 소득과 관계없이 피부양자가 될 수 없어요.';
@@ -481,9 +501,10 @@
       depTxt.innerHTML = '연 소득 ' + won(s.postIncome) + '이 기준 <b>' + comma(h.dep.limitInc) + '원</b>을 넘어요' +
         (h.dep.propState === 'mid' ? ' (과표 5.4억 초과 → 1,000만원 기준)' : '') + '. 지역가입자로 전환돼요.';
     } else {
-      depTag.className = 'tag'; depTag.textContent = '요건 충족';
+      depTag.className = 'tag'; depTag.textContent = '가능성 있음';
       depTxt.innerHTML = '소득 ' + won(s.postIncome) + ' ≤ ' + comma(h.dep.limitInc) + '원 · 재산 과표 ' + won(s.property) +
-        ' ≤ ' + (h.dep.propState === 'mid' ? '9억원(소득 1,000만원 기준)' : '5.4억원') + '. 생계를 같이 하는지 등 <b>부양요건</b>은 공단 확인이 필요해요.';
+        ' ≤ ' + (h.dep.propState === 'mid' ? '9억원(소득 1,000만원 기준)' : '5.4억원') + '. ' +
+        '<b>부양요건(생계 유지)·사업소득·기혼자 부부 둘 다 충족</b> 여부는 공단 확인이 필요해요.';
     }
   }
 
@@ -512,6 +533,8 @@
       out.weeks = clampNum(out.weeks, 0, 24, DEFAULTS.weeks);
       out.hours = clampNum(out.hours, 4, 8, DEFAULTS.hours);
       out.disabled = !!out.disabled; out.stay12 = out.stay12 !== false; out.familyInsured = !!out.familyInsured;
+      out.exclRehire = !!out.exclRehire; out.exclPromise = !!out.exclPromise; out.exclRecent = !!out.exclRecent;
+      out.keepEligible = out.keepEligible !== false;
       out.applyAfterNov = out.applyAfterNov !== false;
       out.year = String(out.year) === '2025' ? '2025' : '2026';
       out.reType = out.reType === 'biz' ? 'biz' : 'job';
@@ -565,6 +588,10 @@
     $('hours').addEventListener('change', function () { state.hours = Number(this.value); render(); });
     $('stay12').addEventListener('change', function () { state.stay12 = this.checked; render(); });
     $('family-insured').addEventListener('change', function () { state.familyInsured = this.checked; render(); });
+    $('excl-rehire').addEventListener('change', function () { state.exclRehire = this.checked; render(); });
+    $('excl-promise').addEventListener('change', function () { state.exclPromise = this.checked; render(); });
+    $('excl-recent').addEventListener('change', function () { state.exclRecent = this.checked; render(); });
+    $('keep-eligible').addEventListener('change', function () { state.keepEligible = this.checked; render(); });
 
     // 빠른 선택 칩
     var qs = document.querySelectorAll('.qchip');

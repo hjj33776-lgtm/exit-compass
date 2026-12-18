@@ -58,11 +58,11 @@
     <div class="hero-in">
       <div class="hero-copy">
         <p class="eyebrow">2026 실업급여 · 조기재취업수당 비교</p>
-        <h1>퇴사 후, 끝까지 받을까<br><em>일찍 일어날까</em> — 돈으로 비교</h1>
+        <h1>퇴사 후, 끝까지 받을까<br><em>일찍 재취업할까</em> — 돈으로 비교</h1>
         <p class="lede">퇴사 전 월급·가입기간·나이, 재취업 예상 시점만 넣으면 2026년 기준 <b>1일 구직급여일액</b>과 <b>소정급여일수</b>, <b>조기재취업수당</b>, 두 갈래 12개월 현금흐름을 한 화면에서 비교해요. 퇴사 후 <b>건강보험료 세 갈래</b>도 덤으로 챙겨요.</p>
         <ul class="chips">
           <li>2026 상한 68,100원</li>
-          <li>하한 66,048원</li>
+          <li>하한 66,048원(8시간)</li>
           <li>120 ~ 270일</li>
           <li>조기재취업수당 50%</li>
           <li>입력값 서버 전송 0</li>
@@ -131,8 +131,8 @@
   <!-- ── 계산 워크스페이스 ─────────────────── -->
   <section class="sec" id="scan">
     <div class="sec-head">
-      <p class="kicker">모의 계산 · 입력 3가지</p>
-      <h2>세 가지만 고르면, 두 갈래 길이 보입니다</h2>
+      <p class="kicker">모의 계산 · 입력 3단계</p>
+      <h2>세 단계로 고르면, 두 갈래 길이 보입니다</h2>
       <p class="sub">퇴사 전 <b>월급·가입기간·나이</b>를 넣고, <b>재취업 시점</b> 슬라이더를 움직여 보세요. 결과는 바로 옆에서 실시간으로 바뀝니다.</p>
     </div>
 
@@ -210,6 +210,12 @@
             <p class="hint"><b>2026-11-01 이후 수급자격 신청자</b>는 재취업 월평균 임금(세전)이 <b>월 300만원 이상</b>이면 조기재취업수당이 지급 제외돼요. 300만을 눌러 차이를 확인해 보세요.</p>
           </div>
           <label class="check"><input id="stay12" type="checkbox" checked><span>재취업 후 <b>12개월 이상</b> 계속 다닐 예정이에요 (65세 이상은 6개월)</span></label>
+          <div class="exclbox">
+            <p class="excltitle">해당하면 체크하세요 — 지급 제외 사유 (기본: 모두 아님)</p>
+            <label class="check"><input id="excl-rehire" type="checkbox"><span>최후 이직 사업주(합병·분할 포함)에게 <b>재고용</b>됐어요</span></label>
+            <label class="check"><input id="excl-promise" type="checkbox"><span>실업 신고 <b>이전에 채용을 약속</b>받았어요</span></label>
+            <label class="check"><input id="excl-recent" type="checkbox"><span><b>2년 안에</b> 조기재취업수당을 받은 적이 있어요</span></label>
+          </div>
         </div>
 
         <details class="adv">
@@ -270,7 +276,7 @@
             <p class="pa" id="pa-total"></p>
             <ul>
               <li><span>실업급여 (재취업 전까지)</span><b id="pa-allow"></b></li>
-              <li><span>조기재취업수당 (12개월 뒤)</span><b id="pa-lump"></b></li>
+              <li><span id="pa-lump-label">조기재취업수당 (12개월 뒤)</span><b id="pa-lump"></b></li>
               <li><span>재취업 후 12개월 소득</span><b id="pa-salary"></b></li>
               <li class="tot"><span>그래프 끝 누적 현금</span><b id="pa-final"></b></li>
             </ul>
@@ -295,7 +301,7 @@
         </div>
 
         <div class="chart-card">
-          <div class="chart-head"><h3>누적 현금 그래프 — 두 갈래 길</h3><span id="chart-range"></span></div>
+          <div class="chart-head"><h3>세전 누적 현금 그래프 — 두 갈래 길</h3><span id="chart-range"></span></div>
           <div id="chart"></div>
           <p class="legend"><span class="la"><i></i>조기재취업 (A)</span><span class="lb"><i></i>끝까지 수급 (B)</span><span class="ll"><i></i>재취업 시점</span></p>
           <p class="chart-foot">실업급여는 매일 같은 비율로 쌓이고, 재취업 소득은 재취업일부터 매일 쌓인다고 본 어림 그래프예요(끝까지 수급 쪽은 급여가 끝난 다음 날 같은 월급으로 재취업한다고 가정). 실제 입금일은 실업인정 주기(1~4주)에 따라 며칠 차이 날 수 있어요.</p>
@@ -314,7 +320,7 @@
           </div>
         </details>
 
-        <p class="result-note">※ 모의 계산 참고용이에요. 실제 수급 자격·소정급여일수·구직급여일액·조기재취업수당은 고용24와 관할 고용센터의 심사·결정을 따릅니다. 표시 금액은 세전이며, 재취업 소득은 입력한 월급이 그대로 유지된다고 가정했어요.</p>
+        <p class="result-note">※ 모의 계산 참고용이에요. 실제 수급 자격·소정급여일수·구직급여일액·조기재취업수당은 고용24와 관할 고용센터의 심사·결정을 따릅니다. 표시 금액은 <b>세전(소득·건보료 공제 전) 수입</b>이며, 퇴사 직후 실업 신고하고(수급기간은 이직일 다음 날부터 12개월) 재취업 소득은 입력한 월급이 그대로 유지된다고 가정했어요.</p>
       </aside>
     </div>
   </section>
@@ -333,20 +339,21 @@
           <span class="lbl">퇴사 후 예상 연 소득 (이자·배당·임대·프리랜서 등)</span>
           <span class="money"><i>₩</i><input id="post-income" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="post-income-hint"><small>원</small></span>
         </label>
-        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. 이자·배당은 합계 1,000만원 이하면 피부양자 소득에 안 잡혀요.</p>
+        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. 이자·배당은 합계 1,000만원 이하면 피부양자 소득에 안 잡혀요. 사업·근로·연금 소득은 50%만 반영돼요.</p>
 
         <label class="field" for="property">
-          <span class="lbl">재산세 과세표준 합계 (집·토지·건물, 모르면 0원)</span>
+          <span class="lbl">재산세 과세표준 합계 (집·토지·건물)</span>
           <span class="money"><i>₩</i><input id="property" type="text" inputmode="numeric" autocomplete="off" value="0"><small>원</small></span>
         </label>
-        <p class="hint">공시가격이 아니라 재산세 과세표준이에요. 1세대 1주택이면 과표 <b>5.4억 ≈ 공시가격 12억</b>, <b>9억 ≈ 공시가격 20억</b>쯤이에요.</p>
+        <p class="hint">공시가격이 아니라 재산세 과세표준이에요. 재산이 없으면 0원. 1세대 1주택이면 과표 <b>5.4억 ≈ 공시가격 12억</b>, <b>9억 ≈ 공시가격 20억</b>쯤이에요. 모르면 0원으로 두되 결과는 <b>가능성</b>으로만 보고 공단 피부양자 조회로 확인하세요.</p>
 
         <label class="check"><input id="family-insured" type="checkbox"><span>가족 중 <b>직장가입자</b>가 있어요 (배우자·부모·자녀 등)</span></label>
+        <label class="check"><input id="keep-eligible" type="checkbox" checked><span>퇴직 전 18개월 중 <b>1년(365일) 이상</b> 직장가입자였어요 (임의계속가입 대상)</span></label>
 
         <div class="hnotes hfix">
-          <p><b>임의계속가입</b> — 퇴직 전 18개월 중 <b>365일 이상</b> 직장가입자였다면 퇴직 후 최초 지역보험료 납부기한에서 2개월 이내에 신청. 최대 <b>36개월</b>. 지역보험료보다 적을 때만 골라요.</p>
-          <p><b>지역가입자</b> — 소득월액 × 7.19% + 재산점수 × 211.5원(2026년). 재산분은 공단 모의계산에서 확인하세요.</p>
-          <p><b>피부양자</b> — 소득 합계 연 2,000만원 이하(재산 과표 5.4억 초과~9억 이하는 1,000만원 이하), 과표 9억 초과는 불가. 기혼자는 부부 모두 충족해야 해요.</p>
+          <p><b>임의계속가입</b> — 퇴직 전 18개월 중 <b>365일 이상</b> 직장가입자였다면 퇴직 후 최초 지역보험료 납부기한에서 2개월 이내에 신청. 최대 <b>36개월</b>. 보험료는 <b>최근 12개월 평균 보수월액 × 7.19% × 50%(경감)</b> + 장기요양이고, 보수 외 소득이 있으면 그 보험료가 따로 붙어요. 임의계속보험료가 지역보험료보다 <b>적을 때만</b> 신청할 수 있어요.</p>
+          <p><b>지역가입자</b> — 소득월액 × 7.19% + 재산점수 × 211.5원(2026년). 소득이 적어도 <b>월 하한 20,160원</b>(장기요양 포함 약 22,800원)은 나와요. 재산분은 공단 모의계산에서 확인하세요.</p>
+          <p><b>피부양자</b> — 소득 합계 연 2,000만원 이하(재산 과표 5.4억 초과~9억 이하는 1,000만원 이하), 과표 9억 초과는 불가. 사업자등록이 있으면 사업소득 0원이어야 하고(등록 없으면 연 500만원까지), 주택임대소득·기혼자 부부 모두 충족·형제자매 과표 1.8억 요건도 따로 봐요.</p>
         </div>
       </div>
 
@@ -354,16 +361,16 @@
         <div class="hcard h1">
           <div class="hn">1</div>
           <div>
-            <h3>임의계속가입 — 퇴사 전 직장보험료 그대로</h3>
-            <p>직장가입자 신분을 유지해요. 전액 본인 부담이라 직장 다닐 때의 두 배예요.</p>
+            <h3>임의계속가입 — 퇴사 전 직장보험료 수준 그대로</h3>
+            <p>직장가입자 신분을 유지해요. 보수월액보험료의 50%를 경감받아 직장 다닐 때 본인 부담과 같은 수준이에요.</p>
           </div>
-          <div class="hv"><b id="h-keep"></b><span id="h-keep-sub"></span><span class="tag" style="display:inline-block">최대 36개월</span></div>
+          <div class="hv"><b id="h-keep"></b><span id="h-keep-sub"></span><span class="tag" id="h-keep-tag" style="display:inline-block">대상 조건 충족</span></div>
         </div>
         <div class="hcard h2">
           <div class="hn">2</div>
           <div>
             <h3>지역가입자 — 소득 + 재산으로 매겨요</h3>
-            <p>퇴사 후 소득이 없으면 소득분은 0원, 재산(집·토지) 점수만 붙어요.</p>
+            <p>소득이 없어도 최저보험료(월 20,160원)는 나오고, 재산(집·토지·전월세) 점수가 더해져요.</p>
           </div>
           <div class="hv"><b id="h-region"></b><span id="h-region-sub"></span><span class="tag warn" style="display:inline-block">+ 재산분 별도</span></div>
         </div>
@@ -420,7 +427,7 @@
       <li><b>실업인정일마다 출석·신고</b><span>1~4주마다. 1차 실업인정 때 보통 15일분이 들어와요.</span></li>
       <li><b>재취업은 신고 14일 뒤·절반 남기고</b><span>이 둘 중 하나만 어겨도 조기재취업수당이 사라져요.</span></li>
       <li><b>12개월 계속 고용·사업</b><span>사업주가 바뀌어도 기간이 끊기지 않으면 인정. 65세 이상은 6개월 특례.</span></li>
-      <li><b>조기재취업수당 청구</b><span>재취업일부터 12개월 뒤. 고용24 → 실업급여 → 취업촉진수당 → 조기재취업수당.</span></li>
+      <li><b>조기재취업수당 청구</b><span>재취업일부터 12개월 뒤(65세 이상 특례는 6개월 인정 뒤). 고용24 → 실업급여 → 취업촉진수당 → 조기재취업수당.</span></li>
     </ol>
   </section>
 
@@ -440,7 +447,7 @@
           <li><b>12개월 이상 계속 고용</b>되거나 <b>12개월 이상 사업을 영위</b>. 이직일 당시 65세 이상(65세 전부터 피보험자격을 유지한 사람)은 6개월 이상 계속 고용·사업으로 인정받으면 됨</li>
           <li>재취업 월평균 임금이 고시 기준 <b>미만</b>: 2026-11-01 이후 수급자격 인정 신청자는 월 <b>300만원</b>, 2026-10-31 이전 신청자는 월 <b>574만원</b>. 자영업은 이 임금 기준이 없어요</li>
         </ul>
-        <p class="foot">금액 = <b>구직급여일액 × 미지급일수 × 1/2</b>. 재취업 전날까지 받은 급여와 별도로, 재취업일부터 12개월 뒤(65세 이상 특례는 곧바로) 청구해 받아요.</p>
+        <p class="foot">금액 = <b>구직급여일액 × 미지급일수 × 1/2</b>. 재취업 전날까지 받은 급여와 별도로, 재취업일부터 12개월 뒤 청구해 받아요. 65세 이상 특례는 6개월 이상 고용 인정을 받은 뒤 청구할 수 있어요.</p>
       </div>
       <div class="rule b">
         <h3><i>지급 제외</i> 이런 경우에는 못 받아요</h3>
@@ -471,7 +478,7 @@
       </details>
       <details>
         <summary>월급이 얼마면 상한·하한이 적용되나요?</summary>
-        <p>1일 평균임금(월급 × 12 ÷ 365)의 60%가 하한보다 낮으면 하한, 상한보다 높으면 상한이에요. 2026년 8시간 기준으로 월급(세전, 상여 포함)이 <b>약 335만원 아래면 하한 66,048원</b>, <b>약 345만원 위면 상한 68,100원</b>이에요. 그 사이는 60%가 그대로 들어가요. 실제 1일 평균임금은 퇴직 전 3개월 임금 총액을 그 기간 일수로 나눠 정해요.</p>
+        <p>1일 평균임금(월급 × 12 ÷ 365로 어림)의 60%가 하한보다 낮으면 하한, 상한보다 높으면 상한이에요. 2026년 8시간 기준으로 월급(세전, 상여 포함)이 <b>약 335만원 아래면 하한 66,048원</b>, <b>약 345만원 위면 상한 68,100원</b>이에요. 그 사이는 60%가 그대로 들어가요. 실제 기초일액은 퇴직 전 3개월 임금 총액을 그 기간 총일수로 나눈 평균임금이고, 평균임금이 <b>통상임금보다 낮으면 통상임금</b>을 기초일액으로 봐요(고용보험법 제45조②, 일용근로자는 예외). 하한액은 1일 소정근로시간에 비례해서 4시간이면 33,024원이에요.</p>
       </details>
       <details>
         <summary>재취업을 언제까지 하면 수당을 받나요?</summary>
@@ -479,7 +486,7 @@
       </details>
       <details>
         <summary>12개월을 못 채우고 그만두면요?</summary>
-        <p>조기재취업수당은 받지 못해요. 다만 수급기간(이직일 다음 날부터 12개월)이 끝나지 않았고 남은 소정급여일수가 있으면 <b>실업급여를 다시 이어서</b> 받을 수 있어요. 수급자격증을 보관하고 재이직·폐업 사실을 고용센터에 알리세요.</p>
+        <p>조기재취업수당은 받지 못해요. 다만 수급기간(이직일 다음 날부터 12개월)이 끝나지 않았고 남은 소정급여일수가 있으면 <b>실업급여를 다시 이어서</b> 받을 수 있어요. 수급자격증을 보관하고 재이직·폐업 사실을 고용센터에 알리세요. 65세 이상 특례(이직일 당시 65세 이상이면서 65세 전부터 피보험자격을 유지한 사람)는 6개월 이상 고용·사업을 인정받으면 바로 청구할 수 있어요.</p>
       </details>
       <details>
         <summary>자영업·프리랜서로 시작하면요?</summary>
@@ -507,19 +514,20 @@
       <table class="sources">
         <thead><tr><th>항목</th><th>근거</th><th>확인일</th></tr></thead>
         <tbody>
-          <tr><td>2026년 구직급여 1일 상한 68,100원 · 하한 66,048원, 소정급여일수표</td><td><a href="https://www.moel.go.kr/common/downloadFile.do?bbs_id=23&amp;bbs_seq=20260200945&amp;file_ext=pdf&amp;file_seq=20260201644" target="_blank" rel="noopener">고용노동부 「고용보험 안내」(2026년 2월 기준)</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000329198" target="_blank" rel="noopener">고용노동부 1350 상담(2026-09-16)</a></td><td>2026-12-18</td></tr>
-          <tr><td>구직급여일액 = 평균임금의 60%, 상한·하한</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제45조·제46조</a> · <a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">시행령 제68조(급여기초임금일액 상한 113,500원)</a></td><td>2026-12-18</td></tr>
+          <tr><td>2026년 구직급여 1일 상한 68,100원 · 하한 66,048원(1일 8시간 기준), 소정급여일수표</td><td><a href="https://www.moel.go.kr/common/downloadFile.do?bbs_id=23&amp;bbs_seq=20260200945&amp;file_ext=pdf&amp;file_seq=20260201644" target="_blank" rel="noopener">고용노동부 「고용보험 안내」(2026년 2월 기준)</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000329198" target="_blank" rel="noopener">고용노동부 1350 상담(2026-09-16)</a></td><td>2026-12-18</td></tr>
+          <tr><td>구직급여일액 = 기초일액의 60%, 상한·하한, 통상임금 보정</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제45조(② 통상임금)·제46조</a> · <a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">시행령 제68조(급여기초임금일액 상한 113,500원)</a></td><td>2026-12-18</td></tr>
           <tr><td>소정급여일수 120~270일 (별표 1)</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제50조·별표 1</a></td><td>2026-12-18</td></tr>
           <tr><td>대기기간 7일 (실업 신고일부터 계산)</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제49조</a></td><td>2026-12-18</td></tr>
           <tr><td>수급 요건: 이직 전 18개월간 피보험단위기간 180일 이상</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제40조</a> · 고용노동부 「고용보험 안내」</td><td>2026-12-18</td></tr>
           <tr><td>2026년 최저임금 10,320원 (월 2,156,880원)</td><td><a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121" target="_blank" rel="noopener">고용노동부 고시 제2025-47호</a> · <a href="https://moel.go.kr/news/enews/report/enewsView.do?bbs_id=12&amp;news_seq=18144" target="_blank" rel="noopener">보도자료(2025-08-05)</a></td><td>2026-12-18</td></tr>
-          <tr><td>상한 68,100원 인상 (6년 만, 2026-01-01 이후 이직자)</td><td><a href="https://www.yna.co.kr/view/AKR20251215113000530" target="_blank" rel="noopener">연합뉴스 2025-12-16</a> · 고용보험법 시행령 개정(대통령령 제35934호)</td><td>2026-12-18</td></tr>
+          <tr><td>상한 68,100원 인상 (6년 만, 2026-01-01 이후 이직자)</td><td><a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">고용보험법 시행령(대통령령 제35934호, 2026-01-01 시행)</a> · <a href="https://www.yna.co.kr/view/AKR20251215113000530" target="_blank" rel="noopener">연합뉴스 2025-12-16</a></td><td>2026-12-18</td></tr>
           <tr><td>조기재취업수당 요건·금액·청구 (14일, 1/2, 12개월, 65세 특례, 2년 제한)</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제64조</a> · <a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">시행령 제84~86조</a> · <a href="https://www.easylaw.go.kr/" target="_blank" rel="noopener">찾기 쉬운 생활법령 「실업급여」(2026-11-15 기준)</a></td><td>2026-12-18</td></tr>
           <tr><td>조기재취업수당 지급제외 임금액 월 300만원 (2026-11-01 시행)</td><td><a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000287094&amp;chrClsCd=010202" target="_blank" rel="noopener">고용노동부 고시 제2026-71호</a></td><td>2026-12-18</td></tr>
           <tr><td>종전 지급제외 임금액 월 574만원 (2025-01-01~2026-10-31)</td><td><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000251270" target="_blank" rel="noopener">고용노동부 고시 제2024-60호</a></td><td>2026-12-18</td></tr>
           <tr><td>2026년 건강보험료율 7.19% · 장기요양 0.9448% · 재산점수당 211.5원</td><td><a href="https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?articleNo=11008009&amp;mode=view" target="_blank" rel="noopener">국민건강보험 「2026년도 보험료율 기준 안내」(2025-12-26)</a></td><td>2026-12-18</td></tr>
-          <tr><td>임의계속가입 (18개월 중 365일 이상, 최대 36개월, 신청기한 2개월)</td><td><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?articleNo=10946871&amp;mode=view" target="_blank" rel="noopener">국민건강보험 「임의계속가입자 가입 안내」</a></td><td>2026-12-18</td></tr>
-          <tr><td>피부양자 소득·재산 기준 (연 2,000만원 / 과표 5.4억·9억)</td><td><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험 「피부양자 자격의 인정기준」</a> · 국민건강보험법 시행규칙 별표 1의2</td><td>2026-12-18</td></tr>
+          <tr><td>임의계속가입 (18개월 중 365일 이상, 최대 36개월, 신청기한 2개월, 보수월액보험료 50% 경감)</td><td><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?articleNo=10946871&amp;mode=view" target="_blank" rel="noopener">국민건강보험 「임의계속가입자 가입 안내」</a> · <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000270516" target="_blank" rel="noopener">보험료 경감고시(제2025-221호) 제9조</a></td><td>2026-12-18</td></tr>
+          <tr><td>지역가입자 월 보험료 하한 20,160원 (2026-01-01 시행)</td><td><a href="https://law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000270472" target="_blank" rel="noopener">월별 건강보험료액의 상한과 하한에 관한 고시(제2025-222호) 제3조</a></td><td>2026-12-18</td></tr>
+          <tr><td>피부양자 소득·재산 기준 (연 2,000만원 / 과표 5.4억·9억, 사업소득·부양요건)</td><td><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험 「피부양자 자격의 인정기준」</a> · 국민건강보험법 시행규칙 별표 1의2</td><td>2026-12-18</td></tr>
         </tbody>
       </table>
     </div>
@@ -531,9 +539,10 @@
       <b>알려 둡니다 — 모의 계산 참고용입니다.</b>
       <ul>
         <li>이 도구는 고용노동부·고용24·국민건강보험공단의 공식 서비스가 아니에요. 실제 수급 자격·소정급여일수·구직급여일액·조기재취업수당은 <b>고용센터의 심사와 결정</b>을 따라요.</li>
-        <li>1일 평균임금은 최근 3개월 평균 월급을 365일로 나눈 어림값이에요. 실제 1일 평균임금은 퇴직 전 3개월의 임금 총액을 그 기간 일수로 나눠 정하고, 상여·수당·소정근로시간에 따라 달라져요.</li>
+        <li>1일 평균임금은 최근 3개월 평균 월급 × 12 ÷ 365로 어림했어요. 실제 기초일액은 퇴직 전 3개월의 임금 총액을 그 기간 총일수로 나눈 평균임금으로 정하고, 평균임금이 통상임금보다 낮으면 통상임금을 써요(일용근로자는 예외). 상여·수당·소정근로시간에 따라 달라져요.</li>
+        <li>퇴사 직후 실업 신고하고 이직일 다음 날부터 12개월인 수급기간 안에 받는다고 가정했어요. 예술인·노무제공자·일용근로자·초단시간 근로자는 피보험단위기간·수급 요건이 다를 수 있어요.</li>
         <li>조기재취업수당의 미지급일수는 실제 실업인정·지급 내역으로 고용센터가 정해요. 이 계산은 재취업 전날까지 매일 급여가 쌓인다고 가정했어요.</li>
-        <li>건강보험료는 2026년 요율로 계산한 어림값이고, 지역가입자 재산 점수·경감·연말 정산·보수외소득에 따라 달라져요. 공단 모의계산과 지사 안내가 기준이에요.</li>
+        <li>건강보험료는 2026년 요율로 계산한 어림값이에요. 임의계속가입은 보험료 경감(보수월액보험료의 50%)을 반영하고 보수 외 소득월액보험료는 따지지 않았어요. 지역가입자는 소득분과 최저보험료만 반영했고 재산 점수·경감·연말 정산에 따라 달라져요. 공단 모의계산과 지사 안내가 기준이에요.</li>
         <li>이직 사유가 자발적이면 원칙적으로 구직급여를 받을 수 없어요(정당한 사유는 예외). 수급자격부터 고용센터(1350)에서 확인하세요.</li>
         <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구·외부 저장이 없어요.</li>
       </ul>

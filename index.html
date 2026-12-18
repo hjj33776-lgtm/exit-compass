@@ -177,6 +177,9 @@ select:focus,input[type=number]:focus{outline:0;border-color:var(--cyan);box-sha
 .hint{margin:7px 0 0;font-size:12.2px;color:var(--muted);line-height:1.5}
 .hint b{color:var(--ink-2)}
 .check{display:flex;align-items:flex-start;gap:9px;margin-top:10px;font-size:13px;color:var(--ink-2);font-weight:580;cursor:pointer;line-height:1.45}
+.exclbox{margin-top:12px;padding:10px 12px 8px;border-radius:13px;background:#F6FAFC;border:1px solid var(--line)}
+.excltitle{margin:0 0 2px;font-size:11.8px;font-weight:720;color:var(--muted);letter-spacing:-.005em}
+.exclbox .check{margin-top:7px;font-size:12.6px}
 .check input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--cyan)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#EAF1F6;border-radius:12px;padding:4px}
 .seg button{border:0;border-radius:9px;padding:9px 8px;font-size:13.4px;font-weight:680;background:transparent;color:var(--ink-2);min-height:40px}
@@ -645,11 +648,11 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     <div class="hero-in">
       <div class="hero-copy">
         <p class="eyebrow">2026 실업급여 · 조기재취업수당 비교</p>
-        <h1>퇴사 후, 끝까지 받을까<br><em>일찍 일어날까</em> — 돈으로 비교</h1>
+        <h1>퇴사 후, 끝까지 받을까<br><em>일찍 재취업할까</em> — 돈으로 비교</h1>
         <p class="lede">퇴사 전 월급·가입기간·나이, 재취업 예상 시점만 넣으면 2026년 기준 <b>1일 구직급여일액</b>과 <b>소정급여일수</b>, <b>조기재취업수당</b>, 두 갈래 12개월 현금흐름을 한 화면에서 비교해요. 퇴사 후 <b>건강보험료 세 갈래</b>도 덤으로 챙겨요.</p>
         <ul class="chips">
           <li>2026 상한 68,100원</li>
-          <li>하한 66,048원</li>
+          <li>하한 66,048원(8시간)</li>
           <li>120 ~ 270일</li>
           <li>조기재취업수당 50%</li>
           <li>입력값 서버 전송 0</li>
@@ -794,16 +797,16 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     </span>
   </summary>
   <dl class="pf-words-list">
-      <div><dt>구직급여일액</dt><dd>하루치 실업급여. 퇴직 전 평균임금의 60%가 기본이고, 2026년엔 하루 <b>66,048~68,100원</b>으로 묶여요.</dd></div>
+      <div><dt>구직급여일액</dt><dd>하루치 실업급여. 퇴직 전 평균임금의 60%가 기본이고, 2026년 <b>1일 8시간 기준</b> 하루 <b>66,048~68,100원</b>으로 묶여요.</dd></div>
       <div><dt>소정급여일수</dt><dd>받을 수 있는 실업급여 일수. 가입기간과 나이로 정해져 <b>120~270일</b>이에요.</dd></div>
       <div><dt>평균임금</dt><dd>퇴직 직전 3개월 동안 받은 임금을 그 기간 일수로 나눈 하루 평균. 상여·수당도 들어가요.</dd></div>
       <div><dt>대기기간</dt><dd>실업 신고일부터 <b>7일</b>. 이 기간에는 실업급여를 받지 못해요(건설일용 제외).</dd></div>
       <div><dt>피보험단위기간</dt><dd>보수를 받은 날. 이직 전 18개월 동안 <b>180일 이상</b>이어야 수급자격이 생겨요.</dd></div>
       <div><dt>조기재취업수당</dt><dd>실업급여를 절반 이상 남기고 일찍 재취업해 12개월 이상 계속 일하면, 남은 급여의 절반을 한 번에 받는 돈.</dd></div>
       <div><dt>미지급일수</dt><dd>아직 받지 않은 소정급여일수. 조기재취업수당은 이 일수의 절반에 하루치 급여를 곱한 금액이에요.</dd></div>
-      <div><dt>임의계속가입</dt><dd>퇴사 후에도 직장가입자 보험료(전액 본인 부담)를 최대 36개월 낼 수 있는 제도. 지역보험료보다 적을 때만 선택해요.</dd></div>
-      <div><dt>지역가입자</dt><dd>직장·피부양자가 아닌 사람. 소득월액 × 7.19%에 재산 점수 × 211.5원을 더해 내요.</dd></div>
-      <div><dt>피부양자</dt><dd>직장가입자 가족으로 얹혀 건강보험료를 안 내는 상태. 소득 연 2,000만원, 재산세 과표 5.4억원(초과~9억은 소득 1,000만원) 이하여야 해요.</dd></div>
+      <div><dt>임의계속가입</dt><dd>퇴사 후에도 직장가입자 보험료(보험료율 7.19%의 <b>50% 경감</b>)를 최대 36개월 낼 수 있는 제도. 지역보험료보다 적을 때만 신청할 수 있어요.</dd></div>
+      <div><dt>지역가입자</dt><dd>직장·피부양자가 아닌 사람. 소득월액 × 7.19%에 재산 점수 × 211.5원을 더해 내고, 소득이 적어도 월 하한 <b>20,160원</b>은 나와요.</dd></div>
+      <div><dt>피부양자</dt><dd>직장가입자의 피부양자로 등록돼 건강보험료를 안 내는 상태. 소득 연 2,000만원, 재산세 과표 5.4억원(초과~9억은 소득 1,000만원) 이하여야 해요.</dd></div>
   </dl>
 </details>
 </div>
@@ -811,8 +814,8 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
   <!-- ── 계산 워크스페이스 ─────────────────── -->
   <section class="sec" id="scan">
     <div class="sec-head">
-      <p class="kicker">모의 계산 · 입력 3가지</p>
-      <h2>세 가지만 고르면, 두 갈래 길이 보입니다</h2>
+      <p class="kicker">모의 계산 · 입력 3단계</p>
+      <h2>세 단계로 고르면, 두 갈래 길이 보입니다</h2>
       <p class="sub">퇴사 전 <b>월급·가입기간·나이</b>를 넣고, <b>재취업 시점</b> 슬라이더를 움직여 보세요. 결과는 바로 옆에서 실시간으로 바뀝니다.</p>
     </div>
 
@@ -890,6 +893,12 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
             <p class="hint"><b>2026-11-01 이후 수급자격 신청자</b>는 재취업 월평균 임금(세전)이 <b>월 300만원 이상</b>이면 조기재취업수당이 지급 제외돼요. 300만을 눌러 차이를 확인해 보세요.</p>
           </div>
           <label class="check"><input id="stay12" type="checkbox" checked><span>재취업 후 <b>12개월 이상</b> 계속 다닐 예정이에요 (65세 이상은 6개월)</span></label>
+          <div class="exclbox">
+            <p class="excltitle">해당하면 체크하세요 — 지급 제외 사유 (기본: 모두 아님)</p>
+            <label class="check"><input id="excl-rehire" type="checkbox"><span>최후 이직 사업주(합병·분할 포함)에게 <b>재고용</b>됐어요</span></label>
+            <label class="check"><input id="excl-promise" type="checkbox"><span>실업 신고 <b>이전에 채용을 약속</b>받았어요</span></label>
+            <label class="check"><input id="excl-recent" type="checkbox"><span><b>2년 안에</b> 조기재취업수당을 받은 적이 있어요</span></label>
+          </div>
         </div>
 
         <details class="adv">
@@ -950,7 +959,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
             <p class="pa" id="pa-total"></p>
             <ul>
               <li><span>실업급여 (재취업 전까지)</span><b id="pa-allow"></b></li>
-              <li><span>조기재취업수당 (12개월 뒤)</span><b id="pa-lump"></b></li>
+              <li><span id="pa-lump-label">조기재취업수당 (12개월 뒤)</span><b id="pa-lump"></b></li>
               <li><span>재취업 후 12개월 소득</span><b id="pa-salary"></b></li>
               <li class="tot"><span>그래프 끝 누적 현금</span><b id="pa-final"></b></li>
             </ul>
@@ -975,7 +984,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
         </div>
 
         <div class="chart-card">
-          <div class="chart-head"><h3>누적 현금 그래프 — 두 갈래 길</h3><span id="chart-range"></span></div>
+          <div class="chart-head"><h3>세전 누적 현금 그래프 — 두 갈래 길</h3><span id="chart-range"></span></div>
           <div id="chart"></div>
           <p class="legend"><span class="la"><i></i>조기재취업 (A)</span><span class="lb"><i></i>끝까지 수급 (B)</span><span class="ll"><i></i>재취업 시점</span></p>
           <p class="chart-foot">실업급여는 매일 같은 비율로 쌓이고, 재취업 소득은 재취업일부터 매일 쌓인다고 본 어림 그래프예요(끝까지 수급 쪽은 급여가 끝난 다음 날 같은 월급으로 재취업한다고 가정). 실제 입금일은 실업인정 주기(1~4주)에 따라 며칠 차이 날 수 있어요.</p>
@@ -994,7 +1003,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           </div>
         </details>
 
-        <p class="result-note">※ 모의 계산 참고용이에요. 실제 수급 자격·소정급여일수·구직급여일액·조기재취업수당은 고용24와 관할 고용센터의 심사·결정을 따릅니다. 표시 금액은 세전이며, 재취업 소득은 입력한 월급이 그대로 유지된다고 가정했어요.</p>
+        <p class="result-note">※ 모의 계산 참고용이에요. 실제 수급 자격·소정급여일수·구직급여일액·조기재취업수당은 고용24와 관할 고용센터의 심사·결정을 따릅니다. 표시 금액은 <b>세전(소득·건보료 공제 전) 수입</b>이며, 퇴사 직후 실업 신고하고(수급기간은 이직일 다음 날부터 12개월) 재취업 소득은 입력한 월급이 그대로 유지된다고 가정했어요.</p>
       </aside>
     </div>
   </section>
@@ -1013,20 +1022,21 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           <span class="lbl">퇴사 후 예상 연 소득 (이자·배당·임대·프리랜서 등)</span>
           <span class="money"><i>₩</i><input id="post-income" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="post-income-hint"><small>원</small></span>
         </label>
-        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. 이자·배당은 합계 1,000만원 이하면 피부양자 소득에 안 잡혀요.</p>
+        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. 이자·배당은 합계 1,000만원 이하면 피부양자 소득에 안 잡혀요. 사업·근로·연금 소득은 50%만 반영돼요.</p>
 
         <label class="field" for="property">
-          <span class="lbl">재산세 과세표준 합계 (집·토지·건물, 모르면 0원)</span>
+          <span class="lbl">재산세 과세표준 합계 (집·토지·건물)</span>
           <span class="money"><i>₩</i><input id="property" type="text" inputmode="numeric" autocomplete="off" value="0"><small>원</small></span>
         </label>
-        <p class="hint">공시가격이 아니라 재산세 과세표준이에요. 1세대 1주택이면 과표 <b>5.4억 ≈ 공시가격 12억</b>, <b>9억 ≈ 공시가격 20억</b>쯤이에요.</p>
+        <p class="hint">공시가격이 아니라 재산세 과세표준이에요. 재산이 없으면 0원. 1세대 1주택이면 과표 <b>5.4억 ≈ 공시가격 12억</b>, <b>9억 ≈ 공시가격 20억</b>쯤이에요. 모르면 0원으로 두되 결과는 <b>가능성</b>으로만 보고 공단 피부양자 조회로 확인하세요.</p>
 
         <label class="check"><input id="family-insured" type="checkbox"><span>가족 중 <b>직장가입자</b>가 있어요 (배우자·부모·자녀 등)</span></label>
+        <label class="check"><input id="keep-eligible" type="checkbox" checked><span>퇴직 전 18개월 중 <b>1년(365일) 이상</b> 직장가입자였어요 (임의계속가입 대상)</span></label>
 
         <div class="hnotes hfix">
-          <p><b>임의계속가입</b> — 퇴직 전 18개월 중 <b>365일 이상</b> 직장가입자였다면 퇴직 후 최초 지역보험료 납부기한에서 2개월 이내에 신청. 최대 <b>36개월</b>. 지역보험료보다 적을 때만 골라요.</p>
-          <p><b>지역가입자</b> — 소득월액 × 7.19% + 재산점수 × 211.5원(2026년). 재산분은 공단 모의계산에서 확인하세요.</p>
-          <p><b>피부양자</b> — 소득 합계 연 2,000만원 이하(재산 과표 5.4억 초과~9억 이하는 1,000만원 이하), 과표 9억 초과는 불가. 기혼자는 부부 모두 충족해야 해요.</p>
+          <p><b>임의계속가입</b> — 퇴직 전 18개월 중 <b>365일 이상</b> 직장가입자였다면 퇴직 후 최초 지역보험료 납부기한에서 2개월 이내에 신청. 최대 <b>36개월</b>. 보험료는 <b>최근 12개월 평균 보수월액 × 7.19% × 50%(경감)</b> + 장기요양이고, 보수 외 소득이 있으면 그 보험료가 따로 붙어요. 임의계속보험료가 지역보험료보다 <b>적을 때만</b> 신청할 수 있어요.</p>
+          <p><b>지역가입자</b> — 소득월액 × 7.19% + 재산점수 × 211.5원(2026년). 소득이 적어도 <b>월 하한 20,160원</b>(장기요양 포함 약 22,800원)은 나와요. 재산분은 공단 모의계산에서 확인하세요.</p>
+          <p><b>피부양자</b> — 소득 합계 연 2,000만원 이하(재산 과표 5.4억 초과~9억 이하는 1,000만원 이하), 과표 9억 초과는 불가. 사업자등록이 있으면 사업소득 0원이어야 하고(등록 없으면 연 500만원까지), 주택임대소득·기혼자 부부 모두 충족·형제자매 과표 1.8억 요건도 따로 봐요.</p>
         </div>
       </div>
 
@@ -1034,16 +1044,16 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
         <div class="hcard h1">
           <div class="hn">1</div>
           <div>
-            <h3>임의계속가입 — 퇴사 전 직장보험료 그대로</h3>
-            <p>직장가입자 신분을 유지해요. 전액 본인 부담이라 직장 다닐 때의 두 배예요.</p>
+            <h3>임의계속가입 — 퇴사 전 직장보험료 수준 그대로</h3>
+            <p>직장가입자 신분을 유지해요. 보수월액보험료의 50%를 경감받아 직장 다닐 때 본인 부담과 같은 수준이에요.</p>
           </div>
-          <div class="hv"><b id="h-keep"></b><span id="h-keep-sub"></span><span class="tag" style="display:inline-block">최대 36개월</span></div>
+          <div class="hv"><b id="h-keep"></b><span id="h-keep-sub"></span><span class="tag" id="h-keep-tag" style="display:inline-block">대상 조건 충족</span></div>
         </div>
         <div class="hcard h2">
           <div class="hn">2</div>
           <div>
             <h3>지역가입자 — 소득 + 재산으로 매겨요</h3>
-            <p>퇴사 후 소득이 없으면 소득분은 0원, 재산(집·토지) 점수만 붙어요.</p>
+            <p>소득이 없어도 최저보험료(월 20,160원)는 나오고, 재산(집·토지·전월세) 점수가 더해져요.</p>
           </div>
           <div class="hv"><b id="h-region"></b><span id="h-region-sub"></span><span class="tag warn" style="display:inline-block">+ 재산분 별도</span></div>
         </div>
@@ -1100,7 +1110,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       <li><b>실업인정일마다 출석·신고</b><span>1~4주마다. 1차 실업인정 때 보통 15일분이 들어와요.</span></li>
       <li><b>재취업은 신고 14일 뒤·절반 남기고</b><span>이 둘 중 하나만 어겨도 조기재취업수당이 사라져요.</span></li>
       <li><b>12개월 계속 고용·사업</b><span>사업주가 바뀌어도 기간이 끊기지 않으면 인정. 65세 이상은 6개월 특례.</span></li>
-      <li><b>조기재취업수당 청구</b><span>재취업일부터 12개월 뒤. 고용24 → 실업급여 → 취업촉진수당 → 조기재취업수당.</span></li>
+      <li><b>조기재취업수당 청구</b><span>재취업일부터 12개월 뒤(65세 이상 특례는 6개월 인정 뒤). 고용24 → 실업급여 → 취업촉진수당 → 조기재취업수당.</span></li>
     </ol>
   </section>
 
@@ -1120,7 +1130,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           <li><b>12개월 이상 계속 고용</b>되거나 <b>12개월 이상 사업을 영위</b>. 이직일 당시 65세 이상(65세 전부터 피보험자격을 유지한 사람)은 6개월 이상 계속 고용·사업으로 인정받으면 됨</li>
           <li>재취업 월평균 임금이 고시 기준 <b>미만</b>: 2026-11-01 이후 수급자격 인정 신청자는 월 <b>300만원</b>, 2026-10-31 이전 신청자는 월 <b>574만원</b>. 자영업은 이 임금 기준이 없어요</li>
         </ul>
-        <p class="foot">금액 = <b>구직급여일액 × 미지급일수 × 1/2</b>. 재취업 전날까지 받은 급여와 별도로, 재취업일부터 12개월 뒤(65세 이상 특례는 곧바로) 청구해 받아요.</p>
+        <p class="foot">금액 = <b>구직급여일액 × 미지급일수 × 1/2</b>. 재취업 전날까지 받은 급여와 별도로, 재취업일부터 12개월 뒤 청구해 받아요. 65세 이상 특례는 6개월 이상 고용 인정을 받은 뒤 청구할 수 있어요.</p>
       </div>
       <div class="rule b">
         <h3><i>지급 제외</i> 이런 경우에는 못 받아요</h3>
@@ -1151,7 +1161,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       </details>
       <details>
         <summary>월급이 얼마면 상한·하한이 적용되나요?</summary>
-        <p>1일 평균임금(월급 × 12 ÷ 365)의 60%가 하한보다 낮으면 하한, 상한보다 높으면 상한이에요. 2026년 8시간 기준으로 월급(세전, 상여 포함)이 <b>약 335만원 아래면 하한 66,048원</b>, <b>약 345만원 위면 상한 68,100원</b>이에요. 그 사이는 60%가 그대로 들어가요. 실제 1일 평균임금은 퇴직 전 3개월 임금 총액을 그 기간 일수로 나눠 정해요.</p>
+        <p>1일 평균임금(월급 × 12 ÷ 365로 어림)의 60%가 하한보다 낮으면 하한, 상한보다 높으면 상한이에요. 2026년 8시간 기준으로 월급(세전, 상여 포함)이 <b>약 335만원 아래면 하한 66,048원</b>, <b>약 345만원 위면 상한 68,100원</b>이에요. 그 사이는 60%가 그대로 들어가요. 실제 기초일액은 퇴직 전 3개월 임금 총액을 그 기간 총일수로 나눈 평균임금이고, 평균임금이 <b>통상임금보다 낮으면 통상임금</b>을 기초일액으로 봐요(고용보험법 제45조②, 일용근로자는 예외). 하한액은 1일 소정근로시간에 비례해서 4시간이면 33,024원이에요.</p>
       </details>
       <details>
         <summary>재취업을 언제까지 하면 수당을 받나요?</summary>
@@ -1159,7 +1169,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       </details>
       <details>
         <summary>12개월을 못 채우고 그만두면요?</summary>
-        <p>조기재취업수당은 받지 못해요. 다만 수급기간(이직일 다음 날부터 12개월)이 끝나지 않았고 남은 소정급여일수가 있으면 <b>실업급여를 다시 이어서</b> 받을 수 있어요. 수급자격증을 보관하고 재이직·폐업 사실을 고용센터에 알리세요.</p>
+        <p>조기재취업수당은 받지 못해요. 다만 수급기간(이직일 다음 날부터 12개월)이 끝나지 않았고 남은 소정급여일수가 있으면 <b>실업급여를 다시 이어서</b> 받을 수 있어요. 수급자격증을 보관하고 재이직·폐업 사실을 고용센터에 알리세요. 65세 이상 특례(이직일 당시 65세 이상이면서 65세 전부터 피보험자격을 유지한 사람)는 6개월 이상 고용·사업을 인정받으면 바로 청구할 수 있어요.</p>
       </details>
       <details>
         <summary>자영업·프리랜서로 시작하면요?</summary>
@@ -1187,19 +1197,20 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       <table class="sources">
         <thead><tr><th>항목</th><th>근거</th><th>확인일</th></tr></thead>
         <tbody>
-          <tr><td>2026년 구직급여 1일 상한 68,100원 · 하한 66,048원, 소정급여일수표</td><td><a href="https://www.moel.go.kr/common/downloadFile.do?bbs_id=23&amp;bbs_seq=20260200945&amp;file_ext=pdf&amp;file_seq=20260201644" target="_blank" rel="noopener">고용노동부 「고용보험 안내」(2026년 2월 기준)</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000329198" target="_blank" rel="noopener">고용노동부 1350 상담(2026-09-16)</a></td><td>2026-12-18</td></tr>
-          <tr><td>구직급여일액 = 평균임금의 60%, 상한·하한</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제45조·제46조</a> · <a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">시행령 제68조(급여기초임금일액 상한 113,500원)</a></td><td>2026-12-18</td></tr>
+          <tr><td>2026년 구직급여 1일 상한 68,100원 · 하한 66,048원(1일 8시간 기준), 소정급여일수표</td><td><a href="https://www.moel.go.kr/common/downloadFile.do?bbs_id=23&amp;bbs_seq=20260200945&amp;file_ext=pdf&amp;file_seq=20260201644" target="_blank" rel="noopener">고용노동부 「고용보험 안내」(2026년 2월 기준)</a> · <a href="https://1350.moel.go.kr/rtmview.do?id=1000329198" target="_blank" rel="noopener">고용노동부 1350 상담(2026-09-16)</a></td><td>2026-12-18</td></tr>
+          <tr><td>구직급여일액 = 기초일액의 60%, 상한·하한, 통상임금 보정</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제45조(② 통상임금)·제46조</a> · <a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">시행령 제68조(급여기초임금일액 상한 113,500원)</a></td><td>2026-12-18</td></tr>
           <tr><td>소정급여일수 120~270일 (별표 1)</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제50조·별표 1</a></td><td>2026-12-18</td></tr>
           <tr><td>대기기간 7일 (실업 신고일부터 계산)</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제49조</a></td><td>2026-12-18</td></tr>
           <tr><td>수급 요건: 이직 전 18개월간 피보험단위기간 180일 이상</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제40조</a> · 고용노동부 「고용보험 안내」</td><td>2026-12-18</td></tr>
           <tr><td>2026년 최저임금 10,320원 (월 2,156,880원)</td><td><a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250800121" target="_blank" rel="noopener">고용노동부 고시 제2025-47호</a> · <a href="https://moel.go.kr/news/enews/report/enewsView.do?bbs_id=12&amp;news_seq=18144" target="_blank" rel="noopener">보도자료(2025-08-05)</a></td><td>2026-12-18</td></tr>
-          <tr><td>상한 68,100원 인상 (6년 만, 2026-01-01 이후 이직자)</td><td><a href="https://www.yna.co.kr/view/AKR20251215113000530" target="_blank" rel="noopener">연합뉴스 2025-12-16</a> · 고용보험법 시행령 개정(대통령령 제35934호)</td><td>2026-12-18</td></tr>
+          <tr><td>상한 68,100원 인상 (6년 만, 2026-01-01 이후 이직자)</td><td><a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">고용보험법 시행령(대통령령 제35934호, 2026-01-01 시행)</a> · <a href="https://www.yna.co.kr/view/AKR20251215113000530" target="_blank" rel="noopener">연합뉴스 2025-12-16</a></td><td>2026-12-18</td></tr>
           <tr><td>조기재취업수당 요건·금액·청구 (14일, 1/2, 12개월, 65세 특례, 2년 제한)</td><td><a href="https://www.law.go.kr/법령/고용보험법" target="_blank" rel="noopener">고용보험법 제64조</a> · <a href="https://www.law.go.kr/법령/고용보험법시행령" target="_blank" rel="noopener">시행령 제84~86조</a> · <a href="https://www.easylaw.go.kr/" target="_blank" rel="noopener">찾기 쉬운 생활법령 「실업급여」(2026-11-15 기준)</a></td><td>2026-12-18</td></tr>
           <tr><td>조기재취업수당 지급제외 임금액 월 300만원 (2026-11-01 시행)</td><td><a href="https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000287094&amp;chrClsCd=010202" target="_blank" rel="noopener">고용노동부 고시 제2026-71호</a></td><td>2026-12-18</td></tr>
           <tr><td>종전 지급제외 임금액 월 574만원 (2025-01-01~2026-10-31)</td><td><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000251270" target="_blank" rel="noopener">고용노동부 고시 제2024-60호</a></td><td>2026-12-18</td></tr>
           <tr><td>2026년 건강보험료율 7.19% · 장기요양 0.9448% · 재산점수당 211.5원</td><td><a href="https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?articleNo=11008009&amp;mode=view" target="_blank" rel="noopener">국민건강보험 「2026년도 보험료율 기준 안내」(2025-12-26)</a></td><td>2026-12-18</td></tr>
-          <tr><td>임의계속가입 (18개월 중 365일 이상, 최대 36개월, 신청기한 2개월)</td><td><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?articleNo=10946871&amp;mode=view" target="_blank" rel="noopener">국민건강보험 「임의계속가입자 가입 안내」</a></td><td>2026-12-18</td></tr>
-          <tr><td>피부양자 소득·재산 기준 (연 2,000만원 / 과표 5.4억·9억)</td><td><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험 「피부양자 자격의 인정기준」</a> · 국민건강보험법 시행규칙 별표 1의2</td><td>2026-12-18</td></tr>
+          <tr><td>임의계속가입 (18개월 중 365일 이상, 최대 36개월, 신청기한 2개월, 보수월액보험료 50% 경감)</td><td><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?articleNo=10946871&amp;mode=view" target="_blank" rel="noopener">국민건강보험 「임의계속가입자 가입 안내」</a> · <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000270516" target="_blank" rel="noopener">보험료 경감고시(제2025-221호) 제9조</a></td><td>2026-12-18</td></tr>
+          <tr><td>지역가입자 월 보험료 하한 20,160원 (2026-01-01 시행)</td><td><a href="https://law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000270472" target="_blank" rel="noopener">월별 건강보험료액의 상한과 하한에 관한 고시(제2025-222호) 제3조</a></td><td>2026-12-18</td></tr>
+          <tr><td>피부양자 소득·재산 기준 (연 2,000만원 / 과표 5.4억·9억, 사업소득·부양요건)</td><td><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험 「피부양자 자격의 인정기준」</a> · 국민건강보험법 시행규칙 별표 1의2</td><td>2026-12-18</td></tr>
         </tbody>
       </table>
     </div>
@@ -1211,9 +1222,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       <b>알려 둡니다 — 모의 계산 참고용입니다.</b>
       <ul>
         <li>이 도구는 고용노동부·고용24·국민건강보험공단의 공식 서비스가 아니에요. 실제 수급 자격·소정급여일수·구직급여일액·조기재취업수당은 <b>고용센터의 심사와 결정</b>을 따라요.</li>
-        <li>1일 평균임금은 최근 3개월 평균 월급을 365일로 나눈 어림값이에요. 실제 1일 평균임금은 퇴직 전 3개월의 임금 총액을 그 기간 일수로 나눠 정하고, 상여·수당·소정근로시간에 따라 달라져요.</li>
+        <li>1일 평균임금은 최근 3개월 평균 월급 × 12 ÷ 365로 어림했어요. 실제 기초일액은 퇴직 전 3개월의 임금 총액을 그 기간 총일수로 나눈 평균임금으로 정하고, 평균임금이 통상임금보다 낮으면 통상임금을 써요(일용근로자는 예외). 상여·수당·소정근로시간에 따라 달라져요.</li>
+        <li>퇴사 직후 실업 신고하고 이직일 다음 날부터 12개월인 수급기간 안에 받는다고 가정했어요. 예술인·노무제공자·일용근로자·초단시간 근로자는 피보험단위기간·수급 요건이 다를 수 있어요.</li>
         <li>조기재취업수당의 미지급일수는 실제 실업인정·지급 내역으로 고용센터가 정해요. 이 계산은 재취업 전날까지 매일 급여가 쌓인다고 가정했어요.</li>
-        <li>건강보험료는 2026년 요율로 계산한 어림값이고, 지역가입자 재산 점수·경감·연말 정산·보수외소득에 따라 달라져요. 공단 모의계산과 지사 안내가 기준이에요.</li>
+        <li>건강보험료는 2026년 요율로 계산한 어림값이에요. 임의계속가입은 보험료 경감(보수월액보험료의 50%)을 반영하고 보수 외 소득월액보험료는 따지지 않았어요. 지역가입자는 소득분과 최저보험료만 반영했고 재산 점수·경감·연말 정산에 따라 달라져요. 공단 모의계산과 지사 안내가 기준이에요.</li>
         <li>이직 사유가 자발적이면 원칙적으로 구직급여를 받을 수 없어요(정당한 사유는 예외). 수급자격부터 고용센터(1350)에서 확인하세요.</li>
         <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구·외부 저장이 없어요.</li>
       </ul>
@@ -1361,15 +1373,19 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     WAITING: 7,                 // 대기기간 7일 (고용보험법 제49조)
     WAGE_LIMIT_NEW: 3000000,    // 고시 제2026-71호 (2026-11-01 이후 수급자격 인정 신청)
     WAGE_LIMIT_OLD: 5740000,    // 고시 제2024-60호 (2026-10-31까지 신청)
-    HMC: { rate: 0.0719, ltc: 0.9448, ltcRatio: 0.9448 / 7.19, propPoint: 211.5 },
-    DEP: { income: 20000000, incomeHi: 10000000, propLow: 540000000, propHigh: 900000000 }
+    HMC: { rate: 0.0719, ltc: 0.9448, ltcRatio: 0.9448 / 7.19, propPoint: 211.5,
+           keepFactor: 0.5,           // 보험료 경감고시 제9조: 임의계속가입자 보수월액보험료 50% 경감
+           regionMin: 20160 },        // 월별 건강보험료액의 상한과 하한에 관한 고시(2026): 지역가입자 월 하한 20,160원
+    DEP: { income: 20000000, incomeHi: 10000000, propLow: 540000000, propHigh: 900000000 },
+    SENIOR_EXTRA: 180                   // 65세 이상 특례: 6개월 인정 → 청구 가능 시점(180일)으로 어림
   };
 
   var DEFAULTS = {
     salary: 3500000, years: 3, months: 0, age: 35, disabled: false,
     weeks: 6, reSalary: 2800000, reType: 'job', stay12: true,
     year: '2026', applyAfterNov: true, hours: 8,
-    postIncome: 0, property: 0, familyInsured: false
+    exclRehire: false, exclPromise: false, exclRecent: false,
+    postIncome: 0, property: 0, familyInsured: false, keepEligible: true
   };
   var state = {};
   for (var k0 in DEFAULTS) state[k0] = DEFAULTS[k0];
@@ -1434,8 +1450,11 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     var wageLimit = s.applyAfterNov ? D.WAGE_LIMIT_NEW : D.WAGE_LIMIT_OLD;
     var wageOk = s.reType === 'biz' ? true : (s.reSalary < wageLimit);
     var stayOk = !!s.stay12;
-    var eligible = after14 && halfLeft && wageOk && stayOk;
+    var exclOk = !(s.exclRehire || s.exclPromise || s.exclRecent);
+    var eligible = after14 && halfLeft && wageOk && stayOk && exclOk && R > 0;
     var allowance = eligible ? Math.floor(R * 0.5 * d) : 0;
+    // 청구 시점: 재취업일부터 12개월 뒤(시행령 제86조). 65세 이상 특례는 6개월 인정 뒤 청구 가능 → 180일로 어림
+    var lumpDay = t + (senior65 ? D.SENIOR_EXTRA : 365);
 
     var totalBenefit = N * d;                     // 끝까지 받으면 N × 일액
     var receivedBefore = counted * d;             // 재취업 전날까지 받은 금액
@@ -1444,11 +1463,12 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     var net = reDaily * delta + allowance - R * d; // A − B (둘 다 12개월 지난 시점)
     var forkMonth = t / 30.4375;
     var endMonth = (7 + N) / 30.4375;
-    var lumpMonth = (t + 365) / 30.4375;
+    var lumpMonth = lumpDay / 30.4375;
 
     return {
       totalMonths: totalMonths, N: N, d: d, db: db, t: t, counted: counted, R: R,
-      after14: after14, halfLeft: halfLeft, wageOk: wageOk, stayOk: stayOk, senior65: senior65,
+      after14: after14, halfLeft: halfLeft, wageOk: wageOk, stayOk: stayOk, exclOk: exclOk, senior65: senior65,
+      lumpDay: lumpDay,
       wageLimit: wageLimit, eligible: eligible, allowance: allowance,
       totalBenefit: totalBenefit, receivedBefore: receivedBefore, reDaily: reDaily,
       delta: delta, net: net, forkMonth: forkMonth, endMonth: endMonth, lumpMonth: lumpMonth,
@@ -1461,7 +1481,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
   /* 누적 현금(실업급여 + 조기재취업수당 + 재취업 소득) — day: 실업 신고일 0일 기준 */
   function cumA(s, c, day) {
     var allow = Math.min(c.counted, Math.max(0, day - D.WAITING)) * c.d;
-    var lump = (c.eligible && day >= c.t + 365) ? c.allowance : 0;
+    var lump = (c.eligible && day >= c.lumpDay) ? c.allowance : 0;
     var salary = c.reDaily * Math.max(0, day - c.t);
     return allow + lump + salary;
   }
@@ -1471,23 +1491,26 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     return allow + salary;
   }
   function horizonDays(c, s) {
-    var h = Math.max(c.t + 365 + 30, 7 + c.N + 30);
+    var h = Math.max(c.lumpDay + 30, 7 + c.N + 30);
     return Math.ceil(h / 30.4375) * 30.4375;
   }
 
   /* ── 건강보험료 3갈래 ───────────────────── */
   function health(s) {
     var r = D.HMC.rate, lr = D.HMC.ltcRatio;
-    // ① 임의계속가입 — 최근 12개월 평균 보수월액(여기서는 퇴사 전 월급) × 7.19% + 장기요양
-    var h1 = Math.round(s.salary * r);
-    var l1 = Math.round(h1 * lr);
+    var floor10 = function (x) { return Math.floor(x / 10) * 10; };
+    // ① 임의계속가입 — 최근 12개월 평균 보수월액 × 7.19% × 50%(경감고시 제9조) + 장기요양 + (보수 외 소득이 있으면 별도)
+    var h1full = Math.round(s.salary * r);
+    var h1 = Math.round(s.salary * r * D.HMC.keepFactor);
+    var l1 = floor10(h1 * lr);
     var t1 = h1 + l1;
-    var empShare = Math.round(h1 / 2) + Math.round(l1 / 2);
-    // ② 지역가입자 — 소득분(연소득/12 × 7.19%) + 재산점수 × 211.5원(별도)
+    // ② 지역가입자 — 소득분(소득월액 × 7.19%) + 재산점수 × 211.5원(별도). 2026년 월 하한 20,160원
     var mIncome = s.postIncome / 12;
-    var h2 = Math.round(mIncome * r);
-    var l2 = Math.round(h2 * lr);
+    var h2raw = Math.round(mIncome * r);
+    var h2 = Math.max(D.HMC.regionMin, h2raw);
+    var l2 = floor10(h2 * lr);
     var t2 = h2 + l2;
+    var atMin = h2raw <= D.HMC.regionMin;
     // ③ 가족 피부양자
     var limitInc, propState;
     if (s.property <= D.DEP.propLow) { limitInc = D.DEP.income; propState = 'low'; }
@@ -1498,8 +1521,8 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     else if (limitInc < 0) { dep.why = 'prop'; }
     else if (s.postIncome > limitInc) { dep.why = 'income'; }
     else { dep.ok = true; dep.why = 'ok'; }
-    return { t1: t1, h1: h1, l1: l1, empShare: empShare,
-             t2: t2, h2: h2, l2: l2, mIncome: mIncome,
+    return { t1: t1, h1: h1, l1: l1, h1full: h1full, keepEligible: !!s.keepEligible,
+             t2: t2, h2: h2, l2: l2, h2raw: h2raw, mIncome: mIncome, atMin: atMin,
              dep: dep };
   }
 
@@ -1526,6 +1549,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     $('hours').value = String(state.hours);
     $('stay12').checked = state.stay12;
     $('family-insured').checked = state.familyInsured;
+    $('excl-rehire').checked = state.exclRehire;
+    $('excl-promise').checked = state.exclPromise;
+    $('excl-recent').checked = state.exclRecent;
+    $('keep-eligible').checked = state.keepEligible;
     setPressed('reType', state.reType);
     updateRangeUI();
     syncQuickChips();
@@ -1560,10 +1587,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var key = el.id || el.className;
     var cur = el._val;
+    var token = (animTokens[key] = (animTokens[key] || 0) + 1);   // 이전 프레임 애니메이션 무효화(빠른 갱신 경로 포함)
     if (reduce || cur === undefined || Math.abs(target - cur) > target * 0.9 + 100000) {
       el._val = target; el.textContent = fmt(target); return;
     }
-    var token = (animTokens[key] = (animTokens[key] || 0) + 1);
     var from = cur, start = null, dur = 420;
     function step(ts) {
       if (animTokens[key] !== token) return;
@@ -1600,7 +1627,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     if (c.eligible) {
       vmain.innerHTML = '조기재취업수당 <em>' + won(c.allowance) + '</em>';
       vsub.innerHTML = '실업 신고 <b>' + s.weeks + '주</b> 뒤(' + c.t + '일째) 재취업하면 남은 <b>' + c.R + '일</b>의 절반을 ' +
-        '<b>12개월 뒤 한 번에</b> 받아요. 그때까지 실업급여 <b>' + won(c.receivedBefore) + '</b>은 먼저 받고요.';
+        '<b>' + (c.senior65 ? '6개월 이상 고용 인정 뒤(65세 이상 특례)' : '12개월 뒤 한 번에') + '</b> 받아요. 그때까지 실업급여 <b>' + won(c.receivedBefore) + '</b>은 먼저 받고요.';
     } else if (c.R <= 0) {
       vmain.innerHTML = '조기재취업수당 <em>0원</em> — 남은 급여가 없어요';
       vsub.innerHTML = '실업 신고 <b>' + c.t + '일</b>째면 소정급여일수 <b>' + c.N + '일</b>을 이미 다 지난 뒤예요. 재취업을 서두르거나, “끝까지 받기”와 비교해 보세요.';
@@ -1610,6 +1637,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       if (!c.halfLeft) reasons.push('소정급여일수의 <b>절반 이상</b>이 남아야 해요(남은 ' + c.R + '일 / ' + c.N + '일)');
       if (!c.wageOk) reasons.push('재취업 월급이 <b>' + comma(c.wageLimit) + '원 미만</b>이어야 해요(지금 ' + won(s.reSalary) + ')');
       if (!c.stayOk) reasons.push('재취업 후 <b>' + (c.senior65 ? '6개월' : '12개월') + ' 이상</b> 계속 일해야 해요');
+      if (!c.exclOk) reasons.push('<b>지급 제외 사유</b>에 해당해요(재고용·사전 채용 약속·2년 내 수령)');
       vmain.innerHTML = '조기재취업수당 <em>0원</em> — 조건이 하나 빠졌어요';
       vsub.innerHTML = reasons.join(' · ');
       cls += ' is-off';
@@ -1631,13 +1659,14 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     $('k-daily-s').textContent = boundTxt;
     $('k-days-s').textContent = c.totalMonths + '개월 · ' + (s.disabled ? '장애인' : (senior ? '50세 이상' : '50세 미만'));
     $('k-total-s').textContent = c.N + '일 × ' + comma(c.d) + '원';
-    $('k-allow-s').textContent = c.eligible ? ('남은 ' + c.R + '일의 절반 · 12개월 뒤 지급') : '요건 미충족';
+    $('k-allow-s').textContent = c.eligible ? ('남은 ' + c.R + '일의 절반 · ' + (c.senior65 ? '6개월 인정 뒤 청구' : '12개월 뒤 지급')) : '요건 미충족';
 
     /* 두 갈래 */
     var hDay = horizonDays(c, s);
     $('pa-total').textContent = won(c.receivedBefore + c.allowance);
     $('pa-allow').textContent = won(c.receivedBefore);
     $('pa-lump').textContent = won(c.allowance);
+    $('pa-lump-label').textContent = '조기재취업수당 (' + (c.senior65 ? '6개월 특례 인정 뒤' : '12개월 뒤') + ')';
     $('pa-salary').textContent = won(s.reSalary * 12);
     $('pa-final').textContent = won(cumA(s, c, hDay));
     $('pa-sub').textContent = s.weeks + '주 뒤 재취업 · 실업급여 + 수당';
@@ -1778,12 +1807,12 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
         ' · 지금 ' + won(s.reSalary)]);
     }
     items.push([c.stayOk ? 'ok' : 'no', c.stayOk, (c.senior65 ? '6개월' : '12개월') + ' 이상 계속 고용(사업 영위)',
-      c.senior65 ? '이직일 당시 65세 이상 특례(65세 전부터 피보험자격 유지)' : '사업주가 바뀌어도 기간이 끊기지 않으면 인정']);
+      c.senior65 ? '65세 이상 특례: 이직 당시 65세 이상 + 65세 전부터 피보험자격 유지 + 센터 인정' : '사업주가 바뀌어도 기간이 끊기지 않으면 인정']);
+    items.push([c.exclOk ? 'ok' : 'no', c.exclOk, '지급 제외 사유에 해당하지 않음',
+      c.exclOk ? '재고용·사전 채용 약속·2년 내 수령 아님' : '체크한 제외 사유(재고용·사전 약속·2년 내 수령)에 해당']);
     var ask = [
-      ['최후 이직 사업주(합병·분할 포함) 재고용이 아님', '재고용이면 지급 제외'],
-      ['실업 신고일 전에 채용을 약속받지 않음', '약속이 있으면 지급 제외'],
-      ['최근 2년 안에 조기재취업수당을 받은 적 없음', '고용보험법 제64조②'],
-      ['공무원(가입대상 공무원 제외)·승선근무예비역 등이 아님', '지급 제외 사유']
+      ['공무원(별정직·임기제 등 가입대상 공무원 제외)으로 채용되지 않음', '지급 제외 사유'],
+      ['승선근무예비역·전문연구요원·산업기능요원이 아님', '지급 제외 사유']
     ];
     var html = '';
     for (var i = 0; i < items.length; i++) {
@@ -1793,23 +1822,26 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       html += '<li><span class="chip ask">직접 확인</span><div><b>' + ask[j][0] + '</b> · ' + ask[j][1] + '</div></li>';
     }
     $('check-list').innerHTML = html;
-    $('check-note').innerHTML = '금액은 <b>구직급여일액 × 남은 일수 × 1/2</b>(시행령 제85조). 실제 남은 일수는 고용센터가 정한 실업인정 내역을 기준으로 확인하세요. ' +
-      '청구는 재취업일부터 <b>' + (c.senior65 ? '바로 가능' : '12개월 뒤') + '</b>(시행령 제86조).';
+    $('check-note').innerHTML = '금액은 <b>구직급여일액 × 미지급일수 × 1/2</b>(시행령 제85조). 실제 미지급일수는 고용센터가 정한 실업인정 내역을 기준으로 확인하세요. ' +
+      '청구 시점은 재취업일부터 <b>' + (c.senior65 ? '6개월 이상 고용 인정을 받은 뒤(65세 이상 특례, 즉시 청구 가능)' : '12개월 뒤') + '</b>(시행령 제86조).';
   }
 
   /* ── 건강보험 카드 ───────────────────────── */
   function renderHealth(s, h) {
     $('h-keep').textContent = won(h.t1) + ' /월';
     $('h-keep-sub').innerHTML = '건강 ' + won(h.h1) + ' + 장기요양 ' + won(h.l1) +
-      '<br>직장 다닐 땐 본인 부담 ' + won(h.empShare) + '(절반)이었어요';
+      '<br>보험료율 7.19%의 50% 경감 반영(경감 전 ' + won(h.h1full) + ') · 직장 다닐 때 본인 부담과 같은 수준';
+    var kt = $('h-keep-tag');
+    kt.className = 'tag' + (h.keepEligible ? '' : ' warn');
+    kt.textContent = h.keepEligible ? '대상 조건 충족' : '대상 아님·확인 필요';
     $('h-region').textContent = won(h.t2) + ' + 재산분';
-    $('h-region-sub').innerHTML = s.postIncome > 0
-      ? '연소득 ' + won(s.postIncome) + ' 기준 소득분 (월 ' + won(h.mIncome) + ' × 7.19%) · 재산분은 별도'
-      : '퇴사 후 소득이 없으면 소득분 0원 · 재산(집·토지) 점수 × 211.5원은 별도';
+    $('h-region-sub').innerHTML = h.atMin
+      ? '소득이 적어 <b>최저보험료</b>(건강 20,160 + 장기요양) 적용 · 재산분은 별도'
+      : '연소득 ' + won(s.postIncome) + ' 기준 소득분 (월 ' + won(h.mIncome) + ' × 7.19%) + 장기요양 · 재산분은 별도';
     var depTag = $('h-dep-tag'), depTxt = $('h-dep-txt');
     if (!h.dep.family) {
       depTag.className = 'tag warn'; depTag.textContent = '해당 없음';
-      depTxt.innerHTML = '가족 중 <b>직장가입자</b>가 있어야 피부양자로 올릴 수 있어요. 없으면 지역가입자로 전환돼요.';
+      depTxt.innerHTML = '가족 중 <b>직장가입자</b>가 있어야 피부양자로 등록할 수 있어요. 없으면 지역가입자로 전환돼요.';
     } else if (h.dep.why === 'prop') {
       depTag.className = 'tag no'; depTag.textContent = '불가';
       depTxt.innerHTML = '재산세 과세표준이 <b>9억원</b>을 넘어요. 소득과 관계없이 피부양자가 될 수 없어요.';
@@ -1818,9 +1850,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       depTxt.innerHTML = '연 소득 ' + won(s.postIncome) + '이 기준 <b>' + comma(h.dep.limitInc) + '원</b>을 넘어요' +
         (h.dep.propState === 'mid' ? ' (과표 5.4억 초과 → 1,000만원 기준)' : '') + '. 지역가입자로 전환돼요.';
     } else {
-      depTag.className = 'tag'; depTag.textContent = '요건 충족';
+      depTag.className = 'tag'; depTag.textContent = '가능성 있음';
       depTxt.innerHTML = '소득 ' + won(s.postIncome) + ' ≤ ' + comma(h.dep.limitInc) + '원 · 재산 과표 ' + won(s.property) +
-        ' ≤ ' + (h.dep.propState === 'mid' ? '9억원(소득 1,000만원 기준)' : '5.4억원') + '. 생계를 같이 하는지 등 <b>부양요건</b>은 공단 확인이 필요해요.';
+        ' ≤ ' + (h.dep.propState === 'mid' ? '9억원(소득 1,000만원 기준)' : '5.4억원') + '. ' +
+        '<b>부양요건(생계 유지)·사업소득·기혼자 부부 둘 다 충족</b> 여부는 공단 확인이 필요해요.';
     }
   }
 
@@ -1849,6 +1882,8 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       out.weeks = clampNum(out.weeks, 0, 24, DEFAULTS.weeks);
       out.hours = clampNum(out.hours, 4, 8, DEFAULTS.hours);
       out.disabled = !!out.disabled; out.stay12 = out.stay12 !== false; out.familyInsured = !!out.familyInsured;
+      out.exclRehire = !!out.exclRehire; out.exclPromise = !!out.exclPromise; out.exclRecent = !!out.exclRecent;
+      out.keepEligible = out.keepEligible !== false;
       out.applyAfterNov = out.applyAfterNov !== false;
       out.year = String(out.year) === '2025' ? '2025' : '2026';
       out.reType = out.reType === 'biz' ? 'biz' : 'job';
@@ -1902,6 +1937,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     $('hours').addEventListener('change', function () { state.hours = Number(this.value); render(); });
     $('stay12').addEventListener('change', function () { state.stay12 = this.checked; render(); });
     $('family-insured').addEventListener('change', function () { state.familyInsured = this.checked; render(); });
+    $('excl-rehire').addEventListener('change', function () { state.exclRehire = this.checked; render(); });
+    $('excl-promise').addEventListener('change', function () { state.exclPromise = this.checked; render(); });
+    $('excl-recent').addEventListener('change', function () { state.exclRecent = this.checked; render(); });
+    $('keep-eligible').addEventListener('change', function () { state.keepEligible = this.checked; render(); });
 
     // 빠른 선택 칩
     var qs = document.querySelectorAll('.qchip');
