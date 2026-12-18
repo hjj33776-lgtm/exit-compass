@@ -80,13 +80,18 @@ def py_calc(st):
     t = st["weeks"] * 7
     counted = max(0, min(N, t - 7))
     R = max(0, N - counted)
+    over65 = st["age"] >= 65
+    senior65 = over65 and st.get("seniorEligible", False)
+    blocked = (over65 and not senior65) or months < 6 or not (st["salary"] > 0)
     limit = 3000000 if st["applyAfterNov"] else 5740000
     wage_ok = True if st["reType"] == "biz" else st["reSalary"] < limit
-    eligible = t >= 15 and R * 2 >= N and R > 0 and wage_ok and st["stay12"]
+    excl_ok = not (st.get("exclRehire") or st.get("exclPromise") or st.get("exclRecent") or st.get("exclPublic"))
+    eligible = (not blocked) and t >= 15 and R * 2 >= N and R > 0 and wage_ok and st["stay12"] and excl_ok
     allow = int(R * 0.5 * d) if eligible else 0
-    net = (st["reSalary"] * 12 / 365) * ((7 + N) - t) + allow - R * d
+    total = 0 if blocked else N * d
+    net = 0 if blocked else (st["reSalary"] * 12 / 365) * ((7 + N) - t) + allow - R * d
     return dict(N=N, d=d, bound=bound, lower=lower, raw=raw, counted=counted, R=R,
-                eligible=eligible, allowance=allow, total=N * d, net=net)
+                eligible=eligible, allowance=allow, total=total, net=net, blocked=blocked)
 
 
 def static_checks():
@@ -103,6 +108,12 @@ def static_checks():
     ok("옛 상한을 2026 값으로 오기하지 않음", "상한 66,000원·하한 64,192원" in html or "66,000원·하한 64,192원" in html or "2025년 이직자는 상한 66,000원" in html)
     ok("공식 서비스 아님 고지", "공식 서비스가 아니" in html)
     ok("임의계속 '적을 때만' 잔존 문구 없음", "적을 때만" not in html)
+    ok("교차검수 P1/P2 반영: 2027년 이직자 안내", "2027년 이직자" in html)
+    ok("교차검수 P1/P2 반영: 미지급 구직급여의 50%", "미지급 구직급여의 50%" in html)
+    ok("교차검수 P1/P2 반영: 15일째부터", "15일째부터" in html)
+    ok("교차검수 P1/P2 반영: 65세 특례 30일 가정", "30일로 가정" in html or "30일 가정" in html)
+    ok("교차검수 P1 반영: 피부양자 소득 합계 입력칸", 'id="dep-income"' in html)
+    ok("교차검수 P1 반영: 사업소득 라벨", 'id="re-salary-label"' in html and "사업소득" in src_js)
     ok("서버 전송 0 고지", "서버 전송" in html)
     ok("localStorage 없음", "localStorage" not in src_js and "sessionStorage" not in src_js)
     ok("cookie 없음", "document.cookie" not in src_js)
@@ -230,7 +241,9 @@ def run(base: str, live: bool):
             ("3년 → 180일", dict(years=3, months=0)),
             ("5년 → 210일", dict(years=5, months=0)),
             ("6년·50세 → 240일", dict(years=6, months=0, age=52)),
-            ("3년·65세 → 180일 특례", dict(years=3, months=0, age=65)),
+            ("3년·65세(자격 유지 체크) → 180일 특례", dict(years=3, months=0, age=65, seniorEligible=True)),
+            ("65세·자격 미유지 → 구직급여 대상 아님", dict(years=3, months=0, age=65)),
+            ("가입 3개월 → 180일 요건 미달 가능", dict(years=0, months=3)),
             ("2주 뒤 재취업 → 14일 규정 미달", dict(weeks=2)),
             ("3주 뒤 재취업 → 21일째 통과", dict(weeks=3)),
             ("150일·13주 → 절반 미달", dict(years=2, weeks=13)),
@@ -246,7 +259,7 @@ def run(base: str, live: bool):
             ("2025년 이직·월급 200만 → 하한 64,192", dict(year="2025", salary=2000000)),
             ("2026년·월급 200만 → 하한 66,048", dict(salary=2000000)),
             ("1일 5시간 → 하한 41,280", dict(salary=2000000, hours=5)),
-            ("월급 0원 → 하한 적용", dict(salary=0)),
+            ("월급 0원 → 입력 오류(요건 아님)", dict(salary=0)),
             ("재취업 월급 0원 → A 유리 유지", dict(reSalary=0)),
         ]
         for name, patch in scen:
@@ -284,23 +297,25 @@ def run(base: str, live: bool):
         ok("임의계속 합계 142,355 (직장 본인부담과 같은 수준)", h0["t1"] == 142355, str(h0["t1"]))
         ok("소득 0 → 지역 최저보험료 20,160 + 장기요양 2,640 = 22,800", h0["h2"] == 20160 and h0["l2"] == 2640 and h0["t2"] == 22800, f"{h0['h2']}/{h0['l2']}/{h0['t2']}")
         ok("최저보험료 여부 atMin", h0["atMin"] is True)
-        ok("임의계속 대상 기본 체크", h0["keepEligible"] is True)
+        ok("임의계속 대상 기본 해제(교차검수 반영)", h0["keepEligible"] is False)
         ok("가족 없음 → 피부양자 해당 없음", h0["dep"]["why"] == "none" and h0["dep"]["ok"] is False)
         cases = [
-            (dict(familyInsured=True, postIncome=15000000, property=500000000), True, "ok"),
-            (dict(familyInsured=True, postIncome=20000000, property=0), True, "ok"),
-            (dict(familyInsured=True, postIncome=20000001, property=0), False, "income"),
-            (dict(familyInsured=True, postIncome=15000000, property=600000000), False, "income"),
-            (dict(familyInsured=True, postIncome=9000000, property=600000000), True, "ok"),
-            (dict(familyInsured=True, postIncome=0, property=950000000), False, "prop"),
-            (dict(familyInsured=True, postIncome=12000000, property=600000000), False, "income"),
-            (dict(familyInsured=False, postIncome=15000000, property=500000000), False, "none"),
+            (dict(familyInsured=True, depIncome=15000000, property=500000000), True, "ok"),
+            (dict(familyInsured=True, depIncome=20000000, property=0), True, "ok"),
+            (dict(familyInsured=True, depIncome=20000001, property=0), False, "income"),
+            (dict(familyInsured=True, depIncome=15000000, property=600000000), False, "income"),
+            (dict(familyInsured=True, depIncome=9000000, property=600000000), True, "ok"),
+            (dict(familyInsured=True, depIncome=0, property=950000000), False, "prop"),
+            (dict(familyInsured=True, depIncome=12000000, property=600000000), False, "income"),
+            (dict(familyInsured=False, depIncome=15000000, property=500000000), False, "none"),
         ]
         for patch, okv, why in cases:
             hh = E_val("(p) => window.ExitCompass.health(Object.assign({}, window.ExitCompass.DEFAULTS, p))", patch)
             ok(f"피부양자 {patch} → {why}", hh["dep"]["ok"] is okv and hh["dep"]["why"] == why, str(hh["dep"]))
         h_inc = E_val("() => window.ExitCompass.health(Object.assign({}, window.ExitCompass.DEFAULTS, {postIncome: 12000000}))")
         ok("지역가입자 소득분: 연 1,200만 → 월 71,900 · 합계 81,340", h_inc["h2"] == 71900 and h_inc["t2"] == 81340, f"{h_inc['h2']}/{h_inc['t2']}")
+        h_sep = E_val("() => window.ExitCompass.health(Object.assign({}, window.ExitCompass.DEFAULTS, {familyInsured: true, postIncome: 25000000, depIncome: 0}))")
+        ok("피부양자 판정은 건보 반영 소득이 아니라 소득 합계(depIncome) 기준", h_sep["dep"]["ok"] is True and h_sep["dep"]["why"] == "ok", str(h_sep["dep"]))
 
         # ── UI 조작 ──
         print("\n[5] 화면 조작 (딸깍 3클릭 흐름)")
@@ -326,13 +341,15 @@ def run(base: str, live: bool):
         ok("체크리스트 미충족 칩 생김", pg.locator("#check-list .chip.no").count() >= 1)
         pg.click('[data-reType="biz"]')
         pg.wait_for_timeout(600)
-        ok("자영업 전환 → 임금 기준 사라져 수당 재발생", txt("#k-allow") == "3,797,760원" and pg.locator("#re-salary-field").is_hidden(), txt("#k-allow"))
+        ok("자영업 전환 → 임금 기준 사라져 수당 재발생", txt("#k-allow") == "3,797,760원", txt("#k-allow"))
+        ok("자영업 전환 → 사업소득 입력칸이 보이고 라벨이 바뀜", pg.locator("#re-salary-field").is_visible() and "사업소득" in pg.inner_text("#re-salary-label"), pg.inner_text("#re-salary-label"))
         pg.click('[data-reType="job"]')
         pg.wait_for_timeout(400)
         ok("직장 복귀 → 임금 입력칸 보임", pg.locator("#re-salary-field").is_visible())
         pg.click('[data-weeks="2"]')
         pg.wait_for_timeout(600)
         ok("2주 슬라이더 → 14일 미달 문구", "14일" in txt("#v-sub"), txt("#v-sub"))
+        ok("2주 선택 시 첫 요건 칩이 미충족(no)", pg.locator("#check-list li").first.locator(".chip.no").count() == 1, pg.inner_text("#check-list")[:80])
         pg.click('[data-weeks="6"]')
         pg.wait_for_timeout(400)
         # 슬라이더 직접
@@ -348,7 +365,7 @@ def run(base: str, live: bool):
         pg.select_option("#year", "2026")
         pg.fill("#salary", "0")
         pg.wait_for_timeout(500)
-        ok("월급 0 → 하한 66,048원", "66,048원" in txt("#k-daily"))
+        ok("월급 0 → 입력 오류 문구", "월급을 입력해 주세요" in txt("#v-main"), txt("#v-main"))
         pg.click("#reset")
         pg.wait_for_timeout(700)
         ok("되돌리기 → 3,500,000 · 68,100원", "3,500,000" in pg.input_value("#salary") and "68,100원" in txt("#k-daily"))
@@ -370,8 +387,9 @@ def run(base: str, live: bool):
         ok("재산 9.5억 → 피부양자 불가", txt("#h-dep-tag") == "불가", txt("#h-dep-tag"))
         pg.fill("#property", "600000000")
         pg.fill("#post-income", "15000000")
+        pg.fill("#dep-income", "15000000")
         pg.wait_for_timeout(500)
-        ok("과표 6억·소득 1,500만 → 소득 초과", txt("#h-dep-tag") == "소득 초과", txt("#h-dep-tag"))
+        ok("과표 6억·소득 합계 1,500만 → 소득 초과", txt("#h-dep-tag") == "소득 초과", txt("#h-dep-tag"))
         ok("지역가입자 소득분 표시(연 1,500만 → 101,675원)", "101,675원" in txt("#h-region"), txt("#h-region"))
         pg.check("#property-unknown")
         pg.wait_for_timeout(500)
@@ -379,26 +397,32 @@ def run(base: str, live: bool):
         pg.uncheck("#property-unknown")
         pg.fill("#property", "0")
         pg.fill("#post-income", "0")
+        pg.fill("#dep-income", "0")
         pg.wait_for_timeout(400)
         # 65세 특례: 수당 지급 시점이 6개월 인정 뒤(180일)로 당겨짐
         pg.click("#reset")
         pg.wait_for_timeout(500)
         pg.fill("#age", "65")
         pg.wait_for_timeout(500)
-        c65 = E_val("""() => { const E=window.ExitCompass; const s=Object.assign({},E.DEFAULTS,{age:65}); const c=E.calc(s);
+        ok("65세 이상 특례 체크박스 표시·기본 해제", pg.locator("#senior-wrap").is_visible() and not pg.is_checked("#senior-eligible"))
+        ok("65세·자격 미체크 → 구직급여 대상 아님 문구", "대상이 아니" in txt("#v-main"), txt("#v-main"))
+        ok("65세 특례·자격 미유지 → 수당 0원", txt("#k-allow") == "0원", txt("#k-allow"))
+        pg.check("#senior-eligible")
+        pg.wait_for_timeout(600)
+        c65 = E_val("""() => { const E=window.ExitCompass; const s=Object.assign({},E.DEFAULTS,{age:65, seniorEligible:true}); const c=E.calc(s);
           const before = E.cumA(s,c,71), at = E.cumA(s,c,73);
           const expectBefore = c.counted*c.d + c.reDaily*(71-c.t);
-          const sNo = Object.assign({}, s, {seniorEligible:false}); const cNo = E.calc(sNo);
-          return {lumpDay:c.lumpDay, eligible:c.eligible, allowance:c.allowance, before, at, expectBefore, reDaily:c.reDaily, N:c.N, senior65:c.senior65, noLumpDay:cNo.lumpDay, noSenior:cNo.senior65}; }""")
+          const sNo = Object.assign({}, E.DEFAULTS, {age:65}); const cNo = E.calc(sNo);
+          return {lumpDay:c.lumpDay, eligible:c.eligible, allowance:c.allowance, before, at, expectBefore, reDaily:c.reDaily, N:c.N, senior65:c.senior65, noLumpDay:cNo.lumpDay, noSenior:cNo.senior65, blocked:cNo.blocked}; }""")
         ok("65세 특례(3년) → 210일 · lumpDay = 42+30 = 72 (재취업일부터 청구)", c65["N"] == 210 and c65["lumpDay"] == 72 and c65["senior65"] is True, f"{c65['N']}/{c65['lumpDay']}")
         ok("65세 특례 71일째엔 수당 전, 73일째엔 수당 포함(소득 2일분 포함)", abs(c65["before"] - c65["expectBefore"]) < 1 and abs((c65["at"] - c65["before"]) - (c65["allowance"] + c65["reDaily"]*2)) < 1, f"{c65['before']}/{c65['at']}/{c65['expectBefore']}")
-        ok("65세 특례 자격 미체크 시 특례 미적용(12개월 뒤 407일)", c65["noSenior"] is False and c65["noLumpDay"] == 407, f"{c65['noSenior']}/{c65['noLumpDay']}")
-        ok("65세 이상 특례 체크박스 표시", pg.locator("#senior-wrap").is_visible() and pg.is_checked("#senior-eligible"))
+        ok("65세 특례 자격 미유지 → 구직급여 대상 아님(blocked)", c65["noSenior"] is False and c65["blocked"] is True, f"{c65['noSenior']}/{c65['blocked']}")
         ok("65세 특례 체크리스트 문구", "65세 이상 특례" in pg.inner_text("#check-list"), "")
         ok("65세 특례 경로 A 라벨", "65세 특례" in txt("#pa-lump-label") or "재취업일부터" in txt("#pa-lump-label"), txt("#pa-lump-label"))
+        ok("65세 특례 라벨에 심사·지급 30일 가정 표기", "30일" in txt("#pa-lump-label"), txt("#pa-lump-label"))
         pg.uncheck("#senior-eligible")
         pg.wait_for_timeout(600)
-        ok("65세 특례 체크 해제 → 12개월 라벨·수당 유지", "12개월" in txt("#pa-lump-label"), txt("#pa-lump-label"))
+        ok("65세 특례 체크 해제 → 구직급여 대상 아님", "대상이 아니" in txt("#v-main"), txt("#v-main"))
         pg.check("#senior-eligible")
         pg.wait_for_timeout(500)
         pg.fill("#age", "35")
@@ -424,12 +448,15 @@ def run(base: str, live: bool):
         pg.uncheck("#excl-public")
         pg.wait_for_timeout(600)
         # 임의계속 대상 체크박스
-        pg.uncheck("#keep-eligible")
+        ok("임의계속 기본 해제 → 태그 '대상 아님·확인 필요'", txt("#h-keep-tag") == "대상 아님·확인 필요" and not pg.is_checked("#keep-eligible"), txt("#h-keep-tag"))
+        pg.check("#keep-eligible")
         pg.wait_for_timeout(400)
-        ok("임의계속 대상 아님 체크 → 태그 변경", txt("#h-keep-tag") == "대상 아님·확인 필요", txt("#h-keep-tag"))
+        ok("임의계속 대상 체크 → 조건 충족", txt("#h-keep-tag") == "대상 조건 충족", txt("#h-keep-tag"))
+        pg.uncheck("#keep-eligible")
+        pg.wait_for_timeout(300)
+        ok("임의계속 대상 해제 → 태그 변경", txt("#h-keep-tag") == "대상 아님·확인 필요", txt("#h-keep-tag"))
         pg.check("#keep-eligible")
         pg.wait_for_timeout(300)
-        ok("임의계속 대상 체크 → 조건 충족", txt("#h-keep-tag") == "대상 조건 충족")
 
         # 인쇄 스타일
         pg.emulate_media(media="print")
@@ -438,7 +465,7 @@ def run(base: str, live: bool):
         pg.emulate_media(media="screen")
         # 접근성
         ok("건너뛰기 링크", pg.locator("a.skip").count() == 1)
-        for lbl in ("#salary", "#age", "#weeks", "#re-salary", "#post-income", "#property", "#years", "#months"):
+        for lbl in ("#salary", "#age", "#weeks", "#re-salary", "#post-income", "#dep-income", "#property", "#years", "#months"):
             ok(f"입력 라벨 {lbl}", pg.evaluate("(id) => { const el=document.querySelector(id); if(!el) return false; return !!(el.getAttribute('aria-label') || el.closest('label') || document.querySelector('label[for=\"'+id.slice(1)+'\"]')); }", lbl))
         ok("aria-live 결과", pg.get_attribute("#result", "aria-live") == "polite")
 

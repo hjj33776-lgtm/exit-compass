@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>퇴사나침반 — 실업급여 끝까지 vs 조기재취업수당, 3초 비교 계산기 (2026)</title>
-<meta name="description" content="2026년 실업급여 1일 상한 68,100원·하한 66,048원. 퇴사 전 월급·가입기간·나이·재취업 시점만 넣으면 소정급여일수, 조기재취업수당(남은 급여의 50%), 두 갈래 12개월 현금흐름, 퇴사 후 건강보험료 세 갈래까지 한 화면에서 비교합니다.">
+<meta name="description" content="2026년 실업급여 1일 상한 68,100원·하한 66,048원. 퇴사 전 월급·가입기간·나이·재취업 시점만 넣으면 소정급여일수, 조기재취업수당(남은 급여의 50%), 두 갈래 1년 이상 누적 현금, 퇴사 후 건강보험료 세 갈래까지 한 화면에서 비교합니다.">
 <link rel="canonical" href="https://exit.pickteller.com/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0A1C2B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="퇴사나침반 EXIT COMPASS">
 <meta property="og:title" content="퇴사나침반 — 실업급여, 끝까지 받을까 일찍 나갈까">
-<meta property="og:description" content="2026 상한 68,100원·하한 66,048원. 조기재취업수당과 두 갈래 12개월 현금흐름, 퇴사 후 건강보험료까지 3초 비교.">
+<meta property="og:description" content="2026 상한 68,100원·하한 66,048원. 조기재취업수당과 두 갈래 1년 이상 누적 현금, 퇴사 후 건강보험료까지 3초 비교.">
 <meta property="og:url" content="https://exit.pickteller.com/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://exit.pickteller.com/assets/og.png">
@@ -58,8 +58,8 @@
     <div class="hero-in">
       <div class="hero-copy">
         <p class="eyebrow">2026 실업급여 · 조기재취업수당 비교</p>
-        <h1>퇴사 후, 끝까지 받을까<br><em>일찍 재취업할까</em> — 돈으로 비교</h1>
-        <p class="lede">퇴사 전 월급·가입기간·나이, 재취업 예상 시점만 넣으면 2026년 기준 <b>1일 구직급여일액</b>과 <b>소정급여일수</b>, <b>조기재취업수당</b>, 두 갈래 12개월 현금흐름을 한 화면에서 비교해요. 퇴사 후 <b>건강보험료 세 갈래</b>도 덤으로 챙겨요.</p>
+        <h1>퇴사 후, 끝까지 받을까<br><em>일찍 재취업할까</em> <span class="h1-tail">— 돈으로 비교</span></h1>
+        <p class="lede">퇴사 전 월급·가입기간·나이, 재취업 예상 시점만 넣으면 2026년 기준 <b>1일 구직급여일액</b>과 <b>소정급여일수</b>, <b>조기재취업수당</b>, 두 갈래 1년 이상 누적 현금을 한 화면에서 비교해요. 퇴사 후 <b>건강보험료 세 갈래</b>도 덤으로 챙겨요.</p>
         <ul class="chips">
           <li>2026 상한 68,100원</li>
           <li>하한 66,048원(8시간)</li>
@@ -98,7 +98,7 @@
           <text x="68" y="128" fill="#E8FAFB" font-size="12.5" font-weight="700">조기재취업 — 6주 뒤 출근</text>
           <text x="400" y="128" fill="#A9F4F6" font-size="18" font-weight="800" text-anchor="end">7,320,750원</text>
           <text x="68" y="148" fill="#9FC5D3" font-size="10.4">실업급여 2,383,500 + 조기재취업수당 4,937,250</text>
-          <text x="68" y="164" fill="#7FA8B8" font-size="9.8">12개월 뒤 수당 입금 · 실업급여의 50%</text>
+          <text x="68" y="164" fill="#7FA8B8" font-size="9.8">12개월 뒤 수당 입금 · 미지급 구직급여의 50%</text>
 
           <!-- B: 끝까지 -->
           <rect x="26" y="186" width="388" height="64" rx="14" fill="rgba(242,169,59,.07)" stroke="#F2A93B" stroke-opacity=".34"/>
@@ -118,7 +118,7 @@
           <circle cx="386" cy="262" r="3.6" fill="#F2A93B"/>
           <circle cx="386" cy="266" r="3.6" fill="#5CE1E6"/>
           <text x="44" y="358" fill="#7FA8B8" font-size="9.4">0</text>
-          <text x="386" y="358" fill="#7FA8B8" font-size="9.4" text-anchor="end">14개월</text>
+          <text x="386" y="358" fill="#7FA8B8" font-size="9.4" text-anchor="end">15개월</text>
           <text x="44" y="378" fill="#7FA8B8" font-size="9.6">누적 현금 = 실업급여 + 수당 + 재취업 소득</text>
         </svg>
       </div>
@@ -155,13 +155,16 @@
           <div class="row2" style="margin-top:10px">
             <label class="field" for="age" style="margin-top:0">
               <span class="lbl">퇴사 당시 만 나이</span>
-              <input id="age" type="number" inputmode="numeric" min="18" max="69" step="1" value="35" aria-describedby="step2-hint">
+              <input id="age" type="number" inputmode="numeric" min="18" max="99" step="1" value="35" aria-describedby="step2-hint">
             </label>
             <div style="display:flex;align-items:flex-end;padding-bottom:9px">
               <label class="check" style="margin:0"><input id="disabled" type="checkbox"><span>장애인(50세 이상과 같은 표)</span></label>
             </div>
           </div>
-          <label class="check" id="senior-wrap" style="display:none"><input id="senior-eligible" type="checkbox" checked><span>이직 당시 65세 이상이고 <b>65세 전부터 피보험자격을 유지</b>했어요 (65세 이상 특례 대상)</span></label>
+          <div id="senior-wrap" style="display:none">
+            <label class="check"><input id="senior-eligible" type="checkbox"><span>이직 당시 65세 이상이고 <b>65세 전부터 피보험자격을 유지</b>했어요 (65세 이상 특례 대상)</span></label>
+            <p class="hint">65세 전부터 피보험자격을 유지하지 않았으면(65세 이후 새로 취업 등) 구직급여 대상이 아니에요. 유지했다면 체크하면 6개월 고용 특례로 계산해요.</p>
+          </div>
         </div>
 
         <div class="step">
@@ -200,7 +203,7 @@
             </div>
           </div>
           <div class="field" id="re-salary-field">
-            <label for="re-salary"><span class="lbl">재취업 후 예상 월급 (세전)</span></label>
+            <label for="re-salary"><span class="lbl" id="re-salary-label">재취업 후 예상 월급 (세전)</span></label>
             <span class="money"><i>₩</i><input id="re-salary" type="text" inputmode="numeric" autocomplete="off" value="2,800,000"><small>원</small></span>
             <div class="qchips" role="group" aria-label="재취업 월급 빠른 선택">
               <button type="button" class="qchip" data-reSalary="2800000">280만</button>
@@ -208,7 +211,7 @@
               <button type="button" class="qchip" data-reSalary="3500000">350만</button>
               <button type="button" class="qchip" data-reSalary="4000000">400만</button>
             </div>
-            <p class="hint"><b>2026-11-01 이후 수급자격 신청자</b>는 재취업 월평균 임금(세전)이 <b>월 300만원 이상</b>이면 조기재취업수당이 지급 제외돼요. 300만을 눌러 차이를 확인해 보세요.</p>
+            <p class="hint" id="re-salary-hint"><b>2026-11-01 이후 수급자격 신청자</b>는 재취업 월평균 임금(세전)이 <b>월 300만원 이상</b>이면 조기재취업수당이 지급 제외돼요. 300만을 눌러 차이를 확인해 보세요.</p>
           </div>
           <label class="check"><input id="stay12" type="checkbox" checked><span>재취업 후 <b>12개월 이상</b> 계속 다닐 예정이에요 (65세 이상은 6개월)</span></label>
           <div class="exclbox">
@@ -245,7 +248,8 @@
               </select>
             </label>
           </div>
-          <p class="hint">하한액은 <b>그 해 최저임금 × 80% × 1일 소정근로시간</b>이에요(2026년 8시간 = 66,048원, 4시간 = 33,024원). 상한액은 근로시간과 상관없이 2026년 이직자 68,100원이에요. 여기의 소정근로시간은 실제 근무시간이 아니라 고용보험법령의 <b>법정 산정 기준</b>(통상 근로자와 비교 등)으로 정해질 수 있어요.</p>
+          <p class="hint">하한액은 <b>그 해 최저임금 × 80% × 1일 소정근로시간</b>이에요(2026년 8시간 = 66,048원, 4시간 = 33,024원). 상한액은 근로시간과 상관없이 2026년 이직자 68,100원이에요. 여기의 소정근로시간은 실제 근무시간이 아니라 고용보험법령의 <b>법정 산정 기준</b>(통상 근로자와 비교 등)로 정해질 수 있어요.</p>
+          <p class="hint"><b>이 계산기는 2025~2026년 이직자 기준(2026-12-18 확인)이에요.</b> 2027년 이직자부터는 최저임금·구직급여 상한·하한 고시가 바뀌면 결과가 달라질 수 있어요.</p>
         </details>
 
         <div class="actions">
@@ -341,7 +345,13 @@
           <span class="lbl">퇴사 후 예상 연 소득 (건강보험에 반영되는 금액)</span>
           <span class="money"><i>₩</i><input id="post-income" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="post-income-hint"><small>원</small></span>
         </label>
-        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. <b>이자·배당·사업·임대·기타 소득은 전액</b>, <b>근로·연금 소득은 50%만</b> 반영돼요 — 반영 비율을 적용한 금액을 넣으세요. 이자·배당 합계가 1,000만원 이하면 아예 더하지 않아요. (피부양자 소득 요건은 근로 총급여·연금 전액 등 <b>소득 합계</b>로 따로 봐요.)</p>
+        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. <b>이자·배당·사업·임대·기타 소득은 전액</b>, <b>근로·연금 소득은 50%만</b> 반영돼요 — 반영 비율을 적용한 금액을 넣으세요. 이자·배당 합계가 1,000만원 이하면 아예 더하지 않아요. 지역가입자 소득분에 쓰여요.</p>
+
+        <label class="field" for="dep-income">
+          <span class="lbl">피부양자 소득 요건 — 연 소득 합계 (근로 총급여·연금 전액 등)</span>
+          <span class="money"><i>₩</i><input id="dep-income" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="dep-income-hint"><small>원</small></span>
+        </label>
+        <p class="hint" id="dep-income-hint">피부양자 판정은 위의 건보 반영 금액과 따로, <b>소득 합계</b>(근로 총급여·연금 전액·사업소득 등) 연 2,000만원(과표 5.4억 초과~9억 이하는 1,000만원) 기준으로 봐요.</p>
 
         <label class="field" for="property">
           <span class="lbl">재산세 과세표준 합계 (집·토지·건물)</span>
@@ -351,7 +361,7 @@
         <label class="check"><input id="property-unknown" type="checkbox"><span>재산세 과표를 <b>모르겠어요</b> (피부양자 판정을 '확인 필요'로 보류)</span></label>
 
         <label class="check"><input id="family-insured" type="checkbox"><span>가족 중 <b>직장가입자</b>가 있어요 (배우자·부모·자녀 등)</span></label>
-        <label class="check"><input id="keep-eligible" type="checkbox" checked><span>퇴직 전 18개월 중 <b>1년(365일) 이상</b> 직장가입자였어요 (임의계속가입 대상)</span></label>
+        <label class="check"><input id="keep-eligible" type="checkbox"><span>퇴직 전 18개월 중 <b>1년(365일) 이상</b> 직장가입자였어요 (임의계속가입 대상)</span></label>
 
         <div class="hnotes hfix">
           <p><b>임의계속가입</b> — 퇴직 전 18개월 중 <b>365일 이상</b> 직장가입자였다면 퇴직 후 최초 지역보험료 납부기한에서 2개월 이내에 신청. 최대 <b>36개월</b>. 보험료는 <b>최근 12개월 평균 보수월액 × 7.19% × 50%(경감)</b> + 장기요양이고, 보수 외 소득이 있으면 그 보험료가 따로 붙어요. 법적 가입요건은 18개월 중 365일 이상 직장가입자였던 것이고, <b>임의계속보험료가 지역보험료보다 적으면 유리해요</b>(공단은 적은 경우 낼 수 있는 제도로 안내해요).</p>
@@ -385,7 +395,7 @@
           </div>
           <div class="hv"><span class="tag" id="h-dep-tag">해당 없음</span></div>
         </div>
-        <p class="result-note">건강보험료는 2026년 요율로 계산한 어림값이에요(임의계속은 퇴사 전 월급을 최근 12개월 평균 보수월액으로 봄). 경감·정산·보수외소득·재산 점수에 따라 달라지니 공단 모의계산과 지사 안내가 기준이에요. <a href="https://www.nhis.or.kr/nhis/minwon/retrieveLocalCalcView.do" target="_blank" rel="noopener" style="color:var(--cyan-deep)">국민건강보험 모의계산 바로가기 ↗</a></p>
+        <p class="result-note">건강보험료는 2026년 요율로 계산한 어림값이에요(임의계속은 퇴사 전 월급을 최근 12개월 평균 보수월액으로 봄). 세 갈래 중 어디가 유리한지와 실제 금액은 공단 모의계산과 지사 안내로 확인하세요(지역가입자 카드의 재산분·경감 미반영). <a href="https://www.nhis.or.kr/nhis/minwon/retrieveLocalCalcView.do" target="_blank" rel="noopener" style="color:var(--cyan-deep)">국민건강보험 모의계산 바로가기 ↗</a></p>
       </div>
     </div>
   </section>
@@ -439,13 +449,13 @@
     <div class="sec-head">
       <p class="kicker">조기재취업수당 상세</p>
       <h2>받으려면 지킬 것, 못 받게 되는 경우</h2>
-      <p class="sub">근거는 고용보험법 제64조와 시행령 제84~86조(2026-09-18 시행)예요.</p>
+      <p class="sub">근거는 고용보험법 제64조와 현행 고용보험법 시행령(2026-09-18 시행본) 제84~86조예요.</p>
     </div>
     <div class="rules">
       <div class="rule a">
         <h3><i>지급 요건</i> 이 4가지를 다 지켜야 받아요</h3>
         <ul>
-          <li><b>실업 신고일부터 14일이 지난 뒤</b> 재취업(또는 사업 시작)</li>
+          <li><b>실업 신고일부터 14일이 지난 뒤(15일째부터)</b> 재취업(또는 사업 시작)</li>
           <li><b>재취업한 날의 전날 기준</b>, 소정급여일수의 <b>1/2 이상</b>이 남아 있을 것</li>
           <li><b>12개월 이상 계속 고용</b>되거나 <b>12개월 이상 사업을 영위</b>. 이직일 당시 65세 이상(65세 전부터 피보험자격을 유지한 사람)은 6개월 이상 계속 고용·사업으로 인정받으면 됨</li>
           <li>재취업 월평균 임금이 고시 기준 <b>미만</b>: 2026-11-01 이후 수급자격 인정 신청자는 월 <b>300만원</b>, 2026-10-31 이전 신청자는 월 <b>574만원</b>. 자영업은 이 임금 기준이 없어요</li>
@@ -501,7 +511,7 @@
       </details>
       <details>
         <summary>실업급여는 꼭 비자발적 퇴사여야 받나요?</summary>
-        <p>원칙적으로 계약만료·권고사직·정년 등 <b>비자발적 이직</b>이고, 이직 전 18개월 중 <b>피보험단위기간 180일 이상</b>이어야 수급자격이 생겨요. 임금체불·최저임금 미달 등 정당한 사유가 있는 자발적 퇴사도 인정될 수 있어요. 이 도구는 수급자격이 있다고 가정하고 금액만 계산하니, 자발적 퇴사라면 고용센터에 수급자격부터 확인하세요.</p>
+        <p>원칙적으로 계약만료·권고사직·정년 등 <b>비자발적 이직</b>이고, 이직 전 18개월 중 <b>피보험단위기간 180일 이상</b>이어야 수급자격이 생겨요. 임금체불·최저임금 미달 등 정당한 사유가 있는 자발적 퇴사도 인정될 수 있어요. 이 도구는 수급자격이 있다고 가정하고 금액만 계산하니, 자발적 퇴사라면 고용센터에 수급자격부터 확인하세요. 또 이직 당시 65세 이상이면 <b>65세 전부터 피보험자격을 유지한 경우</b>에만 구직급여 대상이에요(65세 이후 새로 취업한 경우는 제외).</p>
       </details>
     </div>
   </section>
@@ -547,7 +557,8 @@
         <li>조기재취업수당의 미지급일수는 실제 실업인정·지급 내역으로 고용센터가 정해요. 이 계산은 재취업 전날까지 매일 급여가 쌓인다고 가정했어요.</li>
         <li>건강보험료는 2026년 요율로 계산한 어림값이에요. 임의계속가입은 보험료 경감(보수월액보험료의 50%)을 반영하고 보수 외 소득월액보험료는 따지지 않았어요. 지역가입자는 소득분과 최저보험료만 반영했고 재산 점수·경감·연말 정산에 따라 달라져요. 공단 모의계산과 지사 안내가 기준이에요.</li>
         <li>이직 사유가 자발적이면 원칙적으로 구직급여를 받을 수 없어요(정당한 사유는 예외). 수급자격부터 고용센터(1350)에서 확인하세요.</li>
-        <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구·외부 저장이 없어요.</li>
+        <li>이 계산기는 2025~2026년 이직자 기준(2026-12-18 확인)이에요. 2027년 이직자부터는 최저임금·구직급여 상한 고시에 따라 결과가 달라질 수 있어요. 이직 당시 65세 이상은 65세 전부터 피보험자격을 유지한 경우에만 구직급여 대상이에요.</li>
+        <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구·외부 저장이 없어요. 다만 ‘이 조건 링크 복사’ 링크에는 입력값이 함께 담겨요.</li>
       </ul>
     </div>
   </section>

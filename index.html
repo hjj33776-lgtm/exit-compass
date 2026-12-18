@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>퇴사나침반 — 실업급여 끝까지 vs 조기재취업수당, 3초 비교 계산기 (2026)</title>
-<meta name="description" content="2026년 실업급여 1일 상한 68,100원·하한 66,048원. 퇴사 전 월급·가입기간·나이·재취업 시점만 넣으면 소정급여일수, 조기재취업수당(남은 급여의 50%), 두 갈래 12개월 현금흐름, 퇴사 후 건강보험료 세 갈래까지 한 화면에서 비교합니다.">
+<meta name="description" content="2026년 실업급여 1일 상한 68,100원·하한 66,048원. 퇴사 전 월급·가입기간·나이·재취업 시점만 넣으면 소정급여일수, 조기재취업수당(남은 급여의 50%), 두 갈래 1년 이상 누적 현금, 퇴사 후 건강보험료 세 갈래까지 한 화면에서 비교합니다.">
 <link rel="canonical" href="https://exit.pickteller.com/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0A1C2B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="퇴사나침반 EXIT COMPASS">
 <meta property="og:title" content="퇴사나침반 — 실업급여, 끝까지 받을까 일찍 나갈까">
-<meta property="og:description" content="2026 상한 68,100원·하한 66,048원. 조기재취업수당과 두 갈래 12개월 현금흐름, 퇴사 후 건강보험료까지 3초 비교.">
+<meta property="og:description" content="2026 상한 68,100원·하한 66,048원. 조기재취업수당과 두 갈래 1년 이상 누적 현금, 퇴사 후 건강보험료까지 3초 비교.">
 <meta property="og:url" content="https://exit.pickteller.com/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://exit.pickteller.com/assets/og.png">
@@ -119,8 +119,9 @@ table{border-collapse:collapse}
 .hero-in>*{position:relative;z-index:1}
 .hero-copy{min-width:0}
 .eyebrow{margin:0 0 14px;font-size:12.8px;font-weight:700;letter-spacing:.09em;color:#9FE9EE;text-transform:uppercase}
-.hero h1{color:#fff;font-size:clamp(29px,4vw,46px);font-weight:800;line-height:1.24;letter-spacing:-.026em}
+.hero h1{color:#fff;font-size:clamp(29px,4vw,46px);font-weight:800;line-height:1.24;letter-spacing:-.026em;text-wrap:balance;word-break:keep-all}
 .hero h1 em{color:#A9F4F6;text-shadow:0 0 26px rgba(92,225,230,.55)}
+.hero h1 .h1-tail{white-space:nowrap}
 .lede{margin:16px 0 0;color:#C4D8E4;font-size:16.2px;line-height:1.68;max-width:46ch}
 .lede b{color:#fff;font-weight:660}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
@@ -180,7 +181,7 @@ select:focus,input[type=number]:focus{outline:0;border-color:var(--cyan);box-sha
 .exclbox{margin-top:12px;padding:10px 12px 8px;border-radius:13px;background:#F6FAFC;border:1px solid var(--line)}
 .excltitle{margin:0 0 2px;font-size:11.8px;font-weight:720;color:var(--muted);letter-spacing:-.005em}
 .exclbox .check{margin-top:7px;font-size:12.6px}
-.check input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--cyan)}
+.check input{flex:none;width:24px;height:24px;margin:-2px 0 0;accent-color:var(--cyan)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#EAF1F6;border-radius:12px;padding:4px}
 .seg button{border:0;border-radius:9px;padding:9px 8px;font-size:13.4px;font-weight:680;background:transparent;color:var(--ink-2);min-height:40px}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(13,26,38,.14)}
@@ -224,7 +225,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);min-width:0}
 .kpi .k{font-size:11.6px;font-weight:680;color:var(--muted);letter-spacing:-.005em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .v{display:block;margin-top:4px;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.25;font-variant-numeric:tabular-nums}
-.kpi .s{display:block;margin-top:3px;font-size:11.4px;color:var(--muted);line-height:1.4}
+.kpi .s{display:block;margin-top:3px;font-size:12px;color:var(--muted);line-height:1.4}
 .kpi.hi{background:linear-gradient(180deg,#F2FCFD,#E8F8FA);border-color:rgba(14,147,168,.32)}
 .kpi.hi .v{color:var(--cyan-deep)}
 
@@ -273,7 +274,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .checks ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .checks li{display:flex;gap:9px;align-items:flex-start;font-size:13.1px;line-height:1.5;color:var(--ink-2)}
 .checks li b{font-weight:700}
-.chip{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:10.8px;font-weight:760;padding:3px 7px;border-radius:999px;margin-top:1px;white-space:nowrap}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:760;padding:3px 7px;border-radius:999px;margin-top:1px;white-space:nowrap}
 .chip.ok{background:var(--mint-pale);color:#0E6E51}
 .chip.no{background:#FCE8E2;color:#A63A22}
 .chip.ask{background:#EBF1F7;color:#4A6076}
@@ -287,7 +288,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
 .tablewrap{overflow-x:auto;padding:0 12px 12px}
 .mtable{width:100%;font-size:12.2px;min-width:460px}
 .mtable th,.mtable td{padding:6px 8px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
-.mtable th{color:var(--muted);font-weight:680;border-top:0;font-size:11.4px}
+.mtable th{color:var(--muted);font-weight:680;border-top:0;font-size:12px}
 .mtable td:first-child,.mtable th:first-child{text-align:left}
 .mtable td.a{color:var(--cyan-deep);font-weight:700}
 .mtable td.b{color:#9C6311;font-weight:700}
@@ -306,7 +307,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
 .hcard p{margin:3px 0 0;font-size:12.2px;color:var(--muted);line-height:1.5}
 .hcard .hv{text-align:right;white-space:normal;max-width:280px;min-width:0}
 .hcard .hv b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.25;white-space:nowrap}
-.hcard .hv span{font-size:11.4px;color:var(--muted);line-height:1.45;display:block;white-space:normal;overflow-wrap:anywhere}
+.hcard .hv span{font-size:12px;color:var(--muted);line-height:1.45;display:block;white-space:normal;overflow-wrap:anywhere}
 .hcard .hv .tag{display:inline-block;margin-top:3px;font-size:11px;font-weight:760;padding:3px 8px;border-radius:999px;background:var(--mint-pale);color:#0E6E51}
 .hcard .hv .tag.warn{background:var(--amber-pale);color:#9C6311}
 .hcard .hv .tag.no{background:#FCE8E2;color:#A63A22}
@@ -407,6 +408,9 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
   .pf-txt b{font-size:11px}.pf-txt i{font-size:7.6px;letter-spacing:0}}
 @media (max-width:380px){.pf-family{grid-template-columns:1fr 1fr;gap:6px}.pf-tool{padding:8px 7px;gap:6px}
   .pf-mark svg{width:24px;height:24px}.pf-txt b{font-size:11.4px}.pf-txt i{font-size:8.4px}}
+
+/* ── 접근성 보정(교차검수 2026-12-19) ───── */
+.pf-mate-wrap .pf-mate-name span{font-size:12px;letter-spacing:.08em}
 
 /* ── 토스트 ─────────────────────────────── */
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;
@@ -648,8 +652,8 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     <div class="hero-in">
       <div class="hero-copy">
         <p class="eyebrow">2026 실업급여 · 조기재취업수당 비교</p>
-        <h1>퇴사 후, 끝까지 받을까<br><em>일찍 재취업할까</em> — 돈으로 비교</h1>
-        <p class="lede">퇴사 전 월급·가입기간·나이, 재취업 예상 시점만 넣으면 2026년 기준 <b>1일 구직급여일액</b>과 <b>소정급여일수</b>, <b>조기재취업수당</b>, 두 갈래 12개월 현금흐름을 한 화면에서 비교해요. 퇴사 후 <b>건강보험료 세 갈래</b>도 덤으로 챙겨요.</p>
+        <h1>퇴사 후, 끝까지 받을까<br><em>일찍 재취업할까</em> <span class="h1-tail">— 돈으로 비교</span></h1>
+        <p class="lede">퇴사 전 월급·가입기간·나이, 재취업 예상 시점만 넣으면 2026년 기준 <b>1일 구직급여일액</b>과 <b>소정급여일수</b>, <b>조기재취업수당</b>, 두 갈래 1년 이상 누적 현금을 한 화면에서 비교해요. 퇴사 후 <b>건강보험료 세 갈래</b>도 덤으로 챙겨요.</p>
         <ul class="chips">
           <li>2026 상한 68,100원</li>
           <li>하한 66,048원(8시간)</li>
@@ -688,7 +692,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           <text x="68" y="128" fill="#E8FAFB" font-size="12.5" font-weight="700">조기재취업 — 6주 뒤 출근</text>
           <text x="400" y="128" fill="#A9F4F6" font-size="18" font-weight="800" text-anchor="end">7,320,750원</text>
           <text x="68" y="148" fill="#9FC5D3" font-size="10.4">실업급여 2,383,500 + 조기재취업수당 4,937,250</text>
-          <text x="68" y="164" fill="#7FA8B8" font-size="9.8">12개월 뒤 수당 입금 · 실업급여의 50%</text>
+          <text x="68" y="164" fill="#7FA8B8" font-size="9.8">12개월 뒤 수당 입금 · 미지급 구직급여의 50%</text>
 
           <!-- B: 끝까지 -->
           <rect x="26" y="186" width="388" height="64" rx="14" fill="rgba(242,169,59,.07)" stroke="#F2A93B" stroke-opacity=".34"/>
@@ -708,7 +712,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           <circle cx="386" cy="262" r="3.6" fill="#F2A93B"/>
           <circle cx="386" cy="266" r="3.6" fill="#5CE1E6"/>
           <text x="44" y="358" fill="#7FA8B8" font-size="9.4">0</text>
-          <text x="386" y="358" fill="#7FA8B8" font-size="9.4" text-anchor="end">14개월</text>
+          <text x="386" y="358" fill="#7FA8B8" font-size="9.4" text-anchor="end">15개월</text>
           <text x="44" y="378" fill="#7FA8B8" font-size="9.6">누적 현금 = 실업급여 + 수당 + 재취업 소득</text>
         </svg>
       </div>
@@ -838,13 +842,16 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           <div class="row2" style="margin-top:10px">
             <label class="field" for="age" style="margin-top:0">
               <span class="lbl">퇴사 당시 만 나이</span>
-              <input id="age" type="number" inputmode="numeric" min="18" max="69" step="1" value="35" aria-describedby="step2-hint">
+              <input id="age" type="number" inputmode="numeric" min="18" max="99" step="1" value="35" aria-describedby="step2-hint">
             </label>
             <div style="display:flex;align-items:flex-end;padding-bottom:9px">
               <label class="check" style="margin:0"><input id="disabled" type="checkbox"><span>장애인(50세 이상과 같은 표)</span></label>
             </div>
           </div>
-          <label class="check" id="senior-wrap" style="display:none"><input id="senior-eligible" type="checkbox" checked><span>이직 당시 65세 이상이고 <b>65세 전부터 피보험자격을 유지</b>했어요 (65세 이상 특례 대상)</span></label>
+          <div id="senior-wrap" style="display:none">
+            <label class="check"><input id="senior-eligible" type="checkbox"><span>이직 당시 65세 이상이고 <b>65세 전부터 피보험자격을 유지</b>했어요 (65세 이상 특례 대상)</span></label>
+            <p class="hint">65세 전부터 피보험자격을 유지하지 않았으면(65세 이후 새로 취업 등) 구직급여 대상이 아니에요. 유지했다면 체크하면 6개월 고용 특례로 계산해요.</p>
+          </div>
         </div>
 
         <div class="step">
@@ -883,7 +890,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
             </div>
           </div>
           <div class="field" id="re-salary-field">
-            <label for="re-salary"><span class="lbl">재취업 후 예상 월급 (세전)</span></label>
+            <label for="re-salary"><span class="lbl" id="re-salary-label">재취업 후 예상 월급 (세전)</span></label>
             <span class="money"><i>₩</i><input id="re-salary" type="text" inputmode="numeric" autocomplete="off" value="2,800,000"><small>원</small></span>
             <div class="qchips" role="group" aria-label="재취업 월급 빠른 선택">
               <button type="button" class="qchip" data-reSalary="2800000">280만</button>
@@ -891,7 +898,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
               <button type="button" class="qchip" data-reSalary="3500000">350만</button>
               <button type="button" class="qchip" data-reSalary="4000000">400만</button>
             </div>
-            <p class="hint"><b>2026-11-01 이후 수급자격 신청자</b>는 재취업 월평균 임금(세전)이 <b>월 300만원 이상</b>이면 조기재취업수당이 지급 제외돼요. 300만을 눌러 차이를 확인해 보세요.</p>
+            <p class="hint" id="re-salary-hint"><b>2026-11-01 이후 수급자격 신청자</b>는 재취업 월평균 임금(세전)이 <b>월 300만원 이상</b>이면 조기재취업수당이 지급 제외돼요. 300만을 눌러 차이를 확인해 보세요.</p>
           </div>
           <label class="check"><input id="stay12" type="checkbox" checked><span>재취업 후 <b>12개월 이상</b> 계속 다닐 예정이에요 (65세 이상은 6개월)</span></label>
           <div class="exclbox">
@@ -928,7 +935,8 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
               </select>
             </label>
           </div>
-          <p class="hint">하한액은 <b>그 해 최저임금 × 80% × 1일 소정근로시간</b>이에요(2026년 8시간 = 66,048원, 4시간 = 33,024원). 상한액은 근로시간과 상관없이 2026년 이직자 68,100원이에요. 여기의 소정근로시간은 실제 근무시간이 아니라 고용보험법령의 <b>법정 산정 기준</b>(통상 근로자와 비교 등)으로 정해질 수 있어요.</p>
+          <p class="hint">하한액은 <b>그 해 최저임금 × 80% × 1일 소정근로시간</b>이에요(2026년 8시간 = 66,048원, 4시간 = 33,024원). 상한액은 근로시간과 상관없이 2026년 이직자 68,100원이에요. 여기의 소정근로시간은 실제 근무시간이 아니라 고용보험법령의 <b>법정 산정 기준</b>(통상 근로자와 비교 등)로 정해질 수 있어요.</p>
+          <p class="hint"><b>이 계산기는 2025~2026년 이직자 기준(2026-12-18 확인)이에요.</b> 2027년 이직자부터는 최저임금·구직급여 상한·하한 고시가 바뀌면 결과가 달라질 수 있어요.</p>
         </details>
 
         <div class="actions">
@@ -1024,7 +1032,13 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           <span class="lbl">퇴사 후 예상 연 소득 (건강보험에 반영되는 금액)</span>
           <span class="money"><i>₩</i><input id="post-income" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="post-income-hint"><small>원</small></span>
         </label>
-        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. <b>이자·배당·사업·임대·기타 소득은 전액</b>, <b>근로·연금 소득은 50%만</b> 반영돼요 — 반영 비율을 적용한 금액을 넣으세요. 이자·배당 합계가 1,000만원 이하면 아예 더하지 않아요. (피부양자 소득 요건은 근로 총급여·연금 전액 등 <b>소득 합계</b>로 따로 봐요.)</p>
+        <p class="hint" id="post-income-hint">소득이 없으면 0원 그대로 두세요. <b>이자·배당·사업·임대·기타 소득은 전액</b>, <b>근로·연금 소득은 50%만</b> 반영돼요 — 반영 비율을 적용한 금액을 넣으세요. 이자·배당 합계가 1,000만원 이하면 아예 더하지 않아요. 지역가입자 소득분에 쓰여요.</p>
+
+        <label class="field" for="dep-income">
+          <span class="lbl">피부양자 소득 요건 — 연 소득 합계 (근로 총급여·연금 전액 등)</span>
+          <span class="money"><i>₩</i><input id="dep-income" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="dep-income-hint"><small>원</small></span>
+        </label>
+        <p class="hint" id="dep-income-hint">피부양자 판정은 위의 건보 반영 금액과 따로, <b>소득 합계</b>(근로 총급여·연금 전액·사업소득 등) 연 2,000만원(과표 5.4억 초과~9억 이하는 1,000만원) 기준으로 봐요.</p>
 
         <label class="field" for="property">
           <span class="lbl">재산세 과세표준 합계 (집·토지·건물)</span>
@@ -1034,7 +1048,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
         <label class="check"><input id="property-unknown" type="checkbox"><span>재산세 과표를 <b>모르겠어요</b> (피부양자 판정을 '확인 필요'로 보류)</span></label>
 
         <label class="check"><input id="family-insured" type="checkbox"><span>가족 중 <b>직장가입자</b>가 있어요 (배우자·부모·자녀 등)</span></label>
-        <label class="check"><input id="keep-eligible" type="checkbox" checked><span>퇴직 전 18개월 중 <b>1년(365일) 이상</b> 직장가입자였어요 (임의계속가입 대상)</span></label>
+        <label class="check"><input id="keep-eligible" type="checkbox"><span>퇴직 전 18개월 중 <b>1년(365일) 이상</b> 직장가입자였어요 (임의계속가입 대상)</span></label>
 
         <div class="hnotes hfix">
           <p><b>임의계속가입</b> — 퇴직 전 18개월 중 <b>365일 이상</b> 직장가입자였다면 퇴직 후 최초 지역보험료 납부기한에서 2개월 이내에 신청. 최대 <b>36개월</b>. 보험료는 <b>최근 12개월 평균 보수월액 × 7.19% × 50%(경감)</b> + 장기요양이고, 보수 외 소득이 있으면 그 보험료가 따로 붙어요. 법적 가입요건은 18개월 중 365일 이상 직장가입자였던 것이고, <b>임의계속보험료가 지역보험료보다 적으면 유리해요</b>(공단은 적은 경우 낼 수 있는 제도로 안내해요).</p>
@@ -1068,7 +1082,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
           </div>
           <div class="hv"><span class="tag" id="h-dep-tag">해당 없음</span></div>
         </div>
-        <p class="result-note">건강보험료는 2026년 요율로 계산한 어림값이에요(임의계속은 퇴사 전 월급을 최근 12개월 평균 보수월액으로 봄). 경감·정산·보수외소득·재산 점수에 따라 달라지니 공단 모의계산과 지사 안내가 기준이에요. <a href="https://www.nhis.or.kr/nhis/minwon/retrieveLocalCalcView.do" target="_blank" rel="noopener" style="color:var(--cyan-deep)">국민건강보험 모의계산 바로가기 ↗</a></p>
+        <p class="result-note">건강보험료는 2026년 요율로 계산한 어림값이에요(임의계속은 퇴사 전 월급을 최근 12개월 평균 보수월액으로 봄). 세 갈래 중 어디가 유리한지와 실제 금액은 공단 모의계산과 지사 안내로 확인하세요(지역가입자 카드의 재산분·경감 미반영). <a href="https://www.nhis.or.kr/nhis/minwon/retrieveLocalCalcView.do" target="_blank" rel="noopener" style="color:var(--cyan-deep)">국민건강보험 모의계산 바로가기 ↗</a></p>
       </div>
     </div>
   </section>
@@ -1122,13 +1136,13 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     <div class="sec-head">
       <p class="kicker">조기재취업수당 상세</p>
       <h2>받으려면 지킬 것, 못 받게 되는 경우</h2>
-      <p class="sub">근거는 고용보험법 제64조와 시행령 제84~86조(2026-09-18 시행)예요.</p>
+      <p class="sub">근거는 고용보험법 제64조와 현행 고용보험법 시행령(2026-09-18 시행본) 제84~86조예요.</p>
     </div>
     <div class="rules">
       <div class="rule a">
         <h3><i>지급 요건</i> 이 4가지를 다 지켜야 받아요</h3>
         <ul>
-          <li><b>실업 신고일부터 14일이 지난 뒤</b> 재취업(또는 사업 시작)</li>
+          <li><b>실업 신고일부터 14일이 지난 뒤(15일째부터)</b> 재취업(또는 사업 시작)</li>
           <li><b>재취업한 날의 전날 기준</b>, 소정급여일수의 <b>1/2 이상</b>이 남아 있을 것</li>
           <li><b>12개월 이상 계속 고용</b>되거나 <b>12개월 이상 사업을 영위</b>. 이직일 당시 65세 이상(65세 전부터 피보험자격을 유지한 사람)은 6개월 이상 계속 고용·사업으로 인정받으면 됨</li>
           <li>재취업 월평균 임금이 고시 기준 <b>미만</b>: 2026-11-01 이후 수급자격 인정 신청자는 월 <b>300만원</b>, 2026-10-31 이전 신청자는 월 <b>574만원</b>. 자영업은 이 임금 기준이 없어요</li>
@@ -1184,7 +1198,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       </details>
       <details>
         <summary>실업급여는 꼭 비자발적 퇴사여야 받나요?</summary>
-        <p>원칙적으로 계약만료·권고사직·정년 등 <b>비자발적 이직</b>이고, 이직 전 18개월 중 <b>피보험단위기간 180일 이상</b>이어야 수급자격이 생겨요. 임금체불·최저임금 미달 등 정당한 사유가 있는 자발적 퇴사도 인정될 수 있어요. 이 도구는 수급자격이 있다고 가정하고 금액만 계산하니, 자발적 퇴사라면 고용센터에 수급자격부터 확인하세요.</p>
+        <p>원칙적으로 계약만료·권고사직·정년 등 <b>비자발적 이직</b>이고, 이직 전 18개월 중 <b>피보험단위기간 180일 이상</b>이어야 수급자격이 생겨요. 임금체불·최저임금 미달 등 정당한 사유가 있는 자발적 퇴사도 인정될 수 있어요. 이 도구는 수급자격이 있다고 가정하고 금액만 계산하니, 자발적 퇴사라면 고용센터에 수급자격부터 확인하세요. 또 이직 당시 65세 이상이면 <b>65세 전부터 피보험자격을 유지한 경우</b>에만 구직급여 대상이에요(65세 이후 새로 취업한 경우는 제외).</p>
       </details>
     </div>
   </section>
@@ -1230,7 +1244,8 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
         <li>조기재취업수당의 미지급일수는 실제 실업인정·지급 내역으로 고용센터가 정해요. 이 계산은 재취업 전날까지 매일 급여가 쌓인다고 가정했어요.</li>
         <li>건강보험료는 2026년 요율로 계산한 어림값이에요. 임의계속가입은 보험료 경감(보수월액보험료의 50%)을 반영하고 보수 외 소득월액보험료는 따지지 않았어요. 지역가입자는 소득분과 최저보험료만 반영했고 재산 점수·경감·연말 정산에 따라 달라져요. 공단 모의계산과 지사 안내가 기준이에요.</li>
         <li>이직 사유가 자발적이면 원칙적으로 구직급여를 받을 수 없어요(정당한 사유는 예외). 수급자격부터 고용센터(1350)에서 확인하세요.</li>
-        <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구·외부 저장이 없어요.</li>
+        <li>이 계산기는 2025~2026년 이직자 기준(2026-12-18 확인)이에요. 2027년 이직자부터는 최저임금·구직급여 상한 고시에 따라 결과가 달라질 수 있어요. 이직 당시 65세 이상은 65세 전부터 피보험자격을 유지한 경우에만 구직급여 대상이에요.</li>
+        <li>입력값은 브라우저 안에서만 계산해요. 서버 전송·회원가입·쿠키·분석 도구·외부 저장이 없어요. 다만 ‘이 조건 링크 복사’ 링크에는 입력값이 함께 담겨요.</li>
       </ul>
     </div>
   </section>
@@ -1388,8 +1403,8 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     weeks: 6, reSalary: 2800000, reType: 'job', stay12: true,
     year: '2026', applyAfterNov: true, hours: 8,
     exclRehire: false, exclPromise: false, exclRecent: false, exclPublic: false,
-    seniorEligible: true,
-    postIncome: 0, property: 0, familyInsured: false, propertyUnknown: false, keepEligible: true
+    seniorEligible: false,
+    postIncome: 0, depIncome: 0, property: 0, familyInsured: false, propertyUnknown: false, keepEligible: false
   };
   var state = {};
   for (var k0 in DEFAULTS) state[k0] = DEFAULTS[k0];
@@ -1448,23 +1463,28 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     var t = s.weeks * 7;                          // 실업 신고일 0일 기준 재취업일
     var counted = Math.max(0, Math.min(N, t - D.WAITING));  // 재취업 전날까지 지난 소정급여일수
     var R = Math.max(0, N - counted);             // 남은 소정급여일수
-    var after14 = t >= 15;                        // 실업 신고일부터 14일 지난 후
+    var after14 = t >= 15;                        // 실업 신고일부터 14일 지난 후(15일째부터)
     var halfLeft = R * 2 >= N && R > 0;           // 1/2 이상 남음
-    var senior65 = s.age >= 65 && s.seniorEligible !== false;   // 65세 전부터 보험 유지 + 센터 인정(6개월 이상 고용될 것으로) 전제
+    var over65 = s.age >= 65;
+    var senior65 = over65 && s.seniorEligible !== false;   // 이직 당시 65세 이상 + 65세 전부터 피보험자격 유지
+    var notCovered = over65 && !senior65;          // 65세 이후 신규 취업 등 → 구직급여 대상 아님
+    var shortInsured = totalMonths < 6;            // 가입기간 6개월 미만 → 피보험단위기간 180일 요건 못 미칠 수 있음
+    var noSalary = !(s.salary > 0);
+    var blocked = notCovered || shortInsured || noSalary;
     var wageLimit = s.applyAfterNov ? D.WAGE_LIMIT_NEW : D.WAGE_LIMIT_OLD;
     var wageOk = s.reType === 'biz' ? true : (s.reSalary < wageLimit);
     var stayOk = !!s.stay12;
     var exclOk = !(s.exclRehire || s.exclPromise || s.exclRecent || s.exclPublic);
-    var eligible = after14 && halfLeft && wageOk && stayOk && exclOk && R > 0;
+    var eligible = !blocked && after14 && halfLeft && wageOk && stayOk && exclOk && R > 0;
     var allowance = eligible ? Math.floor(R * 0.5 * d) : 0;
-    // 청구 시점: 재취업일부터 12개월 뒤(시행령 제86조). 65세 이상 특례는 요건 인정 시 재취업일부터 청구 가능 → 심사 30일로 어림
+    // 청구 시점: 재취업일부터 12개월 뒤(시행령 제86조). 65세 이상 특례는 요건 인정 시 재취업일부터 청구 가능 → 심사·지급 30일로 어림
     var lumpDay = t + (senior65 ? D.SENIOR_EXTRA : 365);
 
-    var totalBenefit = N * d;                     // 끝까지 받으면 N × 일액
-    var receivedBefore = counted * d;             // 재취업 전날까지 받은 금액
+    var totalBenefit = blocked ? 0 : N * d;       // 끝까지 받으면 N × 일액
+    var receivedBefore = blocked ? 0 : counted * d; // 재취업 전날까지 받은 금액
     var reDaily = s.reSalary * 12 / 365;          // 재취업 후 하루 소득(월급 기준)
     var delta = (7 + N) - t;                      // 끝까지 수급 시보다 먼저 일하는 일수(음수면 늦음)
-    var net = reDaily * delta + allowance - R * d; // A − B (둘 다 12개월 지난 시점)
+    var net = blocked ? 0 : reDaily * delta + allowance - R * d; // A − B (둘 다 12개월 지난 시점)
     var forkMonth = t / 30.4375;
     var endMonth = (7 + N) / 30.4375;
     var lumpMonth = lumpDay / 30.4375;
@@ -1472,6 +1492,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     return {
       totalMonths: totalMonths, N: N, d: d, db: db, t: t, counted: counted, R: R,
       after14: after14, halfLeft: halfLeft, wageOk: wageOk, stayOk: stayOk, exclOk: exclOk, senior65: senior65,
+      over65: over65, notCovered: notCovered, shortInsured: shortInsured, noSalary: noSalary, blocked: blocked,
       lumpDay: lumpDay,
       wageLimit: wageLimit, eligible: eligible, allowance: allowance,
       totalBenefit: totalBenefit, receivedBefore: receivedBefore, reDaily: reDaily,
@@ -1484,12 +1505,14 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
 
   /* 누적 현금(실업급여 + 조기재취업수당 + 재취업 소득) — day: 실업 신고일 0일 기준 */
   function cumA(s, c, day) {
+    if (c.blocked) return 0;
     var allow = Math.min(c.counted, Math.max(0, day - D.WAITING)) * c.d;
     var lump = (c.eligible && day >= c.lumpDay) ? c.allowance : 0;
     var salary = c.reDaily * Math.max(0, day - c.t);
     return allow + lump + salary;
   }
   function cumB(s, c, day) {
+    if (c.blocked) return 0;
     var allow = Math.min(c.N, Math.max(0, day - D.WAITING)) * c.d;
     var salary = c.reDaily * Math.max(0, day - (7 + c.N));
     return allow + salary;
@@ -1524,7 +1547,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     if (!s.familyInsured) { dep.why = 'none'; }
     else if (s.propertyUnknown) { dep.why = 'unknown'; }
     else if (limitInc < 0) { dep.why = 'prop'; }
-    else if (s.postIncome > limitInc) { dep.why = 'income'; }
+    else if (s.depIncome > limitInc) { dep.why = 'income'; }
     else { dep.ok = true; dep.why = 'ok'; }
     return { t1: t1, h1: h1, l1: l1, h1full: h1full, keepEligible: !!s.keepEligible,
              t2: t2, h2: h2, l2: l2, h2raw: h2raw, mIncome: mIncome, atMin: atMin,
@@ -1543,6 +1566,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     setMoney('salary', state.salary);
     setMoney('re-salary', state.reSalary);
     $('post-income').value = comma(state.postIncome || 0);
+    $('dep-income').value = comma(state.depIncome || 0);
     $('property').value = comma(state.property || 0);
     $('age').value = state.age;
     $('years').value = String(state.years);
@@ -1563,8 +1587,16 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     $('keep-eligible').checked = state.keepEligible;
     $('senior-wrap').style.display = state.age >= 65 ? '' : 'none';
     setPressed('reType', state.reType);
+    syncReType();
     updateRangeUI();
     syncQuickChips();
+  }
+  function syncReType() {
+    var biz = state.reType === 'biz';
+    var lbl = $('re-salary-label'), hint = $('re-salary-hint'), field = $('re-salary-field');
+    if (lbl) lbl.textContent = biz ? '재취업 후 예상 월 사업소득 (세전)' : '재취업 후 예상 월급 (세전)';
+    if (hint) hint.style.display = biz ? 'none' : '';
+    if (field) field.style.display = '';
   }
   function setMoney(id, v) { $(id).value = v ? comma(v) : ''; }
   function setPressed(group, val) {
@@ -1622,10 +1654,11 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     var senior = s.age >= 50 || s.disabled;
     $('step2-hint').innerHTML = '이 조건의 소정급여일수는 <b>' + c.N + '일</b> · ' +
       (s.disabled ? '장애인(50세 이상과 같은 표)' : (senior ? '50세 이상' : '50세 미만')) +
-      ' · 가입기간 ' + c.totalMonths + '개월';
+      ' · 가입기간 ' + c.totalMonths + '개월' +
+      (c.shortInsured ? ' · <b>6개월 미만 — 피보험단위기간 180일 요건을 못 미칠 수 있어요</b>' : '');
     var boundTxt = c.db.bound === 'upper' ? '상한액 적용' : (c.db.bound === 'lower' ? '하한액 적용' : '평균임금의 60% 그대로');
-    $('daily-hint').innerHTML = '평균임금 60% = ' + won(c.db.raw) + ' → ' + boundTxt +
-      ' (' + D.YEARS[s.year].label + ', 상한 ' + won(c.db.upper) + ' · 하한 ' + won(c.db.lower) + ')';
+    $('daily-hint').innerHTML = c.noSalary ? '퇴사 전 월급을 입력해 주세요.' : ('평균임금 60% = ' + won(c.db.raw) + ' → ' + boundTxt +
+      ' (' + D.YEARS[s.year].label + ', 상한 ' + won(c.db.upper) + ' · 하한 ' + won(c.db.lower) + ')');
     $('weeks-out').textContent = s.weeks + '주';
     $('weeks-sub').textContent = '실업 신고 후 ' + (s.weeks * 7) + '일째 · 소정급여의 ' + Math.round(c.remainPct * 100) + '% 남음';
     $('weeks').setAttribute('aria-valuetext', s.weeks + '주 뒤 재취업, 소정급여일수 ' + Math.round(c.remainPct * 100) + '% 남음');
@@ -1633,7 +1666,19 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     /* 판정 밴드 */
     var vmain = $('v-main'), vsub = $('v-sub'), vchips = $('v-chips');
     var cls = 'verdict';
-    if (c.eligible) {
+    if (c.noSalary) {
+      vmain.innerHTML = '퇴사 전 월급을 입력해 주세요';
+      vsub.innerHTML = '월급이 <b>0원</b>이면 계산할 수 없어요. 퇴사 직전 3개월 평균 월급(세전)을 넣으면 바로 계산돼요.';
+      cls += ' is-off';
+    } else if (c.notCovered) {
+      vmain.innerHTML = '구직급여 <em>대상이 아니에요</em>';
+      vsub.innerHTML = '이직 당시 <b>65세 이상</b>이면 <b>65세 전부터 피보험자격을 유지</b>한 경우에만 구직급여를 받을 수 있어요. 유지했다면 위 체크박스를 켜면 다시 계산돼요.';
+      cls += ' is-off';
+    } else if (c.shortInsured) {
+      vmain.innerHTML = '구직급여 <em>수급 가능성 낮음</em> — 가입기간 6개월 미만';
+      vsub.innerHTML = '이직 전 18개월간 <b>피보험단위기간 180일</b> 요건을 못 미칠 수 있어요(지금 ' + c.totalMonths + '개월). 고용센터에서 피보험단위기간을 확인하세요.';
+      cls += ' is-off';
+    } else if (c.eligible) {
       vmain.innerHTML = '조기재취업수당 <em>' + won(c.allowance) + '</em>';
       vsub.innerHTML = '실업 신고 <b>' + s.weeks + '주</b> 뒤(' + c.t + '일째) 재취업하면 남은 <b>' + c.R + '일</b>의 절반을 ' +
         '<b>' + (c.senior65 ? '재취업일부터 바로 청구(65세 이상 특례)' : '12개월 뒤 한 번에') + '</b> 받아요. 그때까지 실업급여 <b>' + won(c.receivedBefore) + '</b>은 먼저 받고요.';
@@ -1642,7 +1687,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       vsub.innerHTML = '실업 신고 <b>' + c.t + '일</b>째면 소정급여일수 <b>' + c.N + '일</b>을 이미 다 지난 뒤예요. 재취업을 서두르거나, “끝까지 받기”와 비교해 보세요.';
     } else {
       var reasons = [];
-      if (!c.after14) reasons.push('실업 신고 후 <b>14일</b>이 지나야 해요(지금 ' + c.t + '일째)');
+      if (!c.after14) reasons.push('실업 신고 후 <b>14일</b>이 지나야 해요(지금 ' + c.t + '일째, 15일째부터 가능)');
       if (!c.halfLeft) reasons.push('소정급여일수의 <b>절반 이상</b>이 남아야 해요(남은 ' + c.R + '일 / ' + c.N + '일)');
       if (!c.wageOk) reasons.push('재취업 월급이 <b>' + comma(c.wageLimit) + '원 미만</b>이어야 해요(지금 ' + won(s.reSalary) + ')');
       if (!c.stayOk) reasons.push('재취업 후 <b>' + (c.senior65 ? '6개월' : '12개월') + ' 이상</b> 계속 일해야 해요');
@@ -1667,7 +1712,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     countUp($('k-allow'), c.allowance, function (v) { return comma(v) + '원'; });
     $('k-daily-s').textContent = boundTxt;
     $('k-days-s').textContent = c.totalMonths + '개월 · ' + (s.disabled ? '장애인' : (senior ? '50세 이상' : '50세 미만'));
-    $('k-total-s').textContent = c.N + '일 × ' + comma(c.d) + '원';
+    $('k-total-s').textContent = c.blocked ? '수급 요건 미달' : (c.N + '일 × ' + comma(c.d) + '원');
     $('k-allow-s').textContent = c.eligible ? ('남은 ' + c.R + '일의 절반 · ' + (c.senior65 ? '65세 특례 · 재취업일부터 청구' : '12개월 뒤 지급')) : '요건 미충족';
 
     /* 두 갈래 */
@@ -1675,10 +1720,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     $('pa-total').textContent = won(c.receivedBefore + c.allowance);
     $('pa-allow').textContent = won(c.receivedBefore);
     $('pa-lump').textContent = won(c.allowance);
-    $('pa-lump-label').textContent = '조기재취업수당 (' + (c.senior65 ? '65세 특례 · 재취업일부터 청구' : '12개월 뒤') + ')';
+    $('pa-lump-label').textContent = '조기재취업수당 (' + (c.senior65 ? '65세 특례 · 재취업일부터 청구, 심사·지급 30일 가정' : '12개월 뒤') + ')';
     $('pa-salary').textContent = won(s.reSalary * 12);
     $('pa-final').textContent = won(cumA(s, c, hDay));
-    $('pa-sub').textContent = s.weeks + '주 뒤 재취업 · 실업급여 + 수당';
+    $('pa-sub').textContent = s.weeks + '주 뒤 재취업 · 실업급여 + 수당 (재취업 소득 제외)';
     $('pb-total').textContent = won(c.totalBenefit);
     $('pb-allow').textContent = won(c.totalBenefit);
     $('pb-months').textContent = Math.round(c.endMonth) + '개월쯤';
@@ -1689,21 +1734,26 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     /* 차이 밴드 */
     var deltaEl = $('delta');
     var dnum = c.net;
-    if (Math.abs(dnum) < 1) {
+    if (c.blocked) {
+      deltaEl.className = 'delta';
+      $('delta-ico').textContent = '—';
+      $('delta-txt').innerHTML = '수급 요건을 충족하면 두 갈래 누적 현금을 비교해 드려요.';
+      $('delta-num').textContent = '—';
+    } else if (Math.abs(dnum) < 1) {
       deltaEl.className = 'delta';
       $('delta-ico').textContent = '=';
-      $('delta-txt').innerHTML = '두 길의 돈이 <b>같아요</b>. 지금 조건에서는 차이가 없어요.';
+      $('delta-txt').innerHTML = '두 길의 돈이 <b>같아요</b>. 지금 조건에서는 차이가 없어요. (급여+수당+재취업 소득 합산 그래프 기준)';
       $('delta-num').textContent = '±0원';
     } else if (dnum > 0) {
       deltaEl.className = 'delta';
       $('delta-ico').textContent = '▲';
-      $('delta-txt').innerHTML = '조기재취업 길이 <b>끝까지 수급보다 ' + krwShort(dnum) + ' 더 남아요</b>. ' +
+      $('delta-txt').innerHTML = '<b>급여+수당+소득 합산</b> 기준 — 조기재취업 길이 <b>끝까지 수급보다 ' + krwShort(dnum) + ' 더 남아요</b>. ' +
         '실업급여를 ' + won(c.R * c.d - c.allowance) + ' 덜 받는 대신, ' + Math.max(0, c.delta) + '일 먼저 일해서 버는 돈이 더 커요.';
       $('delta-num').textContent = '＋' + won(dnum);
     } else {
       deltaEl.className = 'delta is-b';
       $('delta-ico').textContent = '▼';
-      $('delta-txt').innerHTML = '지금 조건에선 <b>끝까지 수급이 ' + krwShort(-dnum) + ' 더 남아요</b>. ' +
+      $('delta-txt').innerHTML = '<b>급여+수당+소득 합산</b> 기준 — 지금 조건에선 <b>끝까지 수급이 ' + krwShort(-dnum) + ' 더 남아요</b>. ' +
         (c.eligible ? '남은 실업급여의 절반을 포기하는 금액이 먼저 일해서 버는 돈보다 커요.' : '조기재취업수당 없이 남은 급여 ' + won(c.R * c.d) + '를 포기하는 셈이에요.');
       $('delta-num').textContent = '−' + won(-dnum);
     }
@@ -1765,12 +1815,12 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     marks += '<text x="' + Math.min(W - 74, forkX + 5).toFixed(1) + '" y="' + (padT + 11) + '" font-size="' + fs + '" font-weight="700" fill="#0A7385">재취업 ' + s.weeks + '주</text>';
 
     if (c.eligible && c.lumpMonth <= M) {
-      var lx = X(c.lumpMonth), ly = Y(pts[Math.min(M, Math.round(c.lumpMonth))].a);
+      var lx = X(c.lumpDay / 30.4375), ly = Y(cumA(s, c, c.lumpDay));
       marks += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="4.5" fill="#0E93A8" stroke="#fff" stroke-width="1.6"/>';
       marks += '<text x="' + (lx - 8).toFixed(1) + '" y="' + (ly - 9).toFixed(1) + '" font-size="' + fs + '" font-weight="700" fill="#0A7385" text-anchor="end">수당 ' + krwShort(c.allowance) + '</text>';
     }
     if (c.endMonth <= M) {
-      var ex = X(c.endMonth), ey = Y(pts[Math.min(M, Math.round(c.endMonth))].b);
+      var ex = X((7 + c.N) / 30.4375), ey = Y(cumB(s, c, 7 + c.N));
       marks += '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="4" fill="#DB8B1F" stroke="#fff" stroke-width="1.6"/>';
       marks += '<text x="' + Math.max(padL + 30, Math.min(W - 40, ex)).toFixed(1) + '" y="' + (ey + 17).toFixed(1) + '" font-size="' + fs + '" font-weight="700" fill="#9C6311" text-anchor="middle">수급 종료</text>';
     }
@@ -1804,7 +1854,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
   /* ── 요건 체크리스트 ─────────────────────── */
   function renderChecks(s, c) {
     var items = [];
-    items.push(['ok', c.after14, '실업 신고일부터 14일 지난 뒤 재취업',
+    if (c.notCovered) items.push(['no', false, '이직 당시 65세 이상 + 65세 전부터 피보험자격 유지', '미충족 — 구직급여 대상이 아니에요(65세 이후 신규 가입은 제외)']);
+    if (c.shortInsured) items.push(['no', false, '이직 전 18개월간 피보험단위기간 180일 이상', '가입기간 ' + c.totalMonths + '개월 — 6개월 미만이면 180일에 못 미칠 수 있어요']);
+    if (c.noSalary) items.push(['no', false, '퇴사 전 월급 입력', '월급을 입력해야 계산할 수 있어요']);
+    items.push([c.after14 ? 'ok' : 'no', c.after14, '실업 신고일부터 14일 지난 뒤(15일째부터) 재취업',
       '지금 ' + c.t + '일째 ' + (c.after14 ? '— 통과' : '— 15일째부터 가능')]);
     items.push([c.halfLeft ? 'ok' : 'no', c.halfLeft, '재취업 전날 기준 소정급여일수 1/2 이상 남음',
       '남은 ' + c.R + '일 / ' + c.N + '일 (' + Math.round(c.remainPct * 100) + '%)']);
@@ -1831,7 +1884,8 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     }
     $('check-list').innerHTML = html;
     $('check-note').innerHTML = '금액은 <b>구직급여일액 × 미지급일수 × 1/2</b>(시행령 제85조). 실제 미지급일수는 고용센터가 정한 실업인정 내역을 기준으로 확인하세요. ' +
-      '청구 시점은 재취업일부터 <b>' + (c.senior65 ? '바로 가능(65세 이상 특례 — 6개월 이상 계속 고용될 것으로 센터 인정을 받으면)' : '12개월 뒤') + '</b>(시행령 제86조).';
+      '청구 시점은 재취업일부터 <b>' + (c.senior65 ? '바로 가능(65세 이상 특례 — 6개월 이상 계속 고용될 것으로 센터 인정을 받으면)' : '12개월 뒤') + '</b>(시행령 제86조).' +
+      (c.senior65 ? ' 65세 이상 특례의 심사·지급 기간은 <b>30일로 가정</b>했어요.' : '');
   }
 
   /* ── 건강보험 카드 ───────────────────────── */
@@ -1852,20 +1906,20 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       depTxt.innerHTML = '가족 중 <b>직장가입자</b>가 있어야 피부양자로 등록할 수 있어요. 없으면 지역가입자로 전환돼요.';
     } else if (h.dep.why === 'unknown') {
       depTag.className = 'tag warn'; depTag.textContent = '확인 필요';
-      depTxt.innerHTML = '재산세 과표를 모르면 피부양자 여부를 단정할 수 없어요. 소득 ' + won(s.postIncome) + '은 기준 안이지만 <b>재산 과표 5.4억·9억</b>과 <b>부양요건</b>을 공단 피부양자 조회로 확인하세요.';
+      depTxt.innerHTML = '재산세 과표를 모르면 피부양자 여부를 단정할 수 없어요. 소득 합계 ' + won(s.depIncome) + '은 기준 안이지만 <b>재산 과표 5.4억·9억</b>과 <b>부양요건</b>을 공단 피부양자 조회로 확인하세요.';
     } else if (h.dep.why === 'prop') {
       depTag.className = 'tag no'; depTag.textContent = '불가';
       depTxt.innerHTML = '재산세 과세표준이 <b>9억원</b>을 넘어요. 소득과 관계없이 피부양자가 될 수 없어요.';
     } else if (h.dep.why === 'income') {
       depTag.className = 'tag no'; depTag.textContent = '소득 초과';
-      depTxt.innerHTML = '연 소득 ' + won(s.postIncome) + '이 기준 <b>' + comma(h.dep.limitInc) + '원</b>을 넘어요' +
+      depTxt.innerHTML = '연 소득 합계 ' + won(s.depIncome) + '이 기준 <b>' + comma(h.dep.limitInc) + '원</b>을 넘어요' +
         (h.dep.propState === 'mid' ? ' (과표 5.4억 초과 → 1,000만원 기준)' : '') + '. 지역가입자로 전환돼요.';
     } else {
       depTag.className = 'tag'; depTag.textContent = '가능성 있음';
-      depTxt.innerHTML = '소득 ' + won(s.postIncome) + ' ≤ ' + comma(h.dep.limitInc) + '원 · 재산 과표 ' + won(s.property) +
+      depTxt.innerHTML = '소득 합계 ' + won(s.depIncome) + ' ≤ ' + comma(h.dep.limitInc) + '원 · 재산 과표 ' + won(s.property) +
         ' ≤ ' + (h.dep.propState === 'mid' ? '9억원(소득 1,000만원 기준)' : '5.4억원') + '. ' +
         '<b>부양요건(생계 유지)·사업소득·기혼자 부부 둘 다 충족</b> 여부는 공단 확인이 필요해요. ' +
-        '피부양자 소득 요건은 근로 총급여·연금 전액 등 <b>소득 합계</b> 기준이라, 위에 건보 반영 금액을 넣었다면 소득 합계로 다시 확인하세요.';
+        '피부양자 소득 요건은 위 칸에 넣은 <b>소득 합계</b>(근로 총급여·연금 전액 등) 기준이에요.';
     }
   }
 
@@ -1887,11 +1941,12 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       out.salary = clampNum(out.salary, 0, 100000000, DEFAULTS.salary);
       out.reSalary = clampNum(out.reSalary, 0, 100000000, DEFAULTS.reSalary);
       out.postIncome = clampNum(out.postIncome, 0, 1000000000, 0);
+      out.depIncome = clampNum(out.depIncome, 0, 1000000000, 0);
       out.property = clampNum(out.property, 0, 10000000000, 0);
-      out.age = clampNum(out.age, 18, 69, DEFAULTS.age);
+      out.age = Math.round(clampNum(out.age, 18, 99, DEFAULTS.age));
       out.years = clampNum(out.years, 0, 40, DEFAULTS.years);
       out.months = clampNum(out.months, 0, 11, DEFAULTS.months);
-      out.weeks = clampNum(out.weeks, 0, 24, DEFAULTS.weeks);
+      out.weeks = Math.round(clampNum(out.weeks, 1, 24, DEFAULTS.weeks));
       out.hours = clampNum(out.hours, 4, 8, DEFAULTS.hours);
       out.disabled = !!out.disabled; out.stay12 = out.stay12 !== false; out.familyInsured = !!out.familyInsured;
       out.exclRehire = !!out.exclRehire; out.exclPromise = !!out.exclPromise; out.exclRecent = !!out.exclRecent; out.exclPublic = !!out.exclPublic;
@@ -1929,13 +1984,18 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       this.value = v ? comma(v) : '';
       state.postIncome = v; render();
     });
+    $('dep-income').addEventListener('input', function () {
+      var v = parseMoneyStr(this.value);
+      this.value = v ? comma(v) : '';
+      state.depIncome = v; render();
+    });
     $('property').addEventListener('input', function () {
       var v = parseMoneyStr(this.value);
       this.value = v ? comma(v) : '';
       state.property = v; render();
     });
     $('age').addEventListener('input', function () {
-      state.age = clampNum(this.value, 18, 69, DEFAULTS.age);
+      state.age = Math.round(clampNum(this.value, 18, 99, DEFAULTS.age));
       if (this.value !== '' && Number(this.value) !== state.age) this.value = state.age;
       $('senior-wrap').style.display = state.age >= 65 ? '' : 'none';
       render();
@@ -1974,14 +2034,13 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       segs[j].addEventListener('click', function () {
         state.reType = this.getAttribute('data-reType');
         setPressed('reType', state.reType);
-        $('re-salary-field').style.display = state.reType === 'biz' ? 'none' : '';
+        syncReType();
         render();
       });
     }
     $('reset').addEventListener('click', function () {
       for (var k in DEFAULTS) state[k] = DEFAULTS[k];
       fillFromState();
-      $('re-salary-field').style.display = '';
       render();
       toast('예시값으로 되돌렸어요');
     });
@@ -1989,7 +2048,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
       var url = location.href.split('#')[0] + '#c=' + encodeState(state);
       try { history.replaceState(null, '', '#c=' + encodeState(state)); } catch (e) {}
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { toast('이 조건 링크를 복사했어요'); },
+        navigator.clipboard.writeText(url).then(function () { toast('이 조건 링크(입력값 포함)를 복사했어요'); },
           function () { toast('주소창의 링크를 복사해 주세요'); });
       } else { toast('주소창의 링크를 복사해 주세요'); }
     });
@@ -2023,7 +2082,6 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
     }
     bind();
     fillFromState();
-    if (state.reType === 'biz') $('re-salary-field').style.display = 'none';
     render();
   }
 

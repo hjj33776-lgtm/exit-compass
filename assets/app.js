@@ -36,8 +36,8 @@
     weeks: 6, reSalary: 2800000, reType: 'job', stay12: true,
     year: '2026', applyAfterNov: true, hours: 8,
     exclRehire: false, exclPromise: false, exclRecent: false, exclPublic: false,
-    seniorEligible: true,
-    postIncome: 0, property: 0, familyInsured: false, propertyUnknown: false, keepEligible: true
+    seniorEligible: false,
+    postIncome: 0, depIncome: 0, property: 0, familyInsured: false, propertyUnknown: false, keepEligible: false
   };
   var state = {};
   for (var k0 in DEFAULTS) state[k0] = DEFAULTS[k0];
@@ -96,23 +96,28 @@
     var t = s.weeks * 7;                          // 실업 신고일 0일 기준 재취업일
     var counted = Math.max(0, Math.min(N, t - D.WAITING));  // 재취업 전날까지 지난 소정급여일수
     var R = Math.max(0, N - counted);             // 남은 소정급여일수
-    var after14 = t >= 15;                        // 실업 신고일부터 14일 지난 후
+    var after14 = t >= 15;                        // 실업 신고일부터 14일 지난 후(15일째부터)
     var halfLeft = R * 2 >= N && R > 0;           // 1/2 이상 남음
-    var senior65 = s.age >= 65 && s.seniorEligible !== false;   // 65세 전부터 보험 유지 + 센터 인정(6개월 이상 고용될 것으로) 전제
+    var over65 = s.age >= 65;
+    var senior65 = over65 && s.seniorEligible !== false;   // 이직 당시 65세 이상 + 65세 전부터 피보험자격 유지
+    var notCovered = over65 && !senior65;          // 65세 이후 신규 취업 등 → 구직급여 대상 아님
+    var shortInsured = totalMonths < 6;            // 가입기간 6개월 미만 → 피보험단위기간 180일 요건 못 미칠 수 있음
+    var noSalary = !(s.salary > 0);
+    var blocked = notCovered || shortInsured || noSalary;
     var wageLimit = s.applyAfterNov ? D.WAGE_LIMIT_NEW : D.WAGE_LIMIT_OLD;
     var wageOk = s.reType === 'biz' ? true : (s.reSalary < wageLimit);
     var stayOk = !!s.stay12;
     var exclOk = !(s.exclRehire || s.exclPromise || s.exclRecent || s.exclPublic);
-    var eligible = after14 && halfLeft && wageOk && stayOk && exclOk && R > 0;
+    var eligible = !blocked && after14 && halfLeft && wageOk && stayOk && exclOk && R > 0;
     var allowance = eligible ? Math.floor(R * 0.5 * d) : 0;
-    // 청구 시점: 재취업일부터 12개월 뒤(시행령 제86조). 65세 이상 특례는 요건 인정 시 재취업일부터 청구 가능 → 심사 30일로 어림
+    // 청구 시점: 재취업일부터 12개월 뒤(시행령 제86조). 65세 이상 특례는 요건 인정 시 재취업일부터 청구 가능 → 심사·지급 30일로 어림
     var lumpDay = t + (senior65 ? D.SENIOR_EXTRA : 365);
 
-    var totalBenefit = N * d;                     // 끝까지 받으면 N × 일액
-    var receivedBefore = counted * d;             // 재취업 전날까지 받은 금액
+    var totalBenefit = blocked ? 0 : N * d;       // 끝까지 받으면 N × 일액
+    var receivedBefore = blocked ? 0 : counted * d; // 재취업 전날까지 받은 금액
     var reDaily = s.reSalary * 12 / 365;          // 재취업 후 하루 소득(월급 기준)
     var delta = (7 + N) - t;                      // 끝까지 수급 시보다 먼저 일하는 일수(음수면 늦음)
-    var net = reDaily * delta + allowance - R * d; // A − B (둘 다 12개월 지난 시점)
+    var net = blocked ? 0 : reDaily * delta + allowance - R * d; // A − B (둘 다 12개월 지난 시점)
     var forkMonth = t / 30.4375;
     var endMonth = (7 + N) / 30.4375;
     var lumpMonth = lumpDay / 30.4375;
@@ -120,6 +125,7 @@
     return {
       totalMonths: totalMonths, N: N, d: d, db: db, t: t, counted: counted, R: R,
       after14: after14, halfLeft: halfLeft, wageOk: wageOk, stayOk: stayOk, exclOk: exclOk, senior65: senior65,
+      over65: over65, notCovered: notCovered, shortInsured: shortInsured, noSalary: noSalary, blocked: blocked,
       lumpDay: lumpDay,
       wageLimit: wageLimit, eligible: eligible, allowance: allowance,
       totalBenefit: totalBenefit, receivedBefore: receivedBefore, reDaily: reDaily,
@@ -132,12 +138,14 @@
 
   /* 누적 현금(실업급여 + 조기재취업수당 + 재취업 소득) — day: 실업 신고일 0일 기준 */
   function cumA(s, c, day) {
+    if (c.blocked) return 0;
     var allow = Math.min(c.counted, Math.max(0, day - D.WAITING)) * c.d;
     var lump = (c.eligible && day >= c.lumpDay) ? c.allowance : 0;
     var salary = c.reDaily * Math.max(0, day - c.t);
     return allow + lump + salary;
   }
   function cumB(s, c, day) {
+    if (c.blocked) return 0;
     var allow = Math.min(c.N, Math.max(0, day - D.WAITING)) * c.d;
     var salary = c.reDaily * Math.max(0, day - (7 + c.N));
     return allow + salary;
@@ -172,7 +180,7 @@
     if (!s.familyInsured) { dep.why = 'none'; }
     else if (s.propertyUnknown) { dep.why = 'unknown'; }
     else if (limitInc < 0) { dep.why = 'prop'; }
-    else if (s.postIncome > limitInc) { dep.why = 'income'; }
+    else if (s.depIncome > limitInc) { dep.why = 'income'; }
     else { dep.ok = true; dep.why = 'ok'; }
     return { t1: t1, h1: h1, l1: l1, h1full: h1full, keepEligible: !!s.keepEligible,
              t2: t2, h2: h2, l2: l2, h2raw: h2raw, mIncome: mIncome, atMin: atMin,
@@ -191,6 +199,7 @@
     setMoney('salary', state.salary);
     setMoney('re-salary', state.reSalary);
     $('post-income').value = comma(state.postIncome || 0);
+    $('dep-income').value = comma(state.depIncome || 0);
     $('property').value = comma(state.property || 0);
     $('age').value = state.age;
     $('years').value = String(state.years);
@@ -211,8 +220,16 @@
     $('keep-eligible').checked = state.keepEligible;
     $('senior-wrap').style.display = state.age >= 65 ? '' : 'none';
     setPressed('reType', state.reType);
+    syncReType();
     updateRangeUI();
     syncQuickChips();
+  }
+  function syncReType() {
+    var biz = state.reType === 'biz';
+    var lbl = $('re-salary-label'), hint = $('re-salary-hint'), field = $('re-salary-field');
+    if (lbl) lbl.textContent = biz ? '재취업 후 예상 월 사업소득 (세전)' : '재취업 후 예상 월급 (세전)';
+    if (hint) hint.style.display = biz ? 'none' : '';
+    if (field) field.style.display = '';
   }
   function setMoney(id, v) { $(id).value = v ? comma(v) : ''; }
   function setPressed(group, val) {
@@ -270,10 +287,11 @@
     var senior = s.age >= 50 || s.disabled;
     $('step2-hint').innerHTML = '이 조건의 소정급여일수는 <b>' + c.N + '일</b> · ' +
       (s.disabled ? '장애인(50세 이상과 같은 표)' : (senior ? '50세 이상' : '50세 미만')) +
-      ' · 가입기간 ' + c.totalMonths + '개월';
+      ' · 가입기간 ' + c.totalMonths + '개월' +
+      (c.shortInsured ? ' · <b>6개월 미만 — 피보험단위기간 180일 요건을 못 미칠 수 있어요</b>' : '');
     var boundTxt = c.db.bound === 'upper' ? '상한액 적용' : (c.db.bound === 'lower' ? '하한액 적용' : '평균임금의 60% 그대로');
-    $('daily-hint').innerHTML = '평균임금 60% = ' + won(c.db.raw) + ' → ' + boundTxt +
-      ' (' + D.YEARS[s.year].label + ', 상한 ' + won(c.db.upper) + ' · 하한 ' + won(c.db.lower) + ')';
+    $('daily-hint').innerHTML = c.noSalary ? '퇴사 전 월급을 입력해 주세요.' : ('평균임금 60% = ' + won(c.db.raw) + ' → ' + boundTxt +
+      ' (' + D.YEARS[s.year].label + ', 상한 ' + won(c.db.upper) + ' · 하한 ' + won(c.db.lower) + ')');
     $('weeks-out').textContent = s.weeks + '주';
     $('weeks-sub').textContent = '실업 신고 후 ' + (s.weeks * 7) + '일째 · 소정급여의 ' + Math.round(c.remainPct * 100) + '% 남음';
     $('weeks').setAttribute('aria-valuetext', s.weeks + '주 뒤 재취업, 소정급여일수 ' + Math.round(c.remainPct * 100) + '% 남음');
@@ -281,7 +299,19 @@
     /* 판정 밴드 */
     var vmain = $('v-main'), vsub = $('v-sub'), vchips = $('v-chips');
     var cls = 'verdict';
-    if (c.eligible) {
+    if (c.noSalary) {
+      vmain.innerHTML = '퇴사 전 월급을 입력해 주세요';
+      vsub.innerHTML = '월급이 <b>0원</b>이면 계산할 수 없어요. 퇴사 직전 3개월 평균 월급(세전)을 넣으면 바로 계산돼요.';
+      cls += ' is-off';
+    } else if (c.notCovered) {
+      vmain.innerHTML = '구직급여 <em>대상이 아니에요</em>';
+      vsub.innerHTML = '이직 당시 <b>65세 이상</b>이면 <b>65세 전부터 피보험자격을 유지</b>한 경우에만 구직급여를 받을 수 있어요. 유지했다면 위 체크박스를 켜면 다시 계산돼요.';
+      cls += ' is-off';
+    } else if (c.shortInsured) {
+      vmain.innerHTML = '구직급여 <em>수급 가능성 낮음</em> — 가입기간 6개월 미만';
+      vsub.innerHTML = '이직 전 18개월간 <b>피보험단위기간 180일</b> 요건을 못 미칠 수 있어요(지금 ' + c.totalMonths + '개월). 고용센터에서 피보험단위기간을 확인하세요.';
+      cls += ' is-off';
+    } else if (c.eligible) {
       vmain.innerHTML = '조기재취업수당 <em>' + won(c.allowance) + '</em>';
       vsub.innerHTML = '실업 신고 <b>' + s.weeks + '주</b> 뒤(' + c.t + '일째) 재취업하면 남은 <b>' + c.R + '일</b>의 절반을 ' +
         '<b>' + (c.senior65 ? '재취업일부터 바로 청구(65세 이상 특례)' : '12개월 뒤 한 번에') + '</b> 받아요. 그때까지 실업급여 <b>' + won(c.receivedBefore) + '</b>은 먼저 받고요.';
@@ -290,7 +320,7 @@
       vsub.innerHTML = '실업 신고 <b>' + c.t + '일</b>째면 소정급여일수 <b>' + c.N + '일</b>을 이미 다 지난 뒤예요. 재취업을 서두르거나, “끝까지 받기”와 비교해 보세요.';
     } else {
       var reasons = [];
-      if (!c.after14) reasons.push('실업 신고 후 <b>14일</b>이 지나야 해요(지금 ' + c.t + '일째)');
+      if (!c.after14) reasons.push('실업 신고 후 <b>14일</b>이 지나야 해요(지금 ' + c.t + '일째, 15일째부터 가능)');
       if (!c.halfLeft) reasons.push('소정급여일수의 <b>절반 이상</b>이 남아야 해요(남은 ' + c.R + '일 / ' + c.N + '일)');
       if (!c.wageOk) reasons.push('재취업 월급이 <b>' + comma(c.wageLimit) + '원 미만</b>이어야 해요(지금 ' + won(s.reSalary) + ')');
       if (!c.stayOk) reasons.push('재취업 후 <b>' + (c.senior65 ? '6개월' : '12개월') + ' 이상</b> 계속 일해야 해요');
@@ -315,7 +345,7 @@
     countUp($('k-allow'), c.allowance, function (v) { return comma(v) + '원'; });
     $('k-daily-s').textContent = boundTxt;
     $('k-days-s').textContent = c.totalMonths + '개월 · ' + (s.disabled ? '장애인' : (senior ? '50세 이상' : '50세 미만'));
-    $('k-total-s').textContent = c.N + '일 × ' + comma(c.d) + '원';
+    $('k-total-s').textContent = c.blocked ? '수급 요건 미달' : (c.N + '일 × ' + comma(c.d) + '원');
     $('k-allow-s').textContent = c.eligible ? ('남은 ' + c.R + '일의 절반 · ' + (c.senior65 ? '65세 특례 · 재취업일부터 청구' : '12개월 뒤 지급')) : '요건 미충족';
 
     /* 두 갈래 */
@@ -323,10 +353,10 @@
     $('pa-total').textContent = won(c.receivedBefore + c.allowance);
     $('pa-allow').textContent = won(c.receivedBefore);
     $('pa-lump').textContent = won(c.allowance);
-    $('pa-lump-label').textContent = '조기재취업수당 (' + (c.senior65 ? '65세 특례 · 재취업일부터 청구' : '12개월 뒤') + ')';
+    $('pa-lump-label').textContent = '조기재취업수당 (' + (c.senior65 ? '65세 특례 · 재취업일부터 청구, 심사·지급 30일 가정' : '12개월 뒤') + ')';
     $('pa-salary').textContent = won(s.reSalary * 12);
     $('pa-final').textContent = won(cumA(s, c, hDay));
-    $('pa-sub').textContent = s.weeks + '주 뒤 재취업 · 실업급여 + 수당';
+    $('pa-sub').textContent = s.weeks + '주 뒤 재취업 · 실업급여 + 수당 (재취업 소득 제외)';
     $('pb-total').textContent = won(c.totalBenefit);
     $('pb-allow').textContent = won(c.totalBenefit);
     $('pb-months').textContent = Math.round(c.endMonth) + '개월쯤';
@@ -337,21 +367,26 @@
     /* 차이 밴드 */
     var deltaEl = $('delta');
     var dnum = c.net;
-    if (Math.abs(dnum) < 1) {
+    if (c.blocked) {
+      deltaEl.className = 'delta';
+      $('delta-ico').textContent = '—';
+      $('delta-txt').innerHTML = '수급 요건을 충족하면 두 갈래 누적 현금을 비교해 드려요.';
+      $('delta-num').textContent = '—';
+    } else if (Math.abs(dnum) < 1) {
       deltaEl.className = 'delta';
       $('delta-ico').textContent = '=';
-      $('delta-txt').innerHTML = '두 길의 돈이 <b>같아요</b>. 지금 조건에서는 차이가 없어요.';
+      $('delta-txt').innerHTML = '두 길의 돈이 <b>같아요</b>. 지금 조건에서는 차이가 없어요. (급여+수당+재취업 소득 합산 그래프 기준)';
       $('delta-num').textContent = '±0원';
     } else if (dnum > 0) {
       deltaEl.className = 'delta';
       $('delta-ico').textContent = '▲';
-      $('delta-txt').innerHTML = '조기재취업 길이 <b>끝까지 수급보다 ' + krwShort(dnum) + ' 더 남아요</b>. ' +
+      $('delta-txt').innerHTML = '<b>급여+수당+소득 합산</b> 기준 — 조기재취업 길이 <b>끝까지 수급보다 ' + krwShort(dnum) + ' 더 남아요</b>. ' +
         '실업급여를 ' + won(c.R * c.d - c.allowance) + ' 덜 받는 대신, ' + Math.max(0, c.delta) + '일 먼저 일해서 버는 돈이 더 커요.';
       $('delta-num').textContent = '＋' + won(dnum);
     } else {
       deltaEl.className = 'delta is-b';
       $('delta-ico').textContent = '▼';
-      $('delta-txt').innerHTML = '지금 조건에선 <b>끝까지 수급이 ' + krwShort(-dnum) + ' 더 남아요</b>. ' +
+      $('delta-txt').innerHTML = '<b>급여+수당+소득 합산</b> 기준 — 지금 조건에선 <b>끝까지 수급이 ' + krwShort(-dnum) + ' 더 남아요</b>. ' +
         (c.eligible ? '남은 실업급여의 절반을 포기하는 금액이 먼저 일해서 버는 돈보다 커요.' : '조기재취업수당 없이 남은 급여 ' + won(c.R * c.d) + '를 포기하는 셈이에요.');
       $('delta-num').textContent = '−' + won(-dnum);
     }
@@ -413,12 +448,12 @@
     marks += '<text x="' + Math.min(W - 74, forkX + 5).toFixed(1) + '" y="' + (padT + 11) + '" font-size="' + fs + '" font-weight="700" fill="#0A7385">재취업 ' + s.weeks + '주</text>';
 
     if (c.eligible && c.lumpMonth <= M) {
-      var lx = X(c.lumpMonth), ly = Y(pts[Math.min(M, Math.round(c.lumpMonth))].a);
+      var lx = X(c.lumpDay / 30.4375), ly = Y(cumA(s, c, c.lumpDay));
       marks += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="4.5" fill="#0E93A8" stroke="#fff" stroke-width="1.6"/>';
       marks += '<text x="' + (lx - 8).toFixed(1) + '" y="' + (ly - 9).toFixed(1) + '" font-size="' + fs + '" font-weight="700" fill="#0A7385" text-anchor="end">수당 ' + krwShort(c.allowance) + '</text>';
     }
     if (c.endMonth <= M) {
-      var ex = X(c.endMonth), ey = Y(pts[Math.min(M, Math.round(c.endMonth))].b);
+      var ex = X((7 + c.N) / 30.4375), ey = Y(cumB(s, c, 7 + c.N));
       marks += '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="4" fill="#DB8B1F" stroke="#fff" stroke-width="1.6"/>';
       marks += '<text x="' + Math.max(padL + 30, Math.min(W - 40, ex)).toFixed(1) + '" y="' + (ey + 17).toFixed(1) + '" font-size="' + fs + '" font-weight="700" fill="#9C6311" text-anchor="middle">수급 종료</text>';
     }
@@ -452,7 +487,10 @@
   /* ── 요건 체크리스트 ─────────────────────── */
   function renderChecks(s, c) {
     var items = [];
-    items.push(['ok', c.after14, '실업 신고일부터 14일 지난 뒤 재취업',
+    if (c.notCovered) items.push(['no', false, '이직 당시 65세 이상 + 65세 전부터 피보험자격 유지', '미충족 — 구직급여 대상이 아니에요(65세 이후 신규 가입은 제외)']);
+    if (c.shortInsured) items.push(['no', false, '이직 전 18개월간 피보험단위기간 180일 이상', '가입기간 ' + c.totalMonths + '개월 — 6개월 미만이면 180일에 못 미칠 수 있어요']);
+    if (c.noSalary) items.push(['no', false, '퇴사 전 월급 입력', '월급을 입력해야 계산할 수 있어요']);
+    items.push([c.after14 ? 'ok' : 'no', c.after14, '실업 신고일부터 14일 지난 뒤(15일째부터) 재취업',
       '지금 ' + c.t + '일째 ' + (c.after14 ? '— 통과' : '— 15일째부터 가능')]);
     items.push([c.halfLeft ? 'ok' : 'no', c.halfLeft, '재취업 전날 기준 소정급여일수 1/2 이상 남음',
       '남은 ' + c.R + '일 / ' + c.N + '일 (' + Math.round(c.remainPct * 100) + '%)']);
@@ -479,7 +517,8 @@
     }
     $('check-list').innerHTML = html;
     $('check-note').innerHTML = '금액은 <b>구직급여일액 × 미지급일수 × 1/2</b>(시행령 제85조). 실제 미지급일수는 고용센터가 정한 실업인정 내역을 기준으로 확인하세요. ' +
-      '청구 시점은 재취업일부터 <b>' + (c.senior65 ? '바로 가능(65세 이상 특례 — 6개월 이상 계속 고용될 것으로 센터 인정을 받으면)' : '12개월 뒤') + '</b>(시행령 제86조).';
+      '청구 시점은 재취업일부터 <b>' + (c.senior65 ? '바로 가능(65세 이상 특례 — 6개월 이상 계속 고용될 것으로 센터 인정을 받으면)' : '12개월 뒤') + '</b>(시행령 제86조).' +
+      (c.senior65 ? ' 65세 이상 특례의 심사·지급 기간은 <b>30일로 가정</b>했어요.' : '');
   }
 
   /* ── 건강보험 카드 ───────────────────────── */
@@ -500,20 +539,20 @@
       depTxt.innerHTML = '가족 중 <b>직장가입자</b>가 있어야 피부양자로 등록할 수 있어요. 없으면 지역가입자로 전환돼요.';
     } else if (h.dep.why === 'unknown') {
       depTag.className = 'tag warn'; depTag.textContent = '확인 필요';
-      depTxt.innerHTML = '재산세 과표를 모르면 피부양자 여부를 단정할 수 없어요. 소득 ' + won(s.postIncome) + '은 기준 안이지만 <b>재산 과표 5.4억·9억</b>과 <b>부양요건</b>을 공단 피부양자 조회로 확인하세요.';
+      depTxt.innerHTML = '재산세 과표를 모르면 피부양자 여부를 단정할 수 없어요. 소득 합계 ' + won(s.depIncome) + '은 기준 안이지만 <b>재산 과표 5.4억·9억</b>과 <b>부양요건</b>을 공단 피부양자 조회로 확인하세요.';
     } else if (h.dep.why === 'prop') {
       depTag.className = 'tag no'; depTag.textContent = '불가';
       depTxt.innerHTML = '재산세 과세표준이 <b>9억원</b>을 넘어요. 소득과 관계없이 피부양자가 될 수 없어요.';
     } else if (h.dep.why === 'income') {
       depTag.className = 'tag no'; depTag.textContent = '소득 초과';
-      depTxt.innerHTML = '연 소득 ' + won(s.postIncome) + '이 기준 <b>' + comma(h.dep.limitInc) + '원</b>을 넘어요' +
+      depTxt.innerHTML = '연 소득 합계 ' + won(s.depIncome) + '이 기준 <b>' + comma(h.dep.limitInc) + '원</b>을 넘어요' +
         (h.dep.propState === 'mid' ? ' (과표 5.4억 초과 → 1,000만원 기준)' : '') + '. 지역가입자로 전환돼요.';
     } else {
       depTag.className = 'tag'; depTag.textContent = '가능성 있음';
-      depTxt.innerHTML = '소득 ' + won(s.postIncome) + ' ≤ ' + comma(h.dep.limitInc) + '원 · 재산 과표 ' + won(s.property) +
+      depTxt.innerHTML = '소득 합계 ' + won(s.depIncome) + ' ≤ ' + comma(h.dep.limitInc) + '원 · 재산 과표 ' + won(s.property) +
         ' ≤ ' + (h.dep.propState === 'mid' ? '9억원(소득 1,000만원 기준)' : '5.4억원') + '. ' +
         '<b>부양요건(생계 유지)·사업소득·기혼자 부부 둘 다 충족</b> 여부는 공단 확인이 필요해요. ' +
-        '피부양자 소득 요건은 근로 총급여·연금 전액 등 <b>소득 합계</b> 기준이라, 위에 건보 반영 금액을 넣었다면 소득 합계로 다시 확인하세요.';
+        '피부양자 소득 요건은 위 칸에 넣은 <b>소득 합계</b>(근로 총급여·연금 전액 등) 기준이에요.';
     }
   }
 
@@ -535,11 +574,12 @@
       out.salary = clampNum(out.salary, 0, 100000000, DEFAULTS.salary);
       out.reSalary = clampNum(out.reSalary, 0, 100000000, DEFAULTS.reSalary);
       out.postIncome = clampNum(out.postIncome, 0, 1000000000, 0);
+      out.depIncome = clampNum(out.depIncome, 0, 1000000000, 0);
       out.property = clampNum(out.property, 0, 10000000000, 0);
-      out.age = clampNum(out.age, 18, 69, DEFAULTS.age);
+      out.age = Math.round(clampNum(out.age, 18, 99, DEFAULTS.age));
       out.years = clampNum(out.years, 0, 40, DEFAULTS.years);
       out.months = clampNum(out.months, 0, 11, DEFAULTS.months);
-      out.weeks = clampNum(out.weeks, 0, 24, DEFAULTS.weeks);
+      out.weeks = Math.round(clampNum(out.weeks, 1, 24, DEFAULTS.weeks));
       out.hours = clampNum(out.hours, 4, 8, DEFAULTS.hours);
       out.disabled = !!out.disabled; out.stay12 = out.stay12 !== false; out.familyInsured = !!out.familyInsured;
       out.exclRehire = !!out.exclRehire; out.exclPromise = !!out.exclPromise; out.exclRecent = !!out.exclRecent; out.exclPublic = !!out.exclPublic;
@@ -577,13 +617,18 @@
       this.value = v ? comma(v) : '';
       state.postIncome = v; render();
     });
+    $('dep-income').addEventListener('input', function () {
+      var v = parseMoneyStr(this.value);
+      this.value = v ? comma(v) : '';
+      state.depIncome = v; render();
+    });
     $('property').addEventListener('input', function () {
       var v = parseMoneyStr(this.value);
       this.value = v ? comma(v) : '';
       state.property = v; render();
     });
     $('age').addEventListener('input', function () {
-      state.age = clampNum(this.value, 18, 69, DEFAULTS.age);
+      state.age = Math.round(clampNum(this.value, 18, 99, DEFAULTS.age));
       if (this.value !== '' && Number(this.value) !== state.age) this.value = state.age;
       $('senior-wrap').style.display = state.age >= 65 ? '' : 'none';
       render();
@@ -622,14 +667,13 @@
       segs[j].addEventListener('click', function () {
         state.reType = this.getAttribute('data-reType');
         setPressed('reType', state.reType);
-        $('re-salary-field').style.display = state.reType === 'biz' ? 'none' : '';
+        syncReType();
         render();
       });
     }
     $('reset').addEventListener('click', function () {
       for (var k in DEFAULTS) state[k] = DEFAULTS[k];
       fillFromState();
-      $('re-salary-field').style.display = '';
       render();
       toast('예시값으로 되돌렸어요');
     });
@@ -637,7 +681,7 @@
       var url = location.href.split('#')[0] + '#c=' + encodeState(state);
       try { history.replaceState(null, '', '#c=' + encodeState(state)); } catch (e) {}
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { toast('이 조건 링크를 복사했어요'); },
+        navigator.clipboard.writeText(url).then(function () { toast('이 조건 링크(입력값 포함)를 복사했어요'); },
           function () { toast('주소창의 링크를 복사해 주세요'); });
       } else { toast('주소창의 링크를 복사해 주세요'); }
     });
@@ -671,7 +715,6 @@
     }
     bind();
     fillFromState();
-    if (state.reType === 'biz') $('re-salary-field').style.display = 'none';
     render();
   }
 
