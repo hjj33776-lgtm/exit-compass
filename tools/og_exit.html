@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+  *{box-sizing:border-box;margin:0}
+  body{width:1200px;height:630px;font-family:"Pretendard Variable",Pretendard,sans-serif;background:#06121D;overflow:hidden}
+  .frame{position:relative;width:1200px;height:630px;padding:52px 54px;display:flex;gap:34px;align-items:center;
+    background:
+      radial-gradient(90% 80% at 88% 4%,rgba(92,225,230,.30),transparent 58%),
+      radial-gradient(80% 70% at 6% 104%,rgba(14,147,168,.24),transparent 62%),
+      linear-gradient(158deg,#0E2A3B 0%,#0A1C2B 56%,#05111B 100%);
+    -webkit-font-smoothing:antialiased}
+  .frame:before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(92,225,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(92,225,230,.07) 1px,transparent 1px);
+    background-size:52px 52px;mask-image:radial-gradient(70% 80% at 24% 16%,#000,transparent 76%)}
+  .frame:after{content:"";position:absolute;left:9%;right:9%;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(210,250,251,.9),transparent)}
+  .left{position:relative;z-index:1;width:640px;flex:none;min-width:0}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+  .brand b{color:#fff;font-size:26px;font-weight:780;letter-spacing:-.02em}
+  .brand i{display:block;font-style:normal;color:#8FB8C7;font-size:13px;font-weight:640;letter-spacing:.14em;margin-top:2px}
+  h1{color:#fff;font-size:50px;line-height:1.17;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+  h1 em{font-style:normal;color:#A9F4F6}
+  p.lede{margin-top:20px;color:#C4D8E4;font-size:21px;line-height:1.5;font-weight:520;letter-spacing:-.015em}
+  ul{display:flex;gap:10px;margin-top:28px;padding:0;list-style:none;flex-wrap:wrap}
+  li{color:#D6F3F6;font-size:16.5px;font-weight:640;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(166,240,244,.24)}
+  .right{position:relative;z-index:1;flex:1;min-width:0;background:rgba(255,255,255,.045);border:1px solid rgba(166,240,244,.24);
+    border-radius:26px;padding:24px 22px;box-shadow:0 40px 80px -50px rgba(0,0,0,.9)}
+  .rhead{color:#8FB8C7;font-size:13px;font-weight:680;letter-spacing:.14em;margin-bottom:14px}
+  .row{display:flex;align-items:center;gap:10px;padding:13px 13px;border-radius:14px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(166,240,244,.2);margin-bottom:10px}
+  .row.b{border-color:rgba(242,169,59,.3);background:rgba(242,169,59,.06)}
+  .row .n{width:26px;height:26px;border-radius:8px;background:rgba(92,225,230,.2);border:1px solid rgba(140,238,242,.6);
+    display:grid;place-items:center;color:#D2FAFB;font-size:14px;font-weight:800}
+  .row.b .n{background:rgba(242,169,59,.16);border-color:rgba(255,217,163,.6);color:#FFE9C4}
+  .row .nm{flex:1;min-width:0;color:#F2FAFC;font-size:16.5px;font-weight:700;white-space:nowrap}
+  .row .nm small{display:block;color:#8FB8C7;font-size:12.5px;font-weight:560;margin-top:2px}
+  .row .am{color:#A9F4F6;font-size:17.5px;font-weight:800;white-space:nowrap}
+  .row.b .am{color:#FFD9A3}
+  .total{margin-top:6px;padding:15px 17px;border-radius:14px;background:rgba(92,225,230,.14);border:1px solid rgba(140,238,242,.55)}
+  .total span{display:block;color:#A9D7E0;font-size:12.5px;font-weight:620;margin-bottom:4px}
+  .total b{color:#fff;font-size:28px;font-weight:800;letter-spacing:-.03em}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="46" height="46" aria-hidden="true"><defs>
+        <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E3A4A"/><stop offset="1" stop-color="#04161D"/></linearGradient>
+        <radialGradient id="a" cx=".72" cy=".1" r=".85"><stop offset="0" stop-color="#5CE1E6" stop-opacity=".38"/><stop offset="1" stop-color="#5CE1E6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="6" y1="6" x2="34" y2="34"><stop offset="0" stop-color="#D7FBFF"/><stop offset="1" stop-color="#5CE1E6"/></linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="11.5" fill="url(#b)"/><rect width="40" height="40" rx="11.5" fill="url(#a)"/>
+      <rect x=".7" y=".7" width="38.6" height="38.6" rx="10.9" fill="none" stroke="#8CEEF2" stroke-opacity=".45" stroke-width="1.2"/>
+      <path d="M20 17V31M15.2 31h9.6" stroke="url(#g)" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+      <path d="M20 7.2l1.25 2.75 2.75 1.25-2.75 1.25-1.25 2.75-1.25-2.75-2.75-1.25 2.75-1.25z" fill="#5CE1E6"/>
+      <path d="M21.6 17.6h8.6l2.2 2.2-2.2 2.2h-8.6z" fill="#D7FBFF"/>
+      <path d="M18.4 22.8h-8.6l-2.1-2.1 2.1-2.1h8.6z" fill="#5CE1E6" fill-opacity=".55"/></svg>
+      <span><b>퇴사나침반</b><i>EXIT COMPASS</i></span>
+    </div>
+    <h1>퇴사 후, 끝까지 받을까<br><em>일찍 일어날까</em> — 돈으로 비교</h1>
+    <p class="lede">2026 실업급여·조기재취업수당·퇴사 후 건강보험료.<br>월급·가입기간·나이만 넣으면 3초.</p>
+    <ul><li>상한 68,100원</li><li>하한 66,048원</li><li>조기재취업수당 50%</li><li>서버 전송 0</li></ul>
+  </div>
+  <div class="right">
+    <div class="rhead">EXIT COMPASS · 2026</div>
+    <div class="row"><span class="n">A</span><span class="nm">조기재취업 — 6주 뒤 출근<small>실업급여 + 조기재취업수당</small></span><span class="am">7,320,750원</span></div>
+    <div class="row b"><span class="n">B</span><span class="nm">끝까지 수급 — 187일 뒤 출근<small>180일 × 68,100원</small></span><span class="am">12,258,000원</span></div>
+    <div class="total"><span>12개월 누적 현금 차이 (A − B)</span><b>＋ 8,410,695원</b></div>
+  </div>
+</div>
+</body>
+</html>
