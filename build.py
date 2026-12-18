@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT.parent))
 import pf_mate as M  # noqa: E402
 from brand_marks import mark  # noqa: E402
 
-DOMAIN = "https://hjj33776-lgtm.github.io/exit-compass/"
+DOMAIN = "https://exit.pickteller.com/"
 HERE = "exit"
 
 # 딸깍공방 15종 (기존 14종 + 퇴사나침반). 순서·표기는 brand_sync.TOOLS 와 같다.

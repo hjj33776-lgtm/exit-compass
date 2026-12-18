@@ -24,7 +24,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PORT = 8971
-LIVE = "https://hjj33776-lgtm.github.io/exit-compass/"
+LIVE = "https://exit.pickteller.com/"
 WIDTHS = [320, 360, 390, 412, 768, 1280, 1440]
 
 PASS, FAIL = [], []
@@ -109,6 +109,10 @@ def static_checks():
     ok("fetch/XHR 없음", "fetch(" not in src_js and "XMLHttpRequest" not in src_js and "sendBeacon" not in src_js)
     ok("분석 도구 없음", not any(x in html for x in ["gtag(", "googletagmanager", "analytics.js", "amplitude", "mixpanel"]))
     ok("canonical 1개", html.count('rel="canonical"') == 1)
+    ok("canonical 커스텀 도메인", 'rel="canonical" href="https://exit.pickteller.com/"' in html)
+    ok("og:url 커스텀 도메인", 'property="og:url" content="https://exit.pickteller.com/"' in html)
+    ok("구 github.io 주소 없음", "hjj33776-lgtm.github.io" not in html)
+    ok("CNAME exit.pickteller.com", (ROOT / "CNAME").exists() and (ROOT / "CNAME").read_text().strip() == "exit.pickteller.com")
     ok("meta description", 'name="description"' in html)
     ok("JSON-LD WebApplication", '"@type":"WebApplication"' in html)
     ok("JSON-LD FAQPage", '"@type":"FAQPage"' in html)

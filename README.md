@@ -43,7 +43,8 @@
 - `index.src.html` (소스) → `build.py` → `index.html` (CSS·JS·딸깍이·패밀리 바 인라인)
 - `assets/app.css`, `assets/app.js`, `assets/favicon.svg`, `assets/og.png`
 - `tools/og_exit.html`, `tools/og_shot.py` (OG 이미지), `check_exit.py` (검수), `shots.py` (스크린샷)
-- `robots.txt`, `sitemap.xml`, `.nojekyll`, `google0a0da08af174e792.html`
+- `CNAME`(`exit.pickteller.com`), `robots.txt`, `sitemap.xml`, `.nojekyll`, `google0a0da08af174e792.html`
+- 라이브: https://exit.pickteller.com/ (구 주소 https://hjj33776-lgtm.github.io/exit-compass/ 는 301)
 
 ## 검증
 

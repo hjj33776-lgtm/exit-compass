@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hjj33776-lgtm.github.io/exit-compass/sitemap.xml
+Sitemap: https://exit.pickteller.com/sitemap.xml
