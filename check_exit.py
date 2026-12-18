@@ -102,6 +102,7 @@ def static_checks():
     ok("상한 68,100원(2026) 포함", "68,100" in html and "66,000원" not in html.split("2026-01-01 이후 이직자")[0][:0])
     ok("옛 상한을 2026 값으로 오기하지 않음", "상한 66,000원·하한 64,192원" in html or "66,000원·하한 64,192원" in html or "2025년 이직자는 상한 66,000원" in html)
     ok("공식 서비스 아님 고지", "공식 서비스가 아니" in html)
+    ok("임의계속 '적을 때만' 잔존 문구 없음", "적을 때만" not in html)
     ok("서버 전송 0 고지", "서버 전송" in html)
     ok("localStorage 없음", "localStorage" not in src_js and "sessionStorage" not in src_js)
     ok("cookie 없음", "document.cookie" not in src_js)
