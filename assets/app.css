@@ -361,7 +361,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
 .foot-links a:hover{color:var(--cyan-deep);border-color:currentColor}
 .foot-fine{margin:0;font-size:11.8px;color:var(--muted);line-height:1.6}
 
-/* ── 딸깍공방 패밀리 바 15종 ───────────── */
+/* ── 딸깍공방 패밀리 바 18종  ───────────── */
 .pf-family{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 4px}
 .pf-tool{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;
   background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink-2);transition:.16s;min-width:0}
@@ -376,12 +376,12 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
 .pf-tool.is-here{border-color:rgba(14,147,168,.55);background:#F2FCFD;box-shadow:inset 0 0 0 1px rgba(14,147,168,.12)}
 .pf-tool.is-here .pf-txt i{color:var(--cyan-deep)}
 @media (min-width:600px){.pf-family{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+@media (min-width:1000px){.pf-family{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
   .pf-tool{padding:8px 8px;gap:7px}
   .pf-txt b{font-size:11.8px}.pf-txt i{font-size:8.4px;letter-spacing:.02em}}
-@media (min-width:1240px){.pf-family{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-  .pf-tool{padding:8px 6px;gap:6px}
-  .pf-txt b{font-size:11px}.pf-txt i{font-size:7.6px;letter-spacing:0}}
+@media (min-width:1240px){.pf-family{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+  .pf-tool{padding:8px 5px;gap:6px}
+  .pf-txt b{font-size:11px}.pf-txt i{font-size:7.4px;letter-spacing:0}}
 @media (max-width:380px){.pf-family{grid-template-columns:1fr 1fr;gap:6px}.pf-tool{padding:8px 7px;gap:6px}
   .pf-mark svg{width:24px;height:24px}.pf-txt b{font-size:11.4px}.pf-txt i{font-size:8.4px}}
 
