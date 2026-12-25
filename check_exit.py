@@ -127,7 +127,7 @@ def static_checks():
     ok("meta description", 'name="description"' in html)
     ok("JSON-LD WebApplication", '"@type":"WebApplication"' in html)
     ok("JSON-LD FAQPage", '"@type":"FAQPage"' in html)
-    ok("패밀리 21칩", html.count('class="pf-tool') == 21, str(html.count('class="pf-tool')))
+    ok("패밀리 22칩", html.count('class="pf-tool') == 22, str(html.count('class="pf-tool')))
     ok("패밀리 self 1칩", html.count('class="pf-tool is-here"') == 1)
     ok("패밀리 18개 외부 링크", html.count('target="_blank" rel="noopener" href="https://') >= 18)
     ok("딸깍이 캐릭터", "pf-mate-guide" in html and "pf-mate-svg" in html)
