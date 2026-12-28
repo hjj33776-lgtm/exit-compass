@@ -483,3 +483,7 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
 @media (max-width:767px){.pf-family>.pf-tool:last-child{grid-column:1/-1!important;justify-content:center!important}}
 @media (min-width:768px) and (max-width:999px){.pf-family>.pf-tool:nth-last-child(3){grid-column:span 2!important;justify-content:center!important}.pf-family>.pf-tool:nth-last-child(2){grid-column:span 1!important;justify-content:center!important}.pf-family>.pf-tool:last-child:nth-child(odd){grid-column:span 1!important;justify-content:center!important}}
 @media (min-width:1000px){.pf-family>.pf-tool:nth-last-child(3){grid-column:span 2!important;justify-content:center!important}.pf-family>.pf-tool:nth-last-child(2){grid-column:span 1!important;justify-content:center!important}.pf-family>.pf-tool:last-child:nth-child(odd){grid-column:span 2!important;justify-content:center!important}}
+
+/* 2026-12-28 다크모드 강제 방어(안드로이드 강제 다크 등) */
+html{color-scheme:light}
+@media (prefers-color-scheme: dark){html,body{color-scheme:light}}
