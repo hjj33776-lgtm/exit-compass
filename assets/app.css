@@ -478,12 +478,10 @@ details.monthly[open]>summary::after{transform:rotate(180deg)}
 @media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:1240px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
-/* ── 패밀리 바 23칩(22개 도구 + 허브) ── */
-/* 23칩: 22개 도구는 2·5열에 꽉 차고, 4·5열 마지막 줄은 이전수당(2칸)·임플란트 문턱(1칸)·허브(1·2칸)가 나눠 채운다 */
-@media (max-width:767px){.pf-family>.pf-tool:last-child{grid-column:1/-1!important;justify-content:center!important}}
-@media (min-width:768px) and (max-width:999px){.pf-family>.pf-tool:nth-last-child(3){grid-column:span 2!important;justify-content:center!important}.pf-family>.pf-tool:nth-last-child(2){grid-column:span 1!important;justify-content:center!important}.pf-family>.pf-tool:last-child:nth-child(odd){grid-column:span 1!important;justify-content:center!important}}
-@media (min-width:1000px){.pf-family>.pf-tool:nth-last-child(3){grid-column:span 2!important;justify-content:center!important}.pf-family>.pf-tool:nth-last-child(2){grid-column:span 1!important;justify-content:center!important}.pf-family>.pf-tool:last-child:nth-child(odd){grid-column:span 2!important;justify-content:center!important}}
-
 /* 2026-12-28 다크모드 강제 방어(안드로이드 강제 다크 등) */
 html{color-scheme:light}
 @media (prefers-color-scheme: dark){html,body{color-scheme:light}}
+
+/* ── 패밀리 바 24칩(23개 도구 + 허브) ── */
+/* 24칩: 2·4열은 24칩이 꽉 차고, 5열 마지막 줄은 이전수당(2칸)·임플란트 문턱(1)·AI 성장권 판정기(1)·허브(1)가 나눠 채운다 */
+@media (min-width:1000px){.pf-family>.pf-tool:nth-last-child(4){grid-column:span 2!important;justify-content:center!important}}

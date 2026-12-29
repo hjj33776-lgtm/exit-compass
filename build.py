@@ -17,7 +17,7 @@ from brand_marks import mark  # noqa: E402
 DOMAIN = "https://exit.pickteller.com/"
 HERE = "exit"
 
-# 딸깍공방 23칩(22개 도구 + 허브). 순서·표기는 brand_sync.TOOLS 와 같다.
+# 딸깍공방 24칩(23개 도구 + 허브). 순서·표기는 brand_sync.TOOLS 와 같다.
 TOOLS = [
     ("tax", "환급시계", "tax", "TAXCLOCK"),
     ("forms", "서식자판기", "forms", "FORMS"),
@@ -41,6 +41,7 @@ TOOLS = [
     ("alba", "알바보험돋보기", "alba", "ALBA INSURANCE"),
     ("relocate", "이전수당", "move", "RELOCATE BENEFIT"),
     ("implant", "임플란트 문턱", "implant", "IMPLANT GATE"),
+    ("aipass", "AI 성장권 판정기", "aipass", "AI GROWTH PASS"),
     ("hub", "딸깍공방", "pickteller.com", "PICKTELLER LAB"),
 ]
 
