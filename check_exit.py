@@ -53,7 +53,9 @@ def serve():
 
 # ── 파이썬 독립 검산 (JS 결과와 대조) ─────────────────────────────
 def py_daily(salary, year, hours):
-    if year == "2026":
+    if year == "2027":
+        upper, wage = 70568, 10700
+    elif year == "2026":
         upper, wage = 68100, 10320
     else:
         upper, wage = 66000, 10030
@@ -98,13 +100,15 @@ def static_checks():
     print("\n[0] 정적 — 숫자·출처·금지 표현")
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     src_js = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
-    for s in ["68,100", "66,048", "10,320", "113,500", "120", "270", "180일", "18개월", "7일",
+    for s in ["70,568", "68,480", "10,700", "68,100", "66,048", "10,320", "113,500", "120", "270", "180일", "18개월", "7일",
               "14일", "12개월", "50%", "1/2", "300만원", "3,000,000", "574만", "5,740,000",
               "2026-11-01", "고시 제2026-71호", "고시 제2024-60호", "제49조", "제50조", "제64조",
-              "제84조", "제85조", "제86조", "별표 1", "7.19%", "0.9448%", "211.5원", "5.4억",
-              "2,000만원", "2026-12-18", "모의 계산", "참고용", "고용24", "1350", "통상임금", "20,160", "경감", "부양요건"]:
+              "제84조", "제85조", "제86조", "별표 1", "7.19%", "0.9994%", "211.5원", "5.4억",
+              "2,000만원", "2027-01-01", "모의 계산", "참고용", "고용24", "1350", "통상임금", "20,160", "경감", "부양요건",
+              "대통령령 제37052호", "대통령령 제37003호", "제68조"]:
         ok(f"본문 포함: {s}", s in html, f"missing {s}")
-    ok("상한 68,100원(2026) 포함", "68,100" in html and "66,000원" not in html.split("2026-01-01 이후 이직자")[0][:0])
+    ok("상한 70,568원(2027)·68,100원(2026) 포함", "70,568" in html and "68,100" in html and "66,000원" not in html.split("2027-01-01 이후 이직자")[0][:0])
+    ok("2027년 이직자 시행령 산식 안내", "1.374" in html and "117,614.4원" in html)
     ok("옛 상한을 2026 값으로 오기하지 않음", "상한 66,000원·하한 64,192원" in html or "66,000원·하한 64,192원" in html or "2025년 이직자는 상한 66,000원" in html)
     ok("공식 서비스 아님 고지", "공식 서비스가 아니" in html)
     ok("임의계속 '적을 때만' 잔존 문구 없음", "적을 때만" not in html)
@@ -199,22 +203,22 @@ def run(base: str, live: bool):
             ok(f"기본값 {key} JS=Python", c[key] == exp[key], f"{c[key]} vs {exp[key]}")
         ok("기본값 total JS=Python", c["totalBenefit"] == exp["total"], f"{c['totalBenefit']} vs {exp['total']}")
         ok("기본값 요건 충족", c["eligible"] is True)
-        ok("기본값 하루 68,100원(상한)", c["d"] == 68100 and c["db"]["bound"] == "upper")
-        ok("기본값 조기재취업수당 4,937,250원", c["allowance"] == 4937250)
-        ok("기본값 총액 12,258,000원", c["totalBenefit"] == 12258000)
+        ok("기본값 하루 69,041원(평균임금 60%)", c["d"] == 69041 and c["db"]["bound"] == "raw")
+        ok("기본값 조기재취업수당 5,005,472원", c["allowance"] == 5005472)
+        ok("기본값 총액 12,427,380원", c["totalBenefit"] == 12427380)
         ok("기본값 net ≈ Python", abs(c["net"] - exp["net"]) < 1, f"{c['net']} vs {exp['net']}")
 
         # DOM 표시 일치
         txt = lambda sel: pg.inner_text(sel).replace("\n", " ").strip()
-        ok("판정 문구 금액", "4,937,250원" in txt("#v-main"))
+        ok("판정 문구 금액", "5,005,472원" in txt("#v-main"))
         ok("판정 문구 문법(원은)", "원은 먼저" in txt("#v-sub"), txt("#v-sub"))
-        ok("KPI 1일", "68,100원" in txt("#k-daily"))
+        ok("KPI 1일", "69,041원" in txt("#k-daily"))
         ok("KPI 일수", "180일" in txt("#k-days"))
-        ok("KPI 총액", "12,258,000원" in txt("#k-total"))
-        ok("KPI 수당", "4,937,250원" in txt("#k-allow"))
-        ok("경로 A 합계", "7,320,750원" in txt("#pa-total"))
-        ok("경로 B 합계", "12,258,000원" in txt("#pb-total"))
-        ok("차이 밴드 금액", "8,410,695" in txt("#delta-num"), txt("#delta-num"))
+        ok("KPI 총액", "12,427,380원" in txt("#k-total"))
+        ok("KPI 수당", "5,005,472원" in txt("#k-allow"))
+        ok("경로 A 합계", "7,421,907원" in txt("#pa-total"))
+        ok("경로 B 합계", "12,427,380원" in txt("#pb-total"))
+        ok("차이 밴드 금액", "8,342,472" in txt("#delta-num"), txt("#delta-num"))
         ok("차이 설명에 145일", "145일" in txt("#delta-txt"))
         ok("요건 체크 6항목(자동 5 + 직접 확인 1)", pg.locator("#check-list li").count() == 6)
         ok("지급 제외 체크박스 4개", pg.locator("#excl-rehire, #excl-promise, #excl-recent, #excl-public").count() == 4)
@@ -229,7 +233,7 @@ def run(base: str, live: bool):
         scen = [
             ("월급 300만·2년·35세", dict(salary=3000000, years=2, months=0)),
             ("월급 330만 → 하한", dict(salary=3300000)),
-            ("월급 340만 → 60% 그대로", dict(salary=3400000)),
+            ("월급 350만 → 60% 그대로", dict(salary=3500000)),
             ("월급 400만 → 상한", dict(salary=4000000)),
             ("50세·3년 → 180일", dict(age=50)),
             ("49세·3년 → 150일", dict(age=49)),
@@ -257,8 +261,8 @@ def run(base: str, live: bool):
             ("12개월 계속 고용 미체크 → 지급 제외", dict(stay12=False)),
             ("2025년 이직·월급 400만 → 상한 66,000", dict(year="2025", salary=4000000)),
             ("2025년 이직·월급 200만 → 하한 64,192", dict(year="2025", salary=2000000)),
-            ("2026년·월급 200만 → 하한 66,048", dict(salary=2000000)),
-            ("1일 5시간 → 하한 41,280", dict(salary=2000000, hours=5)),
+            ("2026년·월급 200만 → 하한 66,048", dict(year="2026", salary=2000000)),
+            ("1일 5시간 → 하한 42,800", dict(salary=2000000, hours=5)),
             ("월급 0원 → 입력 오류(요건 아님)", dict(salary=0)),
             ("재취업 월급 0원 → A 유리 유지", dict(reSalary=0)),
         ]
@@ -276,10 +280,12 @@ def run(base: str, live: bool):
                 ok("  └ 절반 미달 eligible=False", got["eligible"] is False)
             if name == "재취업 월급 300만 → 지급 제외":
                 ok("  └ 300만 지급 제외 wageOk=False", got["wageOk"] is False and got["eligible"] is False)
-            if name == "월급 340만 → 60% 그대로":
-                ok("  └ 340만 bound=raw", got["db"]["bound"] == "raw" and got["d"] == 67068)
-            if name == "1일 5시간 → 하한 41,280":
-                ok("  └ 5시간 하한", got["d"] == 41280)
+            if name == "월급 350만 → 60% 그대로":
+                ok("  └ 350만 bound=raw", got["db"]["bound"] == "raw" and got["d"] == 69041)
+            if name == "1일 5시간 → 하한 42,800":
+                ok("  └ 5시간 하한", got["d"] == 42800)
+            if name == "월급 400만 → 상한":
+                ok("  └ 2027 상한 70,568", got["d"] == 70568)
             if name == "2025년 이직·월급 400만 → 상한 66,000":
                 ok("  └ 2025 상한", got["d"] == 66000)
             if name == "2025년 이직·월급 200만 → 하한 64,192":
@@ -293,9 +299,9 @@ def run(base: str, live: bool):
         h0 = E_val("() => window.ExitCompass.health(window.ExitCompass.DEFAULTS)")
         ok("임의계속 경감 전 건강보험료 251,650", h0["h1full"] == 251650, str(h0["h1full"]))
         ok("임의계속 건강보험료 50% 경감 125,825", h0["h1"] == 125825, str(h0["h1"]))
-        ok("임의계속 장기요양 16,530", h0["l1"] == 16530, str(h0["l1"]))
-        ok("임의계속 합계 142,355 (직장 본인부담과 같은 수준)", h0["t1"] == 142355, str(h0["t1"]))
-        ok("소득 0 → 지역 최저보험료 20,160 + 장기요양 2,640 = 22,800", h0["h2"] == 20160 and h0["l2"] == 2640 and h0["t2"] == 22800, f"{h0['h2']}/{h0['l2']}/{h0['t2']}")
+        ok("임의계속 장기요양 17,480 (2027 0.9994%)", h0["l1"] == 17480, str(h0["l1"]))
+        ok("임의계속 합계 143,305 (직장 본인부담과 같은 수준)", h0["t1"] == 143305, str(h0["t1"]))
+        ok("소득 0 → 지역 최저보험료 20,160 + 장기요양 2,800 = 22,960", h0["h2"] == 20160 and h0["l2"] == 2800 and h0["t2"] == 22960, f"{h0['h2']}/{h0['l2']}/{h0['t2']}")
         ok("최저보험료 여부 atMin", h0["atMin"] is True)
         ok("임의계속 대상 기본 해제(교차검수 반영)", h0["keepEligible"] is False)
         ok("가족 없음 → 피부양자 해당 없음", h0["dep"]["why"] == "none" and h0["dep"]["ok"] is False)
@@ -313,7 +319,7 @@ def run(base: str, live: bool):
             hh = E_val("(p) => window.ExitCompass.health(Object.assign({}, window.ExitCompass.DEFAULTS, p))", patch)
             ok(f"피부양자 {patch} → {why}", hh["dep"]["ok"] is okv and hh["dep"]["why"] == why, str(hh["dep"]))
         h_inc = E_val("() => window.ExitCompass.health(Object.assign({}, window.ExitCompass.DEFAULTS, {postIncome: 12000000}))")
-        ok("지역가입자 소득분: 연 1,200만 → 월 71,900 · 합계 81,340", h_inc["h2"] == 71900 and h_inc["t2"] == 81340, f"{h_inc['h2']}/{h_inc['t2']}")
+        ok("지역가입자 소득분: 연 1,200만 → 월 71,900 · 합계 81,890", h_inc["h2"] == 71900 and h_inc["t2"] == 81890, f"{h_inc['h2']}/{h_inc['t2']}")
         h_sep = E_val("() => window.ExitCompass.health(Object.assign({}, window.ExitCompass.DEFAULTS, {familyInsured: true, postIncome: 25000000, depIncome: 0}))")
         ok("피부양자 판정은 건보 반영 소득이 아니라 소득 합계(depIncome) 기준", h_sep["dep"]["ok"] is True and h_sep["dep"]["why"] == "ok", str(h_sep["dep"]))
 
@@ -323,11 +329,11 @@ def run(base: str, live: bool):
         pg.wait_for_timeout(900)
         pg.click('[data-salary="3300000"]')
         pg.wait_for_timeout(600)
-        ok("월급 330만 칩 → 하한 66,048원", "66,048원" in txt("#k-daily") and "하한액 적용" in txt("#k-daily-s"))
+        ok("월급 330만 칩 → 하한 68,480원", "68,480원" in txt("#k-daily") and "하한액 적용" in txt("#k-daily-s"))
         pg.select_option("#years", "2")
         pg.wait_for_timeout(600)
         ok("2년 선택 → 150일", "150일" in txt("#k-days"))
-        ok("2년 선택 → 수당 3,797,760원", "3,797,760원" in txt("#k-allow"), txt("#k-allow"))
+        ok("2년 선택 → 수당 3,937,600원", "3,937,600원" in txt("#k-allow"), txt("#k-allow"))
         pg.fill("#age", "52")
         pg.wait_for_timeout(500)
         ok("52세 → 50세 이상 180일로 다시", "180일" in txt("#k-days"))
@@ -341,7 +347,7 @@ def run(base: str, live: bool):
         ok("체크리스트 미충족 칩 생김", pg.locator("#check-list .chip.no").count() >= 1)
         pg.click('[data-reType="biz"]')
         pg.wait_for_timeout(600)
-        ok("자영업 전환 → 임금 기준 사라져 수당 재발생", txt("#k-allow") == "3,797,760원", txt("#k-allow"))
+        ok("자영업 전환 → 임금 기준 사라져 수당 재발생", txt("#k-allow") == "3,937,600원", txt("#k-allow"))
         ok("자영업 전환 → 사업소득 입력칸이 보이고 라벨이 바뀜", pg.locator("#re-salary-field").is_visible() and "사업소득" in pg.inner_text("#re-salary-label"), pg.inner_text("#re-salary-label"))
         pg.click('[data-reType="job"]')
         pg.wait_for_timeout(400)
@@ -368,7 +374,7 @@ def run(base: str, live: bool):
         ok("월급 0 → 입력 오류 문구", "월급을 입력해 주세요" in txt("#v-main"), txt("#v-main"))
         pg.click("#reset")
         pg.wait_for_timeout(700)
-        ok("되돌리기 → 3,500,000 · 68,100원", "3,500,000" in pg.input_value("#salary") and "68,100원" in txt("#k-daily"))
+        ok("되돌리기 → 3,500,000 · 69,041원", "3,500,000" in pg.input_value("#salary") and "69,041원" in txt("#k-daily"))
         ok("되돌리기 → 토스트", "되돌렸" in txt("#toast"))
         # 공유 해시
         pg.click("#share-btn")
@@ -390,7 +396,7 @@ def run(base: str, live: bool):
         pg.fill("#dep-income", "15000000")
         pg.wait_for_timeout(500)
         ok("과표 6억·소득 합계 1,500만 → 소득 초과", txt("#h-dep-tag") == "소득 초과", txt("#h-dep-tag"))
-        ok("지역가입자 소득분 표시(연 1,500만 → 101,675원)", "101,675원" in txt("#h-region"), txt("#h-region"))
+        ok("지역가입자 소득분 표시(연 1,500만 → 102,365원)", "102,365원" in txt("#h-region"), txt("#h-region"))
         pg.check("#property-unknown")
         pg.wait_for_timeout(500)
         ok("재산 과표 모름 체크 → 피부양자 확인 필요", txt("#h-dep-tag") == "확인 필요", txt("#h-dep-tag"))
@@ -436,7 +442,7 @@ def run(base: str, live: bool):
         ok("제외 사유 문구", "지급 제외 사유" in txt("#v-sub"), txt("#v-sub"))
         pg.uncheck("#excl-recent")
         pg.wait_for_timeout(800)
-        ok("제외 해제 → 수당 복귀", "4,937,250원" in txt("#k-allow"))
+        ok("제외 해제 → 수당 복귀", "5,005,472원" in txt("#k-allow"))
         pg.check("#excl-rehire")
         pg.wait_for_timeout(700)
         ok("재고용 체크 → 수당 0원", txt("#k-allow") == "0원")

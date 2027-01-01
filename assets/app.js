@@ -1,14 +1,17 @@
 /* 퇴사나침반 EXIT COMPASS — 계산 엔진 + 화면
-   근거(확인일 2026-12-18, 1차 출처는 페이지 하단 '출처' 표):
+   근거(확인일 2027-01-01, 1차 출처는 페이지 하단 '출처' 표):
    · 고용보험법 제45조·제46조·제49조·제50조·제64조, 별표 1 (소정급여일수)
-   · 고용보험법 시행령 제68조(급여기초임금일액 상한 113,500원 = 구직급여 상한 68,100원),
+   · 고용보험법 시행령 제68조①(대통령령 제37052호, 2026-12-31 공포·2027-01-01 시행):
+     상한 = 이직일 최저임금 × 8시간 × 1.374 × 60% → 2027년 70,568원 (2026-12-31까지 이직자 68,100원, 부칙 제2조)
      제84조(조기재취업수당 지급기준), 제85조(미지급일수 1/2), 제86조(12개월 후 청구)
-   · 2026년 최저임금 10,320원 → 하한 10,320 × 80% × 8h = 66,048원 (2026-01-01 이후 이직자)
+   · 2027년 최저임금 10,700원 → 하한 10,700 × 80% × 8h = 68,480원 (2027-01-01 이후 이직자)
+   · 2026년 이직자: 상한 68,100원 / 하한 10,320 × 80% × 8h = 66,048원
    · 2025년 이직자: 상한 66,000원 / 하한 10,030 × 80% × 8h = 64,192원
    · 고용노동부 고시 제2026-71호(2026-11-01 시행): 조기재취업수당 지급제외 임금액 월 3,000,000원
      → 같은 날 이후 구직급여 수급자격 인정 신청자부터 적용. 그 전 신청자는 제2024-60호 5,740,000원
-   · 국민건강보험 2026: 건강보험료율 7.19%, 장기요양보험료율 0.9448%,
-     지역가입자 재산부과점수당 211.5원 (NHIS 2026년도 보험료율 기준 안내)
+   · 국민건강보험 2027: 건강보험료율 7.19%(동결), 장기요양보험료율 0.9994%(건강보험료 대비 13.90%,
+     노인장기요양보험법 시행령 제4조 — 대통령령 제37003호, 2026-12-29 공포·2027-01-01 시행),
+     지역가입자 재산부과점수당 211.5원(동결)·월 하한 20,160원 (NHIS 2027년 보험료 안내)
    · 피부양자: 소득 합계 연 2,000만원 이하, 재산세 과표 5.4억원 이하(5.4~9억은 소득 1,000만원 이하)
      — 국민건강보험법 시행규칙 별표 1의2
    · 임의계속가입: 퇴직 전 18개월 중 365일 이상 직장가입자, 최대 36개월 (NHIS 안내)
@@ -18,15 +21,16 @@
 
   var D = {
     YEARS: {
+      '2027': { upper: 70568, minWage: 10700, label: '2027년 이직' },
       '2026': { upper: 68100, minWage: 10320, label: '2026년 이직' },
       '2025': { upper: 66000, minWage: 10030, label: '2025년 이직' }
     },
     WAITING: 7,                 // 대기기간 7일 (고용보험법 제49조)
     WAGE_LIMIT_NEW: 3000000,    // 고시 제2026-71호 (2026-11-01 이후 수급자격 인정 신청)
     WAGE_LIMIT_OLD: 5740000,    // 고시 제2024-60호 (2026-10-31까지 신청)
-    HMC: { rate: 0.0719, ltc: 0.9448, ltcRatio: 0.9448 / 7.19, propPoint: 211.5,
+    HMC: { rate: 0.0719, ltc: 0.9994, ltcRatio: 0.9994 / 7.19, propPoint: 211.5,
            keepFactor: 0.5,           // 보험료 경감고시 제9조: 임의계속가입자 보수월액보험료 50% 경감
-           regionMin: 20160 },        // 월별 건강보험료액의 상한과 하한에 관한 고시(2026): 지역가입자 월 하한 20,160원
+           regionMin: 20160 },        // 월별보험료액 고시(제2026-280호): 지역가입자 월 하한 20,160원 유지(2027-01-01)
     DEP: { income: 20000000, incomeHi: 10000000, propLow: 540000000, propHigh: 900000000 },
     SENIOR_EXTRA: 30                    // 65세 이상 특례: 재취업일부터 청구 가능 → 심사·지급 1개월로 어림
   };
@@ -34,7 +38,7 @@
   var DEFAULTS = {
     salary: 3500000, years: 3, months: 0, age: 35, disabled: false,
     weeks: 6, reSalary: 2800000, reType: 'job', stay12: true,
-    year: '2026', applyAfterNov: true, hours: 8,
+    year: '2027', applyAfterNov: true, hours: 8,
     exclRehire: false, exclPromise: false, exclRecent: false, exclPublic: false,
     seniorEligible: false,
     postIncome: 0, depIncome: 0, property: 0, familyInsured: false, propertyUnknown: false, keepEligible: false
@@ -159,7 +163,7 @@
   function health(s) {
     var r = D.HMC.rate, lr = D.HMC.ltcRatio;
     var floor10 = function (x) { return Math.floor(x / 10) * 10; };
-    // ① 임의계속가입 — 최근 12개월 평균 보수월액 × 7.19% × 50%(경감고시 제9조) + 장기요양 + (보수 외 소득이 있으면 별도)
+    // ① 임의계속가입 — 최근 12개월 평균 보수월액 × 7.19% × 50%(경감고시 제9조) + 장기요양(건강보험료 × 13.90%) + (보수 외 소득이 있으면 별도)
     var h1full = Math.round(s.salary * r);
     var h1 = Math.round(s.salary * r * D.HMC.keepFactor);
     var l1 = floor10(h1 * lr);
@@ -586,7 +590,7 @@
       out.seniorEligible = out.seniorEligible !== false; out.propertyUnknown = !!out.propertyUnknown;
       out.keepEligible = out.keepEligible !== false;
       out.applyAfterNov = out.applyAfterNov !== false;
-      out.year = String(out.year) === '2025' ? '2025' : '2026';
+      out.year = (String(out.year) === '2025' || String(out.year) === '2026') ? String(out.year) : '2027';
       out.reType = out.reType === 'biz' ? 'biz' : 'job';
       return out;
     } catch (e) { return null; }
